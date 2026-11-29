@@ -1,0 +1,486 @@
+[
+  {
+    "id": "w-anxiety",
+    "en": "anxiety",
+    "pos": "isim",
+    "level": "B2",
+    "tr": "kaygı",
+    "alternatives": [
+      "endişe"
+    ],
+    "enExample": "She felt some anxiety before the interview.",
+    "trExample": "Mülakattan önce biraz kaygı duydu."
+  },
+  {
+    "id": "w-agriculture",
+    "en": "agriculture",
+    "pos": "isim",
+    "level": "B2",
+    "tr": "tarım",
+    "alternatives": [
+      "ziraat"
+    ],
+    "enExample": "Agriculture is important to the local economy.",
+    "trExample": "Tarım yerel ekonomi için önemlidir."
+  },
+  {
+    "id": "w-automatic",
+    "en": "automatic",
+    "pos": "sıfat",
+    "level": "B2",
+    "tr": "otomatik",
+    "alternatives": [
+      "kendiliğinden gerçekleşen"
+    ],
+    "enExample": "The lights go off automatically, thanks to an automatic timer.",
+    "trExample": "Otomatik zamanlayıcı sayesinde ışıklar kendiliğinden sönüyor."
+  },
+  {
+    "id": "w-overcome",
+    "en": "overcome",
+    "pos": "fiil",
+    "level": "B2",
+    "tr": "üstesinden gelmek",
+    "alternatives": [
+      "aşmak",
+      "yenmek"
+    ],
+    "enExample": "He overcame his fear of flying.",
+    "trExample": "Uçma korkusunun üstesinden geldi.",
+    "verb": {
+      "v1": "overcome",
+      "v2": "overcame",
+      "v3": "overcome",
+      "irregular": true
+    },
+    "samples": [
+      "You can overcome this fear.",
+      "They overcame the problem yesterday.",
+      "They have overcome several setbacks."
+    ]
+  },
+  {
+    "id": "w-accuracy",
+    "en": "accuracy",
+    "pos": "isim",
+    "level": "B2",
+    "tr": "doğruluk",
+    "alternatives": [
+      "isabet",
+      "kesinlik"
+    ],
+    "enExample": "Please check the accuracy of these figures.",
+    "trExample": "Lütfen bu rakamların doğruluğunu kontrol et."
+  },
+  {
+    "id": "w-accidentally",
+    "en": "accidentally",
+    "pos": "zarf",
+    "level": "B2",
+    "tr": "yanlışlıkla",
+    "alternatives": [
+      "istemeden",
+      "kazara"
+    ],
+    "enExample": "I accidentally sent the message to the wrong person.",
+    "trExample": "Mesajı yanlışlıkla yanlış kişiye gönderdim."
+  },
+  {
+    "id": "w-annually",
+    "en": "annually",
+    "pos": "zarf",
+    "level": "B2",
+    "tr": "her yıl",
+    "alternatives": [
+      "yıllık olarak",
+      "yılda bir"
+    ],
+    "enExample": "The contract is reviewed annually.",
+    "trExample": "Sözleşme her yıl gözden geçirilir."
+  },
+  {
+    "id": "w-accent",
+    "en": "accent",
+    "pos": "isim",
+    "level": "B2",
+    "tr": "aksan",
+    "alternatives": [
+      "söyleyiş",
+      "vurgu"
+    ],
+    "enExample": "She speaks with a Scottish accent.",
+    "trExample": "İskoç aksanıyla konuşuyor."
+  },
+  {
+    "id": "w-addiction",
+    "en": "addiction",
+    "pos": "isim",
+    "level": "B2",
+    "tr": "bağımlılık",
+    "alternatives": [],
+    "enExample": "She received support for her gambling addiction.",
+    "trExample": "Kumar bağımlılığı için destek aldı."
+  },
+  {
+    "id": "w-altogether",
+    "en": "altogether",
+    "pos": "zarf",
+    "level": "B2",
+    "tr": "toplamda",
+    "alternatives": [
+      "tamamen",
+      "bütünüyle"
+    ],
+    "enExample": "There were twenty people altogether.",
+    "trExample": "Toplamda yirmi kişi vardı."
+  },
+  {
+    "id": "w-assumption",
+    "en": "assumption",
+    "pos": "isim",
+    "level": "B2",
+    "tr": "varsayım",
+    "alternatives": [
+      "kabul"
+    ],
+    "enExample": "We made the wrong assumption about the price.",
+    "trExample": "Fiyat hakkında yanlış bir varsayımda bulunduk."
+  },
+  {
+    "id": "w-ambulance",
+    "en": "ambulance",
+    "pos": "isim",
+    "level": "B2",
+    "tr": "ambulans",
+    "alternatives": [],
+    "enExample": "Someone called an ambulance after the accident.",
+    "trExample": "Kazadan sonra birisi ambulans çağırdı."
+  },
+  {
+    "id": "w-accomplish",
+    "en": "accomplish",
+    "pos": "fiil",
+    "level": "B2",
+    "tr": "başarıyla tamamlamak",
+    "alternatives": [
+      "başarmak",
+      "yerine getirmek"
+    ],
+    "enExample": "We accomplished everything on the list by noon.",
+    "trExample": "Listedeki her şeyi öğlene kadar tamamladık.",
+    "verb": {
+      "v1": "accomplish",
+      "v2": "accomplished",
+      "v3": "accomplished",
+      "irregular": false
+    },
+    "samples": [
+      "What can we accomplish today?",
+      "We accomplished the task yesterday.",
+      "We have accomplished a great deal."
+    ]
+  },
+  {
+    "id": "w-apology",
+    "en": "apology",
+    "pos": "isim",
+    "level": "B2",
+    "tr": "özür",
+    "alternatives": [
+      "özür dileme"
+    ],
+    "enExample": "He sent an apology for missing the meeting.",
+    "trExample": "Toplantıya katılmadığı için özür mesajı gönderdi."
+  },
+  {
+    "id": "w-withdraw",
+    "en": "withdraw",
+    "pos": "fiil",
+    "level": "B2",
+    "tr": "çekmek",
+    "alternatives": [
+      "geri çekmek",
+      "çekilmek"
+    ],
+    "enExample": "I need to withdraw some cash before we leave.",
+    "trExample": "Çıkmadan önce biraz nakit çekmem gerekiyor.",
+    "verb": {
+      "v1": "withdraw",
+      "v2": "withdrew",
+      "v3": "withdrawn",
+      "irregular": true
+    },
+    "samples": [
+      "You can withdraw cash here.",
+      "She withdrew money yesterday.",
+      "She has already withdrawn the money."
+    ]
+  },
+  {
+    "id": "w-accommodate",
+    "en": "accommodate",
+    "pos": "fiil",
+    "level": "B2",
+    "tr": "konaklatmak",
+    "alternatives": [
+      "barındırmak",
+      "yer sağlamak",
+      "uyum sağlamak"
+    ],
+    "enExample": "The hotel can accommodate up to eighty guests.",
+    "trExample": "Otel en fazla seksen misafiri konaklatabilir.",
+    "verb": {
+      "v1": "accommodate",
+      "v2": "accommodated",
+      "v3": "accommodated",
+      "irregular": false
+    },
+    "samples": [
+      "The hostel can accommodate ten guests.",
+      "The hotel accommodated our team.",
+      "The hostel has accommodated many groups."
+    ]
+  },
+  {
+    "id": "w-clarify",
+    "en": "clarify",
+    "pos": "fiil",
+    "level": "B2",
+    "tr": "açıklığa kavuşturmak",
+    "alternatives": [
+      "netleştirmek"
+    ],
+    "enExample": "Could you clarify the last point?",
+    "trExample": "Son maddeyi açıklığa kavuşturabilir misin?",
+    "verb": {
+      "v1": "clarify",
+      "v2": "clarified",
+      "v3": "clarified",
+      "irregular": false
+    },
+    "samples": [
+      "Can you clarify the instructions?",
+      "She clarified the rules yesterday.",
+      "She has clarified the main point."
+    ]
+  },
+  {
+    "id": "w-absorb",
+    "en": "absorb",
+    "pos": "fiil",
+    "level": "B2",
+    "tr": "emmek",
+    "alternatives": [
+      "soğurmak",
+      "içine çekmek"
+    ],
+    "enExample": "This towel absorbs water quickly.",
+    "trExample": "Bu havlu suyu hızla emer.",
+    "verb": {
+      "v1": "absorb",
+      "v2": "absorbed",
+      "v3": "absorbed",
+      "irregular": false
+    },
+    "samples": [
+      "Paper can absorb water.",
+      "The cloth absorbed the spill.",
+      "The towel has absorbed the water."
+    ]
+  },
+  {
+    "id": "w-amusing",
+    "en": "amusing",
+    "pos": "sıfat",
+    "level": "B2",
+    "tr": "eğlenceli",
+    "alternatives": [
+      "güldürücü",
+      "gülünç"
+    ],
+    "enExample": "He told an amusing story about his first day at work.",
+    "trExample": "İşe başladığı ilk günle ilgili eğlenceli bir hikâye anlattı."
+  },
+  {
+    "id": "w-ancestor",
+    "en": "ancestor",
+    "pos": "isim",
+    "level": "B2",
+    "tr": "ata",
+    "alternatives": [
+      "geçmiş kuşaktan aile üyesi"
+    ],
+    "enExample": "One of my ancestors moved here from Italy.",
+    "trExample": "Atalarımdan biri buraya İtalya’dan taşınmış."
+  },
+  {
+    "id": "w-burden",
+    "en": "burden",
+    "pos": "isim",
+    "level": "C1",
+    "tr": "yük",
+    "alternatives": [
+      "külfet",
+      "yükümlülük"
+    ],
+    "enExample": "The extra cost was a burden on small businesses.",
+    "trExample": "Ek maliyet, küçük işletmeler üzerinde bir yük oluşturdu."
+  },
+  {
+    "id": "w-integrity",
+    "en": "integrity",
+    "pos": "isim",
+    "level": "C1",
+    "tr": "dürüstlük",
+    "alternatives": [
+      "doğruluk",
+      "bütünlük"
+    ],
+    "enExample": "People trusted her because she acted with integrity.",
+    "trExample": "Dürüstçe davrandığı için insanlar ona güvendi."
+  },
+  {
+    "id": "w-threshold",
+    "en": "threshold",
+    "pos": "isim",
+    "level": "C1",
+    "tr": "eşik",
+    "alternatives": [
+      "sınır",
+      "eşik değer"
+    ],
+    "enExample": "The temperature rose above the safety threshold.",
+    "trExample": "Sıcaklık güvenlik eşiğinin üzerine çıktı."
+  },
+  {
+    "id": "w-yell",
+    "en": "yell",
+    "pos": "fiil",
+    "level": "C1",
+    "tr": "bağırmak",
+    "alternatives": [
+      "haykırmak"
+    ],
+    "enExample": "Someone yelled my name from across the street.",
+    "trExample": "Sokağın karşısından biri bağırarak adımı söyledi.",
+    "verb": {
+      "v1": "yell",
+      "v2": "yelled",
+      "v3": "yelled",
+      "irregular": false
+    },
+    "samples": [
+      "Please don’t yell.",
+      "He yelled for help.",
+      "He has yelled for help twice."
+    ]
+  },
+  {
+    "id": "w-disclose",
+    "en": "disclose",
+    "pos": "fiil",
+    "level": "C1",
+    "tr": "açıklamak",
+    "alternatives": [
+      "açığa çıkarmak",
+      "bildirmek"
+    ],
+    "enExample": "The company refused to disclose the total cost.",
+    "trExample": "Şirket toplam maliyeti açıklamayı reddetti.",
+    "verb": {
+      "v1": "disclose",
+      "v2": "disclosed",
+      "v3": "disclosed",
+      "irregular": false
+    },
+    "samples": [
+      "They must disclose the total cost.",
+      "They disclosed the price yesterday.",
+      "They have disclosed the figures."
+    ]
+  },
+  {
+    "id": "w-unprecedented",
+    "en": "unprecedented",
+    "pos": "sıfat",
+    "level": "C1",
+    "tr": "eşi görülmemiş",
+    "alternatives": [
+      "daha önce görülmemiş"
+    ],
+    "enExample": "The region faced an unprecedented heatwave.",
+    "trExample": "Bölge eşi görülmemiş bir sıcak hava dalgasıyla karşılaştı."
+  },
+  {
+    "id": "w-cautious",
+    "en": "cautious",
+    "pos": "sıfat",
+    "level": "C1",
+    "tr": "temkinli",
+    "alternatives": [
+      "ihtiyatlı",
+      "dikkatli"
+    ],
+    "enExample": "Be cautious when sharing personal information online.",
+    "trExample": "İnternette kişisel bilgi paylaşırken temkinli ol."
+  },
+  {
+    "id": "w-dilemma",
+    "en": "dilemma",
+    "pos": "isim",
+    "level": "C1",
+    "tr": "ikilem",
+    "alternatives": [
+      "zor seçim"
+    ],
+    "enExample": "The offer put me in a dilemma.",
+    "trExample": "Teklif beni bir ikilemde bıraktı."
+  },
+  {
+    "id": "w-consolidate",
+    "en": "consolidate",
+    "pos": "fiil",
+    "level": "C1",
+    "tr": "birleştirmek",
+    "alternatives": [
+      "pekiştirmek",
+      "sağlamlaştırmak"
+    ],
+    "enExample": "We consolidated three reports into one document.",
+    "trExample": "Üç raporu tek belgede birleştirdik.",
+    "verb": {
+      "v1": "consolidate",
+      "v2": "consolidated",
+      "v3": "consolidated",
+      "irregular": false
+    },
+    "samples": [
+      "We can consolidate these reports.",
+      "We consolidated the files yesterday.",
+      "We have consolidated the records."
+    ]
+  },
+  {
+    "id": "w-deteriorate",
+    "en": "deteriorate",
+    "pos": "fiil",
+    "level": "C1",
+    "tr": "kötüleşmek",
+    "alternatives": [
+      "bozulmak"
+    ],
+    "enExample": "The road conditions deteriorated overnight.",
+    "trExample": "Yol koşulları gece boyunca kötüleşti.",
+    "verb": {
+      "v1": "deteriorate",
+      "v2": "deteriorated",
+      "v3": "deteriorated",
+      "irregular": false
+    },
+    "samples": [
+      "The weather may deteriorate later.",
+      "Conditions deteriorated during the night.",
+      "Conditions have deteriorated since yesterday."
+    ]
+  }
+]

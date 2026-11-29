@@ -1,0 +1,74 @@
+import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { Check, CircleCheck, RotateCcw, X } from 'lucide-react'
+import { grade, type Progress } from './learning'
+import type { EventData, Quiz } from './types'
+import { Back, IconTile, ProgressBar } from './ui'
+import { SentenceCredit } from './meaning-credit'
+type Feedback = ReturnType<typeof grade> & { indexBefore: number }
+
+export function QuizView({ quiz, settings, record, exit, retry, next }: {
+  quiz: Quiz; settings: Progress['settings']; record: (event: EventData) => Promise<void>; exit: () => void; retry: () => void; next?: () => void
+}) {
+  const [result, setResult] = useState<Feedback | null>(null)
+  const [saving, setSaving] = useState(false)
+  const [typed, setTyped] = useState('')
+  const [selectedTokens, setSelectedTokens] = useState<number[]>([])
+  const locked = useRef(false)
+  const prompt = useRef<HTMLHeadingElement>(null)
+  const clear = () => { setResult(null); setTyped(''); setSelectedTokens([]); locked.current = false }
+  useEffect(() => {
+    if (!result || !quiz.perfect) return
+    const timer = window.setTimeout(clear, result.correct ? settings.delay : settings.explain ? 2350 : 1150)
+    return () => window.clearTimeout(timer)
+  }, [result, quiz.perfect, settings.delay, settings.explain])
+  useEffect(() => { if (!result && quiz.index > 0) prompt.current?.focus({ preventScroll: true }) }, [quiz.index, result])
+  const answer = async (value: string) => {
+    if (locked.current || !value.trim()) return
+    locked.current = true
+    setSaving(true)
+    const event = grade(quiz, value)
+    try {
+      await record(event)
+      setResult({ ...event, indexBefore: quiz.index })
+    } catch { locked.current = false } finally { setSaving(false) }
+  }
+  if (quiz.done && !result) {
+    const success = quiz.perfect || quiz.attemptCorrect / quiz.questions.length >= 0.7
+    return <div className="quiz-width"><Back onClick={exit}>Çalışmaya dön</Back><section className="panel empty completion">
+      <IconTile icon={success ? CircleCheck : RotateCcw} accent={success ? 'mint' : 'orange'} size={28}/>
+      <h1>{success ? 'Bölüm tamamlandı!' : 'Test bitti'}</h1><p>{quiz.attemptCorrect} / {quiz.questions.length} doğru · {quiz.errors} hata</p>
+      {quiz.module === 'words' && <p>Yeni kelimelerin ilk tekrarı yarın yapılacak.</p>}
+      {!success && <p>Bu dersi tamamlamak için en az %70 başarı gerekiyor.</p>}
+      <div className="actions">{next && <button className="primary" onClick={next}>Sıradaki bölüm</button>}<button className="secondary" onClick={() => { clear(); retry() }}><RotateCcw size={17}/> Tekrar çöz</button></div>
+    </section></div>
+  }
+  const question = result?.question ?? quiz.questions[quiz.index]
+  const index = result?.indexBefore ?? quiz.index
+  const tokenAnswer = selectedTokens.map(i => question.tokens?.[i]).join(' ')
+  const submit = (event: FormEvent) => { event.preventDefault(); void answer(question.tokens ? tokenAnswer : typed) }
+  return <div className="quiz-width"><Back onClick={exit}>Çalışmaya dön</Back><section className="panel quiz-panel">
+    <div className="quiz-meta"><strong>{quiz.title}</strong><span>Soru {index + 1} / {quiz.questions.length}</span><span className="error-count">{quiz.errors} hata</span></div>
+    <ProgressBar value={100 * index / quiz.questions.length} label="Test ilerlemesi"/>
+    <div className="question-heading"><p>{question.tokens ? 'CÜMLEYİ KUR' : question.input ? 'BOŞLUĞU DOLDUR' : question.wordId ? 'TÜRKÇE ANLAMINI SEÇ' : 'DOĞRU CEVABI SEÇ'}</p><h1 lang={question.language} tabIndex={-1} ref={prompt}>{question.prompt}</h1>{question.context && <p className="question-context" lang={question.wordId || question.language === 'en' ? 'en' : undefined}>{question.context}</p>}</div>
+    <SentenceCredit credit={question.exampleCredit}/>
+    {question.options && <div className="answer-list">{question.options.map((option, i) => {
+      const state = !result ? '' : option === question.correct ? ' correct' : option === result.selected ? ' wrong' : ''
+      return <button key={option} type="button" disabled={!!result || saving} className={'answer' + state} onClick={() => void answer(option)}>
+        <span className="letter">{'ABCDE'[i]}</span><span>{option}</span>{state === ' correct' && <Check size={20}/>} {state === ' wrong' && <X size={20}/>}
+      </button>
+    })}</div>}
+    {(question.input || question.tokens) && <form onSubmit={submit} className="answer-form">
+      {question.input && <input value={typed} onChange={e => setTyped(e.target.value)} placeholder="Cevabını yaz" aria-label="Cevabın" disabled={!!result || saving} autoComplete="off" spellCheck={false}/>}
+      {question.tokens && <><div className="token-area selected-tokens" aria-label="Cümlen">{selectedTokens.map(i => <button key={i} type="button" className="token" disabled={!!result || saving} onClick={() => setSelectedTokens(selectedTokens.filter(x => x !== i))}>{question.tokens![i]}</button>)}
+        {!selectedTokens.length && <span>Kelimelere dokunarak cümleyi oluştur.</span>}</div><div className="token-area">{question.tokens.map((token,i) => <button key={i} type="button" className="token" disabled={selectedTokens.includes(i) || saving || !!result} onClick={() => setSelectedTokens([...selectedTokens,i])}>{token}</button>)}</div></>}
+      {!result && <button className="primary" disabled={saving || !(question.tokens ? selectedTokens.length === question.tokens.length : typed.trim())}>Cevabı kontrol et</button>}
+    </form>}
+    {result && <div className={'feedback ' + (result.correct ? 'correct' : 'wrong')} role="status"><strong>{result.correct ? 'Doğru cevap' : 'Doğru cevap · ' + question.correct}</strong>
+      {!result.correct && !quiz.perfect && <p>Yanıtın · {result.selected}</p>}
+      {(!quiz.perfect || (!result.correct && settings.explain)) && <p>{question.explanation}</p>}
+      {!result.correct && quiz.perfect && <p>Bölüm ilk sorudan yeniden başlıyor.</p>}
+      {!quiz.perfect && <button type="button" className="primary" onClick={clear}>{quiz.done ? 'Sonucu gör' : 'Sıradaki soru'}</button>}
+      {quiz.perfect && !result.correct && <button type="button" className="text-button" onClick={clear}>İlk soruya dön</button>}
+    </div>}
+  </section></div>
+}

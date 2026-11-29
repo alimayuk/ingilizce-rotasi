@@ -1,0 +1,21 @@
+İngilizce Rotası · İçerik kaynakları
+
+Oxford University Press’in Oxford 3000 pedagojik yaklaşımı referans alındı.
+https://teachingenglishwithoxford.oup.com/2022/09/13/oxford-advanced-learners-dictionary-now-and-then/
+https://www.oxfordlearnersdictionaries.com/us/legal-notice
+
+İngilizce kullanım sıklığı
+wordfreq 3.1.1 · Copyright 2022 Robyn Speer · https://github.com/rspeer/wordfreq
+Uygulamada, seçilmiş 150 İngilizce sözcük için İngilizce Zipf skorları çıkarıldı ve her CEFR grubunda azalan sıraya dönüştürüldü. Uyarlanan sıklık verisinin lisansı CC BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
+https://github.com/rspeer/wordfreq/blob/master/NOTICE.md
+
+wordfreq verisinin kaynakları arasında aşağıdakiler yer alır.
+Google Books Ngram Viewer ve Google Books Syntactic Ngrams · https://books.google.com/ngrams
+OpenSubtitles ve OPUS OpenSubtitles 2018 · https://www.opensubtitles.org/ · https://opus.nlpl.eu/OpenSubtitles
+Leeds Internet Corpus · https://corpus.leeds.ac.uk/list.html
+Wikipedia · https://www.wikipedia.org/
+ParaCrawl · https://paracrawl.eu/
+Serbestçe erişilebilen SUBTLEX-US ve SUBTLEX-UK verileri · Marc Brysbaert, Boris New ve çalışma arkadaşları · https://crr.ugent.be/programs-data/subtitle-frequencies
+
+Türkçe anlamlar, CEFR etiketleri, örnekler ve ders anlatımları proje için oluşturuldu.

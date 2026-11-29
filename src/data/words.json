@@ -1,0 +1,1770 @@
+[
+  {
+    "id": "w-be",
+    "en": "be",
+    "tr": "olmak",
+    "alternatives": [
+      "bulunmak"
+    ],
+    "pos": "fiil",
+    "level": "A1",
+    "enExample": "I want to be a teacher.",
+    "trExample": "Öğretmen olmak istiyorum.",
+    "verb": {
+      "v1": "be",
+      "v2": "was / were",
+      "v3": "been",
+      "irregular": true
+    }
+  },
+  {
+    "id": "w-have",
+    "en": "have",
+    "tr": "sahip olmak",
+    "alternatives": [
+      "var olmak",
+      "yemek"
+    ],
+    "pos": "fiil",
+    "level": "A1",
+    "enExample": "I have two sisters.",
+    "trExample": "İki kız kardeşim var.",
+    "verb": {
+      "v1": "have",
+      "v2": "had",
+      "v3": "had",
+      "irregular": true
+    }
+  },
+  {
+    "id": "w-do",
+    "en": "do",
+    "tr": "yapmak",
+    "alternatives": [
+      "yerine getirmek"
+    ],
+    "pos": "fiil",
+    "level": "A1",
+    "enExample": "I do my homework after dinner.",
+    "trExample": "Akşam yemeğinden sonra ödevimi yaparım.",
+    "verb": {
+      "v1": "do",
+      "v2": "did",
+      "v3": "done",
+      "irregular": true
+    }
+  },
+  {
+    "id": "w-time",
+    "en": "time",
+    "tr": "zaman",
+    "alternatives": [
+      "vakit",
+      "süre",
+      "kez"
+    ],
+    "pos": "isim",
+    "level": "A1",
+    "enExample": "We have time for coffee.",
+    "trExample": "Kahve içmek için vaktimiz var."
+  },
+  {
+    "id": "w-get",
+    "en": "get",
+    "tr": "edinmek",
+    "alternatives": [
+      "almak",
+      "ulaşmak",
+      "olmak"
+    ],
+    "pos": "fiil",
+    "level": "A1",
+    "enExample": "I need to get a new phone.",
+    "trExample": "Yeni bir telefon almam gerekiyor.",
+    "verb": {
+      "v1": "get",
+      "v2": "got",
+      "v3": "got / gotten",
+      "irregular": true
+    }
+  },
+  {
+    "id": "w-people",
+    "en": "people",
+    "tr": "insanlar",
+    "alternatives": [
+      "halk"
+    ],
+    "pos": "isim",
+    "level": "A1",
+    "enExample": "Many people walk here.",
+    "trExample": "Burada birçok kişi yürür."
+  },
+  {
+    "id": "w-new",
+    "en": "new",
+    "tr": "yeni",
+    "alternatives": [],
+    "pos": "sıfat",
+    "level": "A1",
+    "enExample": "I bought a new bag.",
+    "trExample": "Yeni bir çanta aldım."
+  },
+  {
+    "id": "w-now",
+    "en": "now",
+    "tr": "şimdi",
+    "alternatives": [
+      "şu anda"
+    ],
+    "pos": "zarf",
+    "level": "A1",
+    "enExample": "I’m ready now.",
+    "trExample": "Şimdi hazırım."
+  },
+  {
+    "id": "w-good",
+    "en": "good",
+    "tr": "iyi",
+    "alternatives": [
+      "uygun"
+    ],
+    "pos": "sıfat",
+    "level": "A1",
+    "enExample": "This is a good idea.",
+    "trExample": "Bu iyi bir fikir."
+  },
+  {
+    "id": "w-first",
+    "en": "first",
+    "tr": "ilk",
+    "alternatives": [
+      "birinci"
+    ],
+    "pos": "sıfat",
+    "level": "A1",
+    "enExample": "This is my first lesson.",
+    "trExample": "Bu benim ilk dersim."
+  },
+  {
+    "id": "w-know",
+    "en": "know",
+    "tr": "bilmek",
+    "alternatives": [
+      "tanımak"
+    ],
+    "pos": "fiil",
+    "level": "A1",
+    "enExample": "Do you know her name?",
+    "trExample": "Onun adını biliyor musun?",
+    "verb": {
+      "v1": "know",
+      "v2": "knew",
+      "v3": "known",
+      "irregular": true
+    }
+  },
+  {
+    "id": "w-see",
+    "en": "see",
+    "tr": "görmek",
+    "alternatives": [
+      "anlamak",
+      "görüşmek"
+    ],
+    "pos": "fiil",
+    "level": "A1",
+    "enExample": "Can you see the moon?",
+    "trExample": "Ayı görebiliyor musun?",
+    "verb": {
+      "v1": "see",
+      "v2": "saw",
+      "v3": "seen",
+      "irregular": true
+    }
+  },
+  {
+    "id": "w-make",
+    "en": "make",
+    "tr": "yapmak",
+    "alternatives": [
+      "üretmek",
+      "hazırlamak"
+    ],
+    "pos": "fiil",
+    "level": "A1",
+    "enExample": "Let’s make a cake.",
+    "trExample": "Haydi pasta yapalım.",
+    "verb": {
+      "v1": "make",
+      "v2": "made",
+      "v3": "made",
+      "irregular": true
+    }
+  },
+  {
+    "id": "w-think",
+    "en": "think",
+    "tr": "düşünmek",
+    "alternatives": [
+      "sanmak"
+    ],
+    "pos": "fiil",
+    "level": "A1",
+    "enExample": "I think it will rain today.",
+    "trExample": "Sanırım bugün yağmur yağacak.",
+    "verb": {
+      "v1": "think",
+      "v2": "thought",
+      "v3": "thought",
+      "irregular": true
+    }
+  },
+  {
+    "id": "w-then",
+    "en": "then",
+    "tr": "sonra",
+    "alternatives": [
+      "o zaman"
+    ],
+    "pos": "zarf",
+    "level": "A1",
+    "enExample": "We ate, then we walked home.",
+    "trExample": "Yemek yedik, sonra eve yürüdük."
+  },
+  {
+    "id": "w-want",
+    "en": "want",
+    "tr": "istemek",
+    "alternatives": [],
+    "pos": "fiil",
+    "level": "A1",
+    "enExample": "I want a glass of water.",
+    "trExample": "Bir bardak su istiyorum.",
+    "verb": {
+      "v1": "want",
+      "v2": "wanted",
+      "v3": "wanted",
+      "irregular": false
+    }
+  },
+  {
+    "id": "w-go",
+    "en": "go",
+    "tr": "gitmek",
+    "alternatives": [
+      "yola çıkmak"
+    ],
+    "pos": "fiil",
+    "level": "A1",
+    "enExample": "We go to school by bus.",
+    "trExample": "Okula otobüsle gideriz.",
+    "verb": {
+      "v1": "go",
+      "v2": "went",
+      "v3": "gone",
+      "irregular": true
+    }
+  },
+  {
+    "id": "w-way",
+    "en": "way",
+    "tr": "yol",
+    "alternatives": [
+      "yöntem",
+      "yön"
+    ],
+    "pos": "isim",
+    "level": "A1",
+    "enExample": "Do you know the way home?",
+    "trExample": "Eve giden yolu biliyor musun?"
+  },
+  {
+    "id": "w-here",
+    "en": "here",
+    "tr": "burada",
+    "alternatives": [
+      "buraya"
+    ],
+    "pos": "zarf",
+    "level": "A1",
+    "enExample": "Your bag is here.",
+    "trExample": "Çantan burada."
+  },
+  {
+    "id": "w-year",
+    "en": "year",
+    "tr": "yıl",
+    "alternatives": [
+      "sene"
+    ],
+    "pos": "isim",
+    "level": "A1",
+    "enExample": "We moved here last year.",
+    "trExample": "Buraya geçen yıl taşındık."
+  },
+  {
+    "id": "w-right",
+    "en": "right",
+    "tr": "doğru",
+    "alternatives": [
+      "sağ",
+      "hak"
+    ],
+    "pos": "sıfat",
+    "level": "A1",
+    "enExample": "That’s the right answer.",
+    "trExample": "Bu doğru cevap."
+  },
+  {
+    "id": "w-work",
+    "en": "work",
+    "tr": "çalışmak",
+    "alternatives": [
+      "işe yaramak",
+      "iş"
+    ],
+    "pos": "fiil",
+    "level": "A1",
+    "enExample": "I work at a small shop.",
+    "trExample": "Küçük bir dükkânda çalışıyorum.",
+    "verb": {
+      "v1": "work",
+      "v2": "worked",
+      "v3": "worked",
+      "irregular": false
+    }
+  },
+  {
+    "id": "w-day",
+    "en": "day",
+    "tr": "gün",
+    "alternatives": [
+      "gündüz"
+    ],
+    "pos": "isim",
+    "level": "A1",
+    "enExample": "It was a long day.",
+    "trExample": "Uzun bir gündü."
+  },
+  {
+    "id": "w-take",
+    "en": "take",
+    "tr": "almak",
+    "alternatives": [
+      "götürmek",
+      "sürmek"
+    ],
+    "pos": "fiil",
+    "level": "A1",
+    "enExample": "Take an umbrella with you.",
+    "trExample": "Yanına bir şemsiye al.",
+    "verb": {
+      "v1": "take",
+      "v2": "took",
+      "v3": "taken",
+      "irregular": true
+    }
+  },
+  {
+    "id": "w-never",
+    "en": "never",
+    "tr": "hiçbir zaman",
+    "alternatives": [
+      "asla",
+      "hiç"
+    ],
+    "pos": "zarf",
+    "level": "A1",
+    "enExample": "He never eats fish.",
+    "trExample": "O hiç balık yemez."
+  },
+  {
+    "id": "w-say",
+    "en": "say",
+    "tr": "söylemek",
+    "alternatives": [
+      "demek"
+    ],
+    "pos": "fiil",
+    "level": "A1",
+    "enExample": "Please say your name slowly.",
+    "trExample": "Lütfen adını yavaşça söyle.",
+    "verb": {
+      "v1": "say",
+      "v2": "said",
+      "v3": "said",
+      "irregular": true
+    }
+  },
+  {
+    "id": "w-life",
+    "en": "life",
+    "tr": "hayat",
+    "alternatives": [
+      "yaşam"
+    ],
+    "pos": "isim",
+    "level": "A1",
+    "enExample": "Life is quiet here.",
+    "trExample": "Burada hayat sakin."
+  },
+  {
+    "id": "w-great",
+    "en": "great",
+    "tr": "harika",
+    "alternatives": [
+      "büyük",
+      "önemli"
+    ],
+    "pos": "sıfat",
+    "level": "A1",
+    "enExample": "We had a great weekend.",
+    "trExample": "Harika bir hafta sonu geçirdik."
+  },
+  {
+    "id": "w-long",
+    "en": "long",
+    "tr": "uzun",
+    "alternatives": [],
+    "pos": "sıfat",
+    "level": "A1",
+    "enExample": "It’s a long walk from here.",
+    "trExample": "Buradan yürümek uzun sürer."
+  },
+  {
+    "id": "w-look",
+    "en": "look",
+    "tr": "bakmak",
+    "alternatives": [
+      "görünmek"
+    ],
+    "pos": "fiil",
+    "level": "A1",
+    "enExample": "Look at the sky.",
+    "trExample": "Gökyüzüne bak.",
+    "verb": {
+      "v1": "look",
+      "v2": "looked",
+      "v3": "looked",
+      "irregular": false
+    }
+  },
+  {
+    "id": "w-use",
+    "en": "use",
+    "tr": "kullanmak",
+    "alternatives": [
+      "yararlanmak"
+    ],
+    "pos": "fiil",
+    "level": "A1",
+    "enExample": "You can use my pen.",
+    "trExample": "Kalemimi kullanabilirsin.",
+    "verb": {
+      "v1": "use",
+      "v2": "used",
+      "v3": "used",
+      "irregular": false
+    }
+  },
+  {
+    "id": "w-same",
+    "en": "same",
+    "tr": "aynı",
+    "alternatives": [],
+    "pos": "sıfat",
+    "level": "A1",
+    "enExample": "We take the same bus.",
+    "trExample": "Aynı otobüse bineriz."
+  },
+  {
+    "id": "w-come",
+    "en": "come",
+    "tr": "gelmek",
+    "alternatives": [],
+    "pos": "fiil",
+    "level": "A1",
+    "enExample": "Can you come here, please?",
+    "trExample": "Lütfen buraya gelebilir misin?",
+    "verb": {
+      "v1": "come",
+      "v2": "came",
+      "v3": "come",
+      "irregular": true
+    }
+  },
+  {
+    "id": "w-find",
+    "en": "find",
+    "tr": "bulmak",
+    "alternatives": [
+      "keşfetmek"
+    ],
+    "pos": "fiil",
+    "level": "A1",
+    "enExample": "I can’t find my keys.",
+    "trExample": "Anahtarlarımı bulamıyorum.",
+    "verb": {
+      "v1": "find",
+      "v2": "found",
+      "v3": "found",
+      "irregular": true
+    }
+  },
+  {
+    "id": "w-always",
+    "en": "always",
+    "tr": "her zaman",
+    "alternatives": [
+      "daima"
+    ],
+    "pos": "zarf",
+    "level": "A1",
+    "enExample": "I always drink tea in the morning.",
+    "trExample": "Sabahları her zaman çay içerim."
+  },
+  {
+    "id": "w-old",
+    "en": "old",
+    "tr": "eski",
+    "alternatives": [
+      "yaşlı"
+    ],
+    "pos": "sıfat",
+    "level": "A1",
+    "enExample": "This is an old building.",
+    "trExample": "Bu eski bir bina."
+  },
+  {
+    "id": "w-thing",
+    "en": "thing",
+    "tr": "şey",
+    "alternatives": [
+      "eşya",
+      "konu"
+    ],
+    "pos": "isim",
+    "level": "A1",
+    "enExample": "What is this thing?",
+    "trExample": "Bu şey nedir?"
+  },
+  {
+    "id": "w-give",
+    "en": "give",
+    "tr": "vermek",
+    "alternatives": [],
+    "pos": "fiil",
+    "level": "A1",
+    "enExample": "Please give me a minute.",
+    "trExample": "Lütfen bana bir dakika ver.",
+    "verb": {
+      "v1": "give",
+      "v2": "gave",
+      "v3": "given",
+      "irregular": true
+    }
+  },
+  {
+    "id": "w-house",
+    "en": "house",
+    "tr": "ev",
+    "alternatives": [],
+    "pos": "isim",
+    "level": "A1",
+    "enExample": "Their house is near the park.",
+    "trExample": "Evleri parkın yakınında."
+  },
+  {
+    "id": "w-again",
+    "en": "again",
+    "tr": "yeniden",
+    "alternatives": [
+      "tekrar",
+      "yine"
+    ],
+    "pos": "zarf",
+    "level": "A1",
+    "enExample": "Can you say that again?",
+    "trExample": "Bunu tekrar söyleyebilir misin?"
+  },
+  {
+    "id": "w-read",
+    "en": "read",
+    "tr": "okumak",
+    "alternatives": [],
+    "pos": "fiil",
+    "level": "A1",
+    "enExample": "I read a book before bed.",
+    "trExample": "Yatmadan önce kitap okurum.",
+    "note": "Yazılışı üç halde de aynıdır. V2 ve V3 ‘red’ gibi söylenir.",
+    "verb": {
+      "v1": "read",
+      "v2": "read",
+      "v3": "read",
+      "irregular": true
+    }
+  },
+  {
+    "id": "w-tell",
+    "en": "tell",
+    "tr": "anlatmak",
+    "alternatives": [
+      "söylemek"
+    ],
+    "pos": "fiil",
+    "level": "A1",
+    "enExample": "Tell me a story.",
+    "trExample": "Bana bir hikâye anlat.",
+    "verb": {
+      "v1": "tell",
+      "v2": "told",
+      "v3": "told",
+      "irregular": true
+    }
+  },
+  {
+    "id": "w-water",
+    "en": "water",
+    "tr": "su",
+    "alternatives": [],
+    "pos": "isim",
+    "level": "A1",
+    "enExample": "There is water in the bottle.",
+    "trExample": "Şişede su var."
+  },
+  {
+    "id": "w-small",
+    "en": "small",
+    "tr": "küçük",
+    "alternatives": [
+      "az"
+    ],
+    "pos": "sıfat",
+    "level": "A1",
+    "enExample": "They have a small garden.",
+    "trExample": "Küçük bir bahçeleri var."
+  },
+  {
+    "id": "w-call",
+    "en": "call",
+    "tr": "aramak",
+    "alternatives": [
+      "seslenmek",
+      "adlandırmak"
+    ],
+    "pos": "fiil",
+    "level": "A1",
+    "enExample": "I’ll call you tonight.",
+    "trExample": "Bu akşam seni arayacağım.",
+    "verb": {
+      "v1": "call",
+      "v2": "called",
+      "v3": "called",
+      "irregular": false
+    }
+  },
+  {
+    "id": "w-together",
+    "en": "together",
+    "tr": "birlikte",
+    "alternatives": [
+      "beraber"
+    ],
+    "pos": "zarf",
+    "level": "A1",
+    "enExample": "Let’s study together.",
+    "trExample": "Birlikte çalışalım."
+  },
+  {
+    "id": "w-early",
+    "en": "early",
+    "tr": "erken",
+    "alternatives": [
+      "erkenden"
+    ],
+    "pos": "zarf",
+    "level": "A1",
+    "enExample": "I woke up early today.",
+    "trExample": "Bugün erken uyandım."
+  },
+  {
+    "id": "w-often",
+    "en": "often",
+    "tr": "sık sık",
+    "alternatives": [
+      "çoğu zaman"
+    ],
+    "pos": "zarf",
+    "level": "A1",
+    "enExample": "We often go to the beach.",
+    "trExample": "Sık sık plaja gideriz."
+  },
+  {
+    "id": "w-friend",
+    "en": "friend",
+    "tr": "arkadaş",
+    "alternatives": [
+      "dost"
+    ],
+    "pos": "isim",
+    "level": "A1",
+    "enExample": "My friend lives nearby.",
+    "trExample": "Arkadaşım yakınlarda oturuyor."
+  },
+  {
+    "id": "w-buy",
+    "en": "buy",
+    "tr": "satın almak",
+    "alternatives": [
+      "almak"
+    ],
+    "pos": "fiil",
+    "level": "A1",
+    "enExample": "I buy fresh bread every morning.",
+    "trExample": "Her sabah taze ekmek alırım.",
+    "verb": {
+      "v1": "buy",
+      "v2": "bought",
+      "v3": "bought",
+      "irregular": true
+    }
+  },
+  {
+    "id": "w-soon",
+    "en": "soon",
+    "tr": "yakında",
+    "alternatives": [
+      "az sonra"
+    ],
+    "pos": "zarf",
+    "level": "A1",
+    "enExample": "See you soon.",
+    "trExample": "Yakında görüşürüz."
+  },
+  {
+    "id": "w-easy",
+    "en": "easy",
+    "tr": "kolay",
+    "alternatives": [
+      "rahat"
+    ],
+    "pos": "sıfat",
+    "level": "A1",
+    "enExample": "The first question is easy.",
+    "trExample": "İlk soru kolay."
+  },
+  {
+    "id": "w-bring",
+    "en": "bring",
+    "tr": "getirmek",
+    "alternatives": [],
+    "pos": "fiil",
+    "level": "A1",
+    "enExample": "Please bring a jacket.",
+    "trExample": "Lütfen bir ceket getir.",
+    "verb": {
+      "v1": "bring",
+      "v2": "brought",
+      "v3": "brought",
+      "irregular": true
+    }
+  },
+  {
+    "id": "w-stand",
+    "en": "stand",
+    "tr": "ayakta durmak",
+    "alternatives": [
+      "dikilmek",
+      "katlanmak"
+    ],
+    "pos": "fiil",
+    "level": "A1",
+    "enExample": "Please stand behind the line.",
+    "trExample": "Lütfen çizginin arkasında durun.",
+    "verb": {
+      "v1": "stand",
+      "v2": "stood",
+      "v3": "stood",
+      "irregular": true
+    }
+  },
+  {
+    "id": "w-eat",
+    "en": "eat",
+    "tr": "yemek",
+    "alternatives": [
+      "tüketmek"
+    ],
+    "pos": "fiil",
+    "level": "A1",
+    "enExample": "We eat lunch at noon.",
+    "trExample": "Öğle yemeğini saat on ikide yeriz.",
+    "verb": {
+      "v1": "eat",
+      "v2": "ate",
+      "v3": "eaten",
+      "irregular": true
+    }
+  },
+  {
+    "id": "w-sleep",
+    "en": "sleep",
+    "tr": "uyumak",
+    "alternatives": [],
+    "pos": "fiil",
+    "level": "A1",
+    "enExample": "The baby sleeps in this room.",
+    "trExample": "Bebek bu odada uyuyor.",
+    "verb": {
+      "v1": "sleep",
+      "v2": "slept",
+      "v3": "slept",
+      "irregular": true
+    }
+  },
+  {
+    "id": "w-write",
+    "en": "write",
+    "tr": "yazmak",
+    "alternatives": [],
+    "pos": "fiil",
+    "level": "A1",
+    "enExample": "Write your name here.",
+    "trExample": "Adını buraya yaz.",
+    "verb": {
+      "v1": "write",
+      "v2": "wrote",
+      "v3": "written",
+      "irregular": true
+    }
+  },
+  {
+    "id": "w-speak",
+    "en": "speak",
+    "tr": "konuşmak",
+    "alternatives": [],
+    "pos": "fiil",
+    "level": "A1",
+    "enExample": "Mina can speak English.",
+    "trExample": "Mina İngilizce konuşabiliyor.",
+    "verb": {
+      "v1": "speak",
+      "v2": "spoke",
+      "v3": "spoken",
+      "irregular": true
+    }
+  },
+  {
+    "id": "w-drink",
+    "en": "drink",
+    "tr": "içmek",
+    "alternatives": [],
+    "pos": "fiil",
+    "level": "A1",
+    "enExample": "I drink water after exercise.",
+    "trExample": "Egzersizden sonra su içerim.",
+    "verb": {
+      "v1": "drink",
+      "v2": "drank",
+      "v3": "drunk",
+      "irregular": true
+    }
+  },
+  {
+    "id": "w-sit",
+    "en": "sit",
+    "tr": "oturmak",
+    "alternatives": [],
+    "pos": "fiil",
+    "level": "A1",
+    "enExample": "You can sit next to me.",
+    "trExample": "Yanıma oturabilirsin.",
+    "verb": {
+      "v1": "sit",
+      "v2": "sat",
+      "v3": "sat",
+      "irregular": true
+    }
+  },
+  {
+    "id": "w-need",
+    "en": "need",
+    "tr": "ihtiyaç duymak",
+    "alternatives": [
+      "gerekmek"
+    ],
+    "pos": "fiil",
+    "level": "A2",
+    "enExample": "I need a little help.",
+    "trExample": "Biraz yardıma ihtiyacım var.",
+    "verb": {
+      "v1": "need",
+      "v2": "needed",
+      "v3": "needed",
+      "irregular": false
+    }
+  },
+  {
+    "id": "w-feel",
+    "en": "feel",
+    "tr": "hissetmek",
+    "alternatives": [],
+    "pos": "fiil",
+    "level": "A2",
+    "enExample": "I feel better today.",
+    "trExample": "Bugün kendimi daha iyi hissediyorum.",
+    "verb": {
+      "v1": "feel",
+      "v2": "felt",
+      "v3": "felt",
+      "irregular": true
+    }
+  },
+  {
+    "id": "w-keep",
+    "en": "keep",
+    "tr": "saklamak",
+    "alternatives": [
+      "tutmak",
+      "sürdürmek"
+    ],
+    "pos": "fiil",
+    "level": "A2",
+    "enExample": "You can keep the book.",
+    "trExample": "Kitap sende kalabilir.",
+    "verb": {
+      "v1": "keep",
+      "v2": "kept",
+      "v3": "kept",
+      "irregular": true
+    }
+  },
+  {
+    "id": "w-different",
+    "en": "different",
+    "tr": "farklı",
+    "alternatives": [
+      "değişik"
+    ],
+    "pos": "sıfat",
+    "level": "A2",
+    "enExample": "We have different plans.",
+    "trExample": "Farklı planlarımız var."
+  },
+  {
+    "id": "w-already",
+    "en": "already",
+    "tr": "çoktan",
+    "alternatives": [
+      "zaten"
+    ],
+    "pos": "zarf",
+    "level": "A2",
+    "enExample": "I’ve already sent the email.",
+    "trExample": "E-postayı çoktan gönderdim."
+  },
+  {
+    "id": "w-change",
+    "en": "change",
+    "tr": "değişiklik",
+    "alternatives": [
+      "değişim",
+      "para üstü"
+    ],
+    "pos": "isim",
+    "level": "A2",
+    "enExample": "There’s a change in our plans.",
+    "trExample": "Planlarımızda bir değişiklik var."
+  },
+  {
+    "id": "w-believe",
+    "en": "believe",
+    "tr": "inanmak",
+    "alternatives": [],
+    "pos": "fiil",
+    "level": "A2",
+    "enExample": "I believe you.",
+    "trExample": "Sana inanıyorum.",
+    "verb": {
+      "v1": "believe",
+      "v2": "believed",
+      "v3": "believed",
+      "irregular": false
+    }
+  },
+  {
+    "id": "w-try",
+    "en": "try",
+    "tr": "denemek",
+    "alternatives": [
+      "çabalamak"
+    ],
+    "pos": "fiil",
+    "level": "A2",
+    "enExample": "Try this soup.",
+    "trExample": "Bu çorbayı dene.",
+    "verb": {
+      "v1": "try",
+      "v2": "tried",
+      "v3": "tried",
+      "irregular": false
+    }
+  },
+  {
+    "id": "w-important",
+    "en": "important",
+    "tr": "önemli",
+    "alternatives": [],
+    "pos": "sıfat",
+    "level": "A2",
+    "enExample": "This is an important meeting.",
+    "trExample": "Bu önemli bir toplantı."
+  },
+  {
+    "id": "w-information",
+    "en": "information",
+    "tr": "bilgi",
+    "alternatives": [],
+    "pos": "isim",
+    "level": "A2",
+    "enExample": "I need more information about the course.",
+    "trExample": "Kurs hakkında daha fazla bilgiye ihtiyacım var."
+  },
+  {
+    "id": "w-become",
+    "en": "become",
+    "tr": "hâline gelmek",
+    "alternatives": [
+      "olmak",
+      "dönüşmek"
+    ],
+    "pos": "fiil",
+    "level": "A2",
+    "enExample": "She wants to become a pilot.",
+    "trExample": "Pilot olmak istiyor.",
+    "verb": {
+      "v1": "become",
+      "v2": "became",
+      "v3": "become",
+      "irregular": true
+    }
+  },
+  {
+    "id": "w-problem",
+    "en": "problem",
+    "tr": "sorun",
+    "alternatives": [
+      "problem"
+    ],
+    "pos": "isim",
+    "level": "A2",
+    "enExample": "We have a small problem.",
+    "trExample": "Küçük bir sorunumuz var."
+  },
+  {
+    "id": "w-almost",
+    "en": "almost",
+    "tr": "neredeyse",
+    "alternatives": [
+      "hemen hemen"
+    ],
+    "pos": "zarf",
+    "level": "A2",
+    "enExample": "It’s almost midnight.",
+    "trExample": "Saat neredeyse gece yarısı."
+  },
+  {
+    "id": "w-possible",
+    "en": "possible",
+    "tr": "mümkün",
+    "alternatives": [
+      "olası"
+    ],
+    "pos": "sıfat",
+    "level": "A2",
+    "enExample": "Is it possible to change the date?",
+    "trExample": "Tarihi değiştirmek mümkün mü?"
+  },
+  {
+    "id": "w-move",
+    "en": "move",
+    "tr": "hareket etmek",
+    "alternatives": [
+      "taşınmak",
+      "taşımak"
+    ],
+    "pos": "fiil",
+    "level": "A2",
+    "enExample": "Don’t move during the photo.",
+    "trExample": "Fotoğraf çekilirken kıpırdama.",
+    "verb": {
+      "v1": "move",
+      "v2": "moved",
+      "v3": "moved",
+      "irregular": false
+    }
+  },
+  {
+    "id": "w-leave",
+    "en": "leave",
+    "tr": "ayrılmak",
+    "alternatives": [
+      "bırakmak",
+      "terk etmek"
+    ],
+    "pos": "fiil",
+    "level": "A2",
+    "enExample": "We leave at seven tomorrow.",
+    "trExample": "Yarın saat yedide ayrılıyoruz.",
+    "verb": {
+      "v1": "leave",
+      "v2": "left",
+      "v3": "left",
+      "irregular": true
+    }
+  },
+  {
+    "id": "w-reason",
+    "en": "reason",
+    "tr": "neden",
+    "alternatives": [
+      "sebep",
+      "gerekçe"
+    ],
+    "pos": "isim",
+    "level": "A2",
+    "enExample": "What’s the reason for the delay?",
+    "trExample": "Gecikmenin sebebi nedir?"
+  },
+  {
+    "id": "w-quite",
+    "en": "quite",
+    "tr": "oldukça",
+    "alternatives": [
+      "epey",
+      "tamamen"
+    ],
+    "pos": "zarf",
+    "level": "A2",
+    "enExample": "It’s quite cold outside.",
+    "trExample": "Dışarısı oldukça soğuk."
+  },
+  {
+    "id": "w-ready",
+    "en": "ready",
+    "tr": "hazır",
+    "alternatives": [],
+    "pos": "sıfat",
+    "level": "A2",
+    "enExample": "Dinner is ready.",
+    "trExample": "Akşam yemeği hazır."
+  },
+  {
+    "id": "w-meet",
+    "en": "meet",
+    "tr": "buluşmak",
+    "alternatives": [
+      "tanışmak",
+      "karşılaşmak"
+    ],
+    "pos": "fiil",
+    "level": "A2",
+    "enExample": "Let’s meet outside the station.",
+    "trExample": "İstasyonun dışında buluşalım.",
+    "verb": {
+      "v1": "meet",
+      "v2": "met",
+      "v3": "met",
+      "irregular": true
+    }
+  },
+  {
+    "id": "w-break",
+    "en": "break",
+    "tr": "kırmak",
+    "alternatives": [
+      "bozmak",
+      "kırılmak"
+    ],
+    "pos": "fiil",
+    "level": "A2",
+    "enExample": "Be careful not to break the glass.",
+    "trExample": "Bardağı kırmamaya dikkat et.",
+    "verb": {
+      "v1": "break",
+      "v2": "broke",
+      "v3": "broken",
+      "irregular": true
+    }
+  },
+  {
+    "id": "w-answer",
+    "en": "answer",
+    "tr": "cevap",
+    "alternatives": [
+      "yanıt",
+      "çözüm"
+    ],
+    "pos": "isim",
+    "level": "A2",
+    "enExample": "I don’t know the answer.",
+    "trExample": "Cevabı bilmiyorum."
+  },
+  {
+    "id": "w-usually",
+    "en": "usually",
+    "tr": "genellikle",
+    "alternatives": [
+      "çoğunlukla"
+    ],
+    "pos": "zarf",
+    "level": "A2",
+    "enExample": "I usually walk to work.",
+    "trExample": "Genellikle işe yürürüm."
+  },
+  {
+    "id": "w-follow",
+    "en": "follow",
+    "tr": "takip etmek",
+    "alternatives": [
+      "izlemek",
+      "uymak"
+    ],
+    "pos": "fiil",
+    "level": "A2",
+    "enExample": "Follow the signs to the exit.",
+    "trExample": "Çıkışa gitmek için levhaları takip et.",
+    "verb": {
+      "v1": "follow",
+      "v2": "followed",
+      "v3": "followed",
+      "irregular": false
+    }
+  },
+  {
+    "id": "w-drive",
+    "en": "drive",
+    "tr": "araç sürmek",
+    "alternatives": [
+      "sürmek",
+      "götürmek"
+    ],
+    "pos": "fiil",
+    "level": "A2",
+    "enExample": "I drive to work on Mondays.",
+    "trExample": "Pazartesileri işe arabayla giderim.",
+    "verb": {
+      "v1": "drive",
+      "v2": "drove",
+      "v3": "driven",
+      "irregular": true
+    }
+  },
+  {
+    "id": "w-difficult",
+    "en": "difficult",
+    "tr": "zor",
+    "alternatives": [
+      "güç"
+    ],
+    "pos": "sıfat",
+    "level": "A2",
+    "enExample": "It’s a difficult choice.",
+    "trExample": "Zor bir seçim."
+  },
+  {
+    "id": "w-forget",
+    "en": "forget",
+    "tr": "unutmak",
+    "alternatives": [],
+    "pos": "fiil",
+    "level": "A2",
+    "enExample": "Don’t forget your passport.",
+    "trExample": "Pasaportunu unutma.",
+    "verb": {
+      "v1": "forget",
+      "v2": "forgot",
+      "v3": "forgotten",
+      "irregular": true
+    }
+  },
+  {
+    "id": "w-choose",
+    "en": "choose",
+    "tr": "seçmek",
+    "alternatives": [
+      "tercih etmek"
+    ],
+    "pos": "fiil",
+    "level": "A2",
+    "enExample": "You can choose any seat.",
+    "trExample": "İstediğin koltuğu seçebilirsin.",
+    "verb": {
+      "v1": "choose",
+      "v2": "chose",
+      "v3": "chosen",
+      "irregular": true
+    }
+  },
+  {
+    "id": "w-begin",
+    "en": "begin",
+    "tr": "başlamak",
+    "alternatives": [
+      "başlatmak"
+    ],
+    "pos": "fiil",
+    "level": "A2",
+    "enExample": "The lesson begins at nine.",
+    "trExample": "Ders saat dokuzda başlıyor.",
+    "verb": {
+      "v1": "begin",
+      "v2": "began",
+      "v3": "begun",
+      "irregular": true
+    }
+  },
+  {
+    "id": "w-slowly",
+    "en": "slowly",
+    "tr": "yavaşça",
+    "alternatives": [
+      "yavaş yavaş"
+    ],
+    "pos": "zarf",
+    "level": "A2",
+    "enExample": "Please speak slowly.",
+    "trExample": "Lütfen yavaş konuş."
+  },
+  {
+    "id": "w-available",
+    "en": "available",
+    "tr": "mevcut",
+    "alternatives": [
+      "müsait",
+      "kullanılabilir"
+    ],
+    "pos": "sıfat",
+    "level": "B1",
+    "enExample": "Is a table available for two?",
+    "trExample": "İki kişilik boş masa var mı?"
+  },
+  {
+    "id": "w-experience",
+    "en": "experience",
+    "tr": "deneyim",
+    "alternatives": [
+      "tecrübe",
+      "yaşantı"
+    ],
+    "pos": "isim",
+    "level": "B1",
+    "enExample": "The trip was a great experience.",
+    "trExample": "Gezi harika bir deneyimdi."
+  },
+  {
+    "id": "w-provide",
+    "en": "provide",
+    "tr": "sağlamak",
+    "alternatives": [
+      "temin etmek"
+    ],
+    "pos": "fiil",
+    "level": "B1",
+    "enExample": "The hotel provides free breakfast.",
+    "trExample": "Otel ücretsiz kahvaltı sağlıyor.",
+    "verb": {
+      "v1": "provide",
+      "v2": "provided",
+      "v3": "provided",
+      "irregular": false
+    }
+  },
+  {
+    "id": "w-decision",
+    "en": "decision",
+    "tr": "karar",
+    "alternatives": [],
+    "pos": "isim",
+    "level": "B1",
+    "enExample": "We made a decision this morning.",
+    "trExample": "Bu sabah bir karar verdik."
+  },
+  {
+    "id": "w-opportunity",
+    "en": "opportunity",
+    "tr": "fırsat",
+    "alternatives": [
+      "imkân"
+    ],
+    "pos": "isim",
+    "level": "B1",
+    "enExample": "It’s an opportunity to learn.",
+    "trExample": "Bu bir öğrenme fırsatı."
+  },
+  {
+    "id": "w-responsible",
+    "en": "responsible",
+    "tr": "sorumlu",
+    "alternatives": [
+      "yükümlü"
+    ],
+    "pos": "sıfat",
+    "level": "B1",
+    "enExample": "Who is responsible for this team?",
+    "trExample": "Bu ekipten kim sorumlu?"
+  },
+  {
+    "id": "w-avoid",
+    "en": "avoid",
+    "tr": "kaçınmak",
+    "alternatives": [
+      "uzak durmak"
+    ],
+    "pos": "fiil",
+    "level": "B1",
+    "enExample": "Try to avoid driving at night.",
+    "trExample": "Gece araba kullanmaktan kaçınmaya çalış.",
+    "verb": {
+      "v1": "avoid",
+      "v2": "avoided",
+      "v3": "avoided",
+      "irregular": false
+    }
+  },
+  {
+    "id": "w-improve",
+    "en": "improve",
+    "tr": "geliştirmek",
+    "alternatives": [
+      "iyileştirmek",
+      "gelişmek"
+    ],
+    "pos": "fiil",
+    "level": "B1",
+    "enExample": "I want to improve my English.",
+    "trExample": "İngilizcemi geliştirmek istiyorum.",
+    "verb": {
+      "v1": "improve",
+      "v2": "improved",
+      "v3": "improved",
+      "irregular": false
+    }
+  },
+  {
+    "id": "w-suggest",
+    "en": "suggest",
+    "tr": "önermek",
+    "alternatives": [
+      "ima etmek"
+    ],
+    "pos": "fiil",
+    "level": "B1",
+    "enExample": "I suggest taking a short break.",
+    "trExample": "Kısa bir mola vermeyi öneriyorum.",
+    "verb": {
+      "v1": "suggest",
+      "v2": "suggested",
+      "v3": "suggested",
+      "irregular": false
+    }
+  },
+  {
+    "id": "w-achieve",
+    "en": "achieve",
+    "tr": "başarmak",
+    "alternatives": [
+      "ulaşmak"
+    ],
+    "pos": "fiil",
+    "level": "B1",
+    "enExample": "She worked hard to achieve her goal.",
+    "trExample": "Hedefine ulaşmak için çok çalıştı.",
+    "verb": {
+      "v1": "achieve",
+      "v2": "achieved",
+      "v3": "achieved",
+      "irregular": false
+    }
+  },
+  {
+    "id": "w-evidence",
+    "en": "evidence",
+    "tr": "kanıt",
+    "alternatives": [
+      "delil",
+      "bulgu"
+    ],
+    "pos": "isim",
+    "level": "B2",
+    "enExample": "We need evidence before we decide.",
+    "trExample": "Karar vermeden önce kanıta ihtiyacımız var."
+  },
+  {
+    "id": "w-significant",
+    "en": "significant",
+    "tr": "kayda değer",
+    "alternatives": [
+      "önemli",
+      "anlamlı"
+    ],
+    "pos": "sıfat",
+    "level": "B2",
+    "enExample": "There was significant growth this year.",
+    "trExample": "Bu yıl kayda değer bir büyüme oldu."
+  },
+  {
+    "id": "w-approach",
+    "en": "approach",
+    "tr": "yaklaşım",
+    "alternatives": [
+      "yöntem"
+    ],
+    "pos": "isim",
+    "level": "B2",
+    "enExample": "Let’s try a different approach.",
+    "trExample": "Farklı bir yaklaşım deneyelim."
+  },
+  {
+    "id": "w-apparently",
+    "en": "apparently",
+    "tr": "görünüşe göre",
+    "alternatives": [
+      "anlaşılan"
+    ],
+    "pos": "zarf",
+    "level": "B2",
+    "enExample": "Apparently, the train is late.",
+    "trExample": "Görünüşe göre tren gecikmiş."
+  },
+  {
+    "id": "w-maintain",
+    "en": "maintain",
+    "tr": "sürdürmek",
+    "alternatives": [
+      "korumak",
+      "bakımını yapmak"
+    ],
+    "pos": "fiil",
+    "level": "B2",
+    "enExample": "It takes effort to maintain a routine.",
+    "trExample": "Bir rutini sürdürmek emek ister.",
+    "verb": {
+      "v1": "maintain",
+      "v2": "maintained",
+      "v3": "maintained",
+      "irregular": false
+    }
+  },
+  {
+    "id": "w-reliable",
+    "en": "reliable",
+    "tr": "güvenilir",
+    "alternatives": [
+      "sağlam"
+    ],
+    "pos": "sıfat",
+    "level": "B2",
+    "enExample": "We need a reliable source.",
+    "trExample": "Güvenilir bir kaynağa ihtiyacımız var."
+  },
+  {
+    "id": "w-gradually",
+    "en": "gradually",
+    "tr": "giderek",
+    "alternatives": [
+      "aşamalı olarak",
+      "yavaş yavaş"
+    ],
+    "pos": "zarf",
+    "level": "B2",
+    "enExample": "Her confidence grew gradually.",
+    "trExample": "Kendine güveni zamanla arttı."
+  },
+  {
+    "id": "w-consequence",
+    "en": "consequence",
+    "tr": "sonuç",
+    "alternatives": [
+      "netice",
+      "olumsuz sonuç"
+    ],
+    "pos": "isim",
+    "level": "B2",
+    "enExample": "Every choice has a consequence.",
+    "trExample": "Her seçimin bir sonucu vardır."
+  },
+  {
+    "id": "w-evaluate",
+    "en": "evaluate",
+    "tr": "değerlendirmek",
+    "alternatives": [],
+    "pos": "fiil",
+    "level": "B2",
+    "enExample": "We need to evaluate the results.",
+    "trExample": "Sonuçları değerlendirmemiz gerekiyor.",
+    "verb": {
+      "v1": "evaluate",
+      "v2": "evaluated",
+      "v3": "evaluated",
+      "irregular": false
+    }
+  },
+  {
+    "id": "w-emphasize",
+    "en": "emphasize",
+    "tr": "vurgulamak",
+    "alternatives": [
+      "üzerinde durmak"
+    ],
+    "pos": "fiil",
+    "level": "B2",
+    "enExample": "The teacher emphasized the main point.",
+    "trExample": "Öğretmen ana noktayı vurguladı.",
+    "verb": {
+      "v1": "emphasize",
+      "v2": "emphasized",
+      "v3": "emphasized",
+      "irregular": false
+    }
+  },
+  {
+    "id": "w-subtle",
+    "en": "subtle",
+    "tr": "ince",
+    "alternatives": [
+      "hemen fark edilmeyen"
+    ],
+    "pos": "sıfat",
+    "level": "C1",
+    "enExample": "There is a subtle difference in tone.",
+    "trExample": "Tonda ince bir fark var."
+  },
+  {
+    "id": "w-arguably",
+    "en": "arguably",
+    "tr": "denebilir ki",
+    "alternatives": [],
+    "pos": "zarf",
+    "level": "C1",
+    "enExample": "This is arguably her best work.",
+    "trExample": "Bunun onun en iyi eseri olduğu söylenebilir."
+  },
+  {
+    "id": "w-scrutiny",
+    "en": "scrutiny",
+    "tr": "titiz inceleme",
+    "alternatives": [
+      "yakından denetim"
+    ],
+    "pos": "isim",
+    "level": "C1",
+    "enExample": "The proposal is under public scrutiny.",
+    "trExample": "Teklif kamuoyu tarafından yakından inceleniyor."
+  },
+  {
+    "id": "w-undermine",
+    "en": "undermine",
+    "tr": "zayıflatmak",
+    "alternatives": [
+      "baltalamak",
+      "temelini sarsmak"
+    ],
+    "pos": "fiil",
+    "level": "C1",
+    "enExample": "Broken promises undermine trust.",
+    "trExample": "Tutulmayan sözler güveni zayıflatır.",
+    "verb": {
+      "v1": "undermine",
+      "v2": "undermined",
+      "v3": "undermined",
+      "irregular": false
+    }
+  },
+  {
+    "id": "w-coherent",
+    "en": "coherent",
+    "tr": "tutarlı",
+    "alternatives": [
+      "bağlantılı",
+      "anlaşılır"
+    ],
+    "pos": "sıfat",
+    "level": "C1",
+    "enExample": "The report gives a coherent account of the events.",
+    "trExample": "Rapor olayları tutarlı biçimde anlatıyor."
+  },
+  {
+    "id": "w-inherently",
+    "en": "inherently",
+    "tr": "doğası gereği",
+    "alternatives": [
+      "özünde"
+    ],
+    "pos": "zarf",
+    "level": "C1",
+    "enExample": "The process is inherently slow.",
+    "trExample": "Süreç doğası gereği yavaş."
+  },
+  {
+    "id": "w-resilience",
+    "en": "resilience",
+    "tr": "dayanıklılık",
+    "alternatives": [
+      "toparlanma gücü"
+    ],
+    "pos": "isim",
+    "level": "C1",
+    "enExample": "The team showed resilience after the setback.",
+    "trExample": "Takım aksilikten sonra toparlanma gücü gösterdi."
+  },
+  {
+    "id": "w-mitigate",
+    "en": "mitigate",
+    "tr": "hafifletmek",
+    "alternatives": [
+      "etkisini azaltmak"
+    ],
+    "pos": "fiil",
+    "level": "C1",
+    "enExample": "Trees help mitigate the effects of heat.",
+    "trExample": "Ağaçlar sıcaklığın etkilerini hafifletmeye yardımcı olur.",
+    "verb": {
+      "v1": "mitigate",
+      "v2": "mitigated",
+      "v3": "mitigated",
+      "irregular": false
+    }
+  },
+  {
+    "id": "w-articulate",
+    "en": "articulate",
+    "tr": "açıkça ifade etmek",
+    "alternatives": [
+      "dile getirmek"
+    ],
+    "pos": "fiil",
+    "level": "C1",
+    "enExample": "She articulated her concerns clearly.",
+    "trExample": "Kaygılarını açıkça dile getirdi.",
+    "verb": {
+      "v1": "articulate",
+      "v2": "articulated",
+      "v3": "articulated",
+      "irregular": false
+    }
+  },
+  {
+    "id": "w-ambiguity",
+    "en": "ambiguity",
+    "tr": "belirsizlik",
+    "alternatives": [
+      "çok anlamlılık"
+    ],
+    "pos": "isim",
+    "level": "C1",
+    "enExample": "The wording creates ambiguity.",
+    "trExample": "İfade biçimi belirsizlik yaratıyor."
+  }
+]
