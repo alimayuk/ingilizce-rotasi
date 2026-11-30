@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { useCatalog } from './study-catalog'
 import { MeaningCredit, SentenceCredit, WordExample, WordForms } from './meaning-credit'
 import { LessonHelp } from './lesson-help'
-import { wordSectionDone, type makeBank } from './study-bank'
+import { remainingSectionWords, wordSectionDone, wordSectionQuestions, type makeBank } from './study-bank'
 import { BookOpen, Check, CircleAlert, Clock, Library, LockKeyhole, Play, Search, Star } from 'lucide-react'
 import { conversation, conversationQuestions, findLessons, grammar, lessonGroup, sentences, tenses, type Category } from './content'
 import { searchText } from './search'
@@ -12,12 +12,12 @@ import { createQuiz, levels, libraryTarget, moduleNames, verbQuestions, verbSect
 import type { Lesson, Quiz, Word } from './types'
 import { Back, Empty, Heading, IconTile, RowLink, nav } from './ui'
 type Start = (quiz: Quiz) => void
-export function sectionQuiz(verb: boolean, index: number, bank: ReturnType<typeof makeBank>) {
-  const group = verb ? verbSections[index] : bank.sections[index].items
+export function sectionQuiz(verb: boolean, index: number, bank: ReturnType<typeof makeBank>, progress: Progress) {
+  const group = verb ? verbSections[index] : wordSectionQuestions(bank.sections[index],progress)
   const id = verb ? 'vsec-' + (index+1) : bank.sections[index].id
   return createQuiz(id, verb ? 'verbs' : 'words', (verb ? 'Fiiller' : bank.sections[index].level) + ' · Bölüm ' + (index+1), verb ? verbQuestions(group) : group.map(word=>wordQuestion(word,bank.words)), true)
 }
-export function Sections({ verb, progress, start }: { verb: boolean; progress: Progress; start: Start }) {
+export function Sections({ verb, progress, start, resumeWords }: { verb: boolean; progress: Progress; start: Start; resumeWords: () => void }) {
   const [preview, setPreview] = useState<number | null>(null)
   const [table, setTable] = useState(false)
   const {bank} = useCatalog()
@@ -25,19 +25,27 @@ export function Sections({ verb, progress, start }: { verb: boolean; progress: P
   const groups = verb ? verbSections : bank.sections.map(group=>group.items)
   const ids = verb ? verbSections.map((_,i)=>'vsec-'+(i+1)) : bank.sections.map(group=>group.id)
   const firstIncomplete = verb ? -1 : bank.sections.findIndex(section=>!wordSectionDone(section,progress))
+  const activeWords = !verb && progress.quiz?.module === 'words' && !progress.quiz.done
+  const legacy = useMemo(()=>verb ? [] : [...progress.wordCompletions.values()].filter(quiz=>!quiz.id.startsWith('wsec-level-')),[verb,progress.wordCompletions])
   const [level,setLevel] = useState('')
   const shown = groups.map((_,index)=>index).filter(index=>verb || !level || bank.sections[index].level===level)
   const pageSize = 15
   const pages = Math.ceil(shown.length/pageSize)
   const current = Math.min(page,Math.max(0,pages-1))
   const offset = current*pageSize
-  if (verb && (table || preview !== null)) return <><Back onClick={() => { setPreview(null); setTable(false) }}>Fiillere dön</Back><Heading title={table ? 'Fiil kılavuzu' : 'Fiiller · Bölüm ' + (preview! + 1)} description="Fiil biçimlerini bağlam içinde incele." action={preview !== null && <button className="primary" onClick={() => start(sectionQuiz(true,preview,bank))}><Play size={17}/> Teste başla</button>}/><VerbGuide items={table ? verbs : groups[preview!]}/></>
+  if (verb && (table || preview !== null)) return <><Back onClick={() => { setPreview(null); setTable(false) }}>Fiillere dön</Back><Heading title={table ? 'Fiil kılavuzu' : 'Fiiller · Bölüm ' + (preview! + 1)} description="Fiil biçimlerini bağlam içinde incele." action={preview !== null && <button className="primary" onClick={() => start(sectionQuiz(true,preview,bank,progress))}><Play size={17}/> Teste başla</button>}/><VerbGuide items={table ? verbs : groups[preview!]}/></>
   return <>
-    <Heading title={verb ? 'Fiiller' : 'Kelime Öğren'} description={verb ? 'Düzenli ve düzensiz fiillerin V1, V2 ve V3 biçimlerini çalış.' : 'Bir sonraki bölümü açmak için 10 kelimeyi art arda doğru cevapla.'}
+    <Heading title={verb ? 'Fiiller' : 'Kelime Öğren'} description={verb ? 'Düzenli ve düzensiz fiillerin V1, V2 ve V3 biçimlerini çalış.' : 'Sıradaki bölümü açmak için kalan kelimeleri art arda doğru cevapla.'}
       action={verb ? <button className="secondary" onClick={() => setTable(true)}>Fiil kılavuzu</button> : <span className="level-pill">{groups.length.toLocaleString('tr-TR')} bölüm hazır</span>}/>
     {!verb && <div className="inline-note"><BookOpen size={19}/><span>{bank.words.length.toLocaleString('tr-TR')} test kartı çalışmaya hazır.{bank.listSize>0 && ' Oxford listelerinden ' + bank.readyFromList.toLocaleString('tr-TR') + ' / ' + bank.listSize.toLocaleString('tr-TR') + ' girdi.'}</span></div>}
     {!verb && (!bank.listSize || bank.readyFromList<bank.listSize) && <a className="text-button back" href="#library">Oxford test kartlarını içe aktar</a>}
+    {!verb && progress.started > 0 && <div className="inline-note"><Check size={19}/><span>{progress.started.toLocaleString('tr-TR')} kelime çalışıldı · {progress.wordCompletions.size.toLocaleString('tr-TR')} kelime testi tamamlandı.</span></div>}
+    {legacy.length > 0 && <details className="panel padded topic-details mb-4"><summary>Önceki rotada tamamladığın bölümler ({legacy.length.toLocaleString('tr-TR')})</summary><ul>{legacy.map(quiz=><li key={quiz.id}>
+      <span><strong>{quiz.title}</strong> · <span lang="en">{quiz.questions.slice(0,3).map(question=>question.prompt).join(', ')}</span></span>
+      <button className="secondary" onClick={()=>start(createQuiz(quiz.id,'words',quiz.title,quiz.questions,true))}>Tekrar çöz</button>
+    </li>)}</ul></details>}
     {!verb && <div className="actions library-tabs">
+      {(activeWords || firstIncomplete >= 0) && progress.started > 0 && <button className="primary" onClick={resumeWords}><Play size={17}/>{activeWords ? 'Kaldığım yerden devam et' : 'Sıradaki bölüme başla'}</button>}
       <label>Seviye <select value={level} onChange={e=>{setLevel(e.target.value);setPage(0)}}><option value="">Tüm seviyeler</option>{levels.filter(value=>bank.sections.some(section=>section.level===value)).map(value=><option key={value}>{value}</option>)}</select></label>
       {firstIncomplete >= pageSize && <button className="secondary" onClick={()=>{setLevel('');setPage(Math.floor(firstIncomplete/pageSize))}}>Açık bölümü göster</button>}
     </div>}
@@ -45,11 +53,14 @@ export function Sections({ verb, progress, start }: { verb: boolean; progress: P
       const group = groups[index]
       const id = ids[index]
       const done = verb ? progress.completed.has(id) : wordSectionDone(bank.sections[index],progress)
+      const section = verb ? null : bank.sections[index]
+      const credited = section && section.required.length-remainingSectionWords(section,progress.byWord).length
       const locked = !done && (verb ? index > 0 && !progress.completed.has(ids[index-1]) : index !== firstIncomplete)
       return <article className={'panel section-card' + (locked ? ' locked' : '')} key={id}>
         <div><IconTile icon={done ? Check : locked ? LockKeyhole : BookOpen} accent={done ? 'mint' : locked ? 'quiet' : 'purple'}/><span className="tag">{group[0].level}</span></div>
         <small>Bölüm {index+1}</small><h2 lang="en">{verb ? group[0].en + ' – ' + group.at(-1)!.en : group.slice(0,3).map(word => word.en).join(', ')}</h2><p>{group.length} {verb ? 'fiil' : 'kelime'} · {done ? 'Tamamlandı' : locked ? 'Kilitli' : 'Çalışmaya açık'}</p>
-        <button className={locked ? 'secondary' : done ? 'secondary' : 'primary'} disabled={locked} onClick={() => verb ? setPreview(index) : start(sectionQuiz(false,index,bank))}>{locked ? 'Önceki bölümü tamamla' : verb ? 'Fiilleri incele' : done ? 'Tekrar çöz' : 'Bölümü aç'}</button>
+        {!done && !!credited && <p>{credited} / {section!.required.length} kelime çalışıldı</p>}
+        <button className={locked ? 'secondary' : done ? 'secondary' : 'primary'} disabled={locked} onClick={() => verb ? setPreview(index) : start(sectionQuiz(false,index,bank,progress))}>{locked ? 'Önceki bölümü tamamla' : verb ? 'Fiilleri incele' : done ? 'Tekrar çöz' : 'Bölümü aç'}</button>
       </article>
     })}</div>
     {pages>1 && <div className="pagination"><button className="secondary" disabled={!current} onClick={()=>setPage(current-1)}>Önceki sayfa</button><span>{current+1} / {pages}</span><button className="secondary" disabled={current+1===pages} onClick={()=>setPage(current+1)}>Sonraki sayfa</button></div>}

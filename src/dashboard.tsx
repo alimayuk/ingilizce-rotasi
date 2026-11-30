@@ -44,7 +44,6 @@ export function duration(seconds: number) {
 }
 export function Dashboard({ progress: p, today, go, resume }: { progress: Progress; today: string; go: (page: Page) => void; resume: () => void }) {
   const {bank:{sections:wordSections,words}} = useCatalog()
-  const sections = wordSections.filter(section=>wordSectionDone(section,p)).length
   const currentLevel = wordSections.find(section => !wordSectionDone(section,p))?.level ?? words.at(-1)!.level
   const accuracy = percent(p.right, p.right + p.wrong)
   const total = Math.max(target,words.length)
@@ -58,7 +57,7 @@ export function Dashboard({ progress: p, today, go, resume }: { progress: Progre
     </section>
     <div className="metrics-grid">
       <Metric label="Öğrenilen kelime" value={p.learned} hint={p.today.mastered + ' kelime bugün öğrenildi'} icon={BookOpen} accent="purple"/>
-      <Metric label="Tamamlanan bölüm" value={sections} hint={wordSections.length + ' bölüm kullanıma açık'} icon={Layers3} accent="blue"/>
+      <Metric label="Tamamlanan kelime testi" value={p.wordCompletions.size} hint={p.started + ' kelime çalışıldı'} icon={Layers3} accent="blue"/>
       <Metric label="Başarı oranı" value={pct(accuracy)} hint={p.right + ' doğru · ' + p.wrong + ' yanlış'} icon={CircleGauge} accent="mint"/>
       <Metric label="Çalışma serisi" value={p.streak + ' gün'} hint={'En uzun seri ' + p.longest + ' gün'} icon={Flame} accent="orange"/>
     </div>

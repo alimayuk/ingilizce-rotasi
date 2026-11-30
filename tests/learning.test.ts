@@ -58,6 +58,16 @@ describe('10 soruluk hatasız bölümler', () => {
   })
 })
 describe('tekrar takvimi ve istatistikler', () => {
+  it('önceki kelime bölümünü tamamlanmış olarak gösterir ve tekrar çözmeleri tek sayar', () => {
+    const {outcomes,quiz} = complete()
+    const completion = outcomes.at(-1)!
+    const events = [event(completion),event(completion)]
+    const p = derive(events,today)
+    expect(p.wordCompletions.size).toBe(1)
+    expect(p.wordCompletions.get('wsec-1')).toEqual(quiz)
+    expect(p.started).toBe(10)
+    expect(derive([...events,event({type:'reset'})],today).wordCompletions.size).toBe(0)
+  })
   it('yalnızca tamamlanan bölüm kelimeyi ertesi gün tekrar listesine alır ve yedi başarılı tekrarla öğrenildi sayar', () => {
     const { outcomes } = complete()
     const events = outcomes.map((outcome,i) => ({...event(outcome), at:date(today)+i}))

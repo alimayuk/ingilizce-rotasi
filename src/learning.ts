@@ -151,6 +151,7 @@ export function derive(events: StudyEvent[], today = dayKey()) {
   let lastTitle = ''
   let settings = { ...defaultSettings }
   const completed = new Set<string>(), favorites = new Set<string>(), days = new Set<string>()
+  const wordCompletions = new Map<string,Quiz>()
   const byWord = new Map<string, WordProgress>(), answers = new Map<string, AnswerProgress>(), daily = new Map<string, Daily>()
   let right = 0, wrong = 0
   const learning = {right:0, wrong:0}, review = {right:0, wrong:0}
@@ -185,7 +186,10 @@ export function derive(events: StudyEvent[], today = dayKey()) {
       }
       byWord.set(question.wordId, progress)
     }
-    if (event.completion) completed.add(event.completion)
+    if (event.completion) {
+      completed.add(event.completion)
+      if (event.module === 'words') wordCompletions.set(event.completion,event.quiz)
+    }
     for (const id of event.learned) {
       const progress = byWord.get(id) ?? emptyProgress()
       if (!progress.introduced) {
@@ -208,7 +212,7 @@ export function derive(events: StudyEvent[], today = dayKey()) {
   }
   let streak = 0, cursor = days.has(today) ? today : shiftDay(today, -1)
   while (days.has(cursor)) { streak++; cursor = shiftDay(cursor, -1) }
-  return { quiz, lastTitle, settings, completed, favorites, byWord, daily, right, wrong, learning, review, started, learned, due, mistakes, streak, longest, today: daily.get(today) ?? emptyDaily() }
+  return { quiz, lastTitle, settings, completed, wordCompletions, favorites, byWord, daily, right, wrong, learning, review, started, learned, due, mistakes, streak, longest, today: daily.get(today) ?? emptyDaily() }
 }
 export type Progress = ReturnType<typeof derive>
 export function wordStatus(progress: WordProgress | undefined, today = dayKey()) {

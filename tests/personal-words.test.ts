@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto'
 import { describe, expect, it } from 'vitest'
 import { loadLocal, loadPersonalList, storePersonalList } from '../src/persistence'
-import { makeBank, wordSectionDone } from '../src/study-bank'
+import { makeBank, wordSectionDone, wordSectionQuestions } from '../src/study-bank'
 import { createQuiz, derive, grade, levels, mergeEvents, wordQuestion } from '../src/learning'
 import type { StudyEvent } from '../src/types'
 import { parsePersonalText, readPersonalFile, readPersonalJson } from '../src/personal-words'
@@ -64,6 +64,7 @@ describe('kişisel Oxford eki', () => {
     }
     const p = derive(mergeEvents([],log))
     expect(p.completed.has(first.id)).toBe(true)
+    expect(p.wordCompletions.get(first.id)).toEqual(quiz)
     expect(p.byWord.get(first.items[0].id)?.due).toBeTruthy()
   },15000)
   it.skipIf(Object.keys(personal).length === 0)('Oxford listesini tek bir A1–C1 rotasında sunar ve mevcut kelime ilerlemesini korur', () => {
@@ -86,6 +87,9 @@ describe('kişisel Oxford eki', () => {
     expect(wordSectionDone(first,progress)).toBe(true)
     progress.byWord.delete(first.required[0].id)
     expect(wordSectionDone(first,progress)).toBe(false)
+    expect(wordSectionQuestions(first,progress)).toEqual([first.required[0]])
+    progress.byWord.clear()
+    expect(wordSectionQuestions(first,progress)).toEqual(first.items)
     expect(bank.byEntry.get('oxford-3000:ability')?.tr).toBeTruthy()
     expect(bank.byEntry.get('oxford-3000:fine')?.tr).toBe('iyi')
     expect(bank.byEntry.get('oxford-5000:fine')?.tr).toBe('ceza')

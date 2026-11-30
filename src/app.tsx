@@ -59,12 +59,6 @@ function Workspace({ account }: { account: string }) {
     setStarting(true)
     try { await study.record({type:'session',quiz}); go('quiz') } catch { setUiError('Çalışma başlatılamadı.') } finally { setStarting(false) }
   }
-  const resume = () => {
-    if (p.quiz && !p.quiz.done) {go('quiz'); return}
-    const first = bank.sections.findIndex(section => !wordSectionDone(section,p))
-    if (first < 0) go('words')
-    else void start(sectionQuiz(false,first,bank))
-  }
   const toggle = (id: string) => { void study.record({type:'favorite',wordId:id,value:!p.favorites.has(id)}).catch(() => {}) }
   const client = cloud
   const logout = client ? () => {
@@ -74,13 +68,22 @@ function Workspace({ account }: { account: string }) {
   const [sectionType, sectionNumber] = quiz?.id.split('-') ?? []
   const number = Number(sectionNumber)
   const firstIncomplete = bank.sections.findIndex(section=>!wordSectionDone(section,p))
+  const resumeWords = () => {
+    if (quiz?.module === 'words' && !quiz.done) {go('quiz'); return}
+    if (firstIncomplete < 0) go('words')
+    else void start(sectionQuiz(false,firstIncomplete,bank,p))
+  }
+  const resume = () => {
+    if (quiz && !quiz.done) go('quiz')
+    else resumeWords()
+  }
   const next = !quiz || !p.completed.has(quiz.id) ? undefined
-    : quiz.module === 'words' && firstIncomplete >= 0 ? () => void start(sectionQuiz(false,firstIncomplete,bank))
-      : sectionType === 'vsec' && number < verbSections.length ? () => void start(sectionQuiz(true,number,bank)) : undefined
+    : quiz.module === 'words' && firstIncomplete >= 0 ? () => void start(sectionQuiz(false,firstIncomplete,bank,p))
+      : sectionType === 'vsec' && number < verbSections.length ? () => void start(sectionQuiz(true,number,bank,p)) : undefined
   const content = () => {
     switch(page) {
       case 'home': return <Dashboard progress={p} today={study.today} go={go} resume={resume}/>
-      case 'words': case 'verbs': return <Sections key={page} verb={page==='verbs'} progress={p} start={start}/>
+      case 'words': case 'verbs': return <Sections key={page} verb={page==='verbs'} progress={p} start={start} resumeWords={resumeWords}/>
       case 'courses': return <><Heading title="Dersler" description="Kelimelerini gramer, fiil ve cümle pratiğiyle kullan."/><NavigationCards items={courses} go={go}/></>
       case 'more': return <><Heading title="Diğer" description="Kütüphanene, ilerleme kayıtlarına ve ayarlarına ulaş."/><NavigationCards items={['library',...progressNav]} go={go}/></>
       case 'grammar': case 'tenses': return <Lessons key={page} kind={page} progress={p} start={start}/>

@@ -26,8 +26,17 @@ function personalStudyWord(entry: PersonalWord): Word | undefined {
 }
 const curatedFrequency: Record<string,number> = frequencies.scores
 type RouteSection = {id:string; items:Word[]; required:Word[]; level:Word['level']}
+type IntroducedWords = ReadonlyMap<string,{introduced?:string}>
+export function remainingSectionWords(section: RouteSection, byWord: IntroducedWords) {
+  return section.required.filter(word=>!byWord.get(word.id)?.introduced)
+}
 export function wordSectionDone(section: RouteSection, progress: {completed:Set<string>;byWord:Map<string,{introduced?:string}>}) {
   return progress.completed.has(section.id) || section.required.every(word=>progress.byWord.get(word.id)?.introduced)
+}
+export function wordSectionQuestions(section: RouteSection, progress: {completed:Set<string>;byWord:IntroducedWords}) {
+  const remaining = remainingSectionWords(section,progress.byWord)
+  if (progress.completed.has(section.id) || !remaining.length) return section.items
+  return remaining.length < section.required.length ? remaining : section.items
 }
 export function makeBank(entries: PersonalWord[]) {
   const wordById = new Map(words.map(word=>[word.id,word]))
