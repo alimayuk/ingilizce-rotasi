@@ -5,6 +5,7 @@ import { Activity, countPrefix, duration, Metric, pct, percent } from './dashboa
 import { grammar, tenses } from './content'
 import { levels, levelNames, shiftDay, verbSections } from './learning'
 import { useCatalog } from './study-catalog'
+import { wordSectionDone } from './study-bank'
 import { readBackup } from './persistence'
 import type { Settings } from './types'
 import { Empty, Heading, IconTile, ProgressBar } from './ui'
@@ -19,7 +20,7 @@ export function Stats({ study }: { study: Study }) {
   return <><Heading title="İstatistikler" description="Çalışma süreni, doğruluk oranını ve kalıcı öğrenme ilerlemeni incele."/>
     <div className="metrics-grid">
       <Metric label="Çalışılan kelime" value={p.byWord.size} hint={p.started + ' kelime tekrar planında'} icon={BookOpen} accent="purple"/>
-      <Metric label="Öğrenilen kelime" value={p.learned} hint={wordSections.filter(section=>p.completed.has(section.id)).length + ' / ' + wordSections.length + ' kelime bölümü'} icon={Target} accent="mint"/>
+      <Metric label="Öğrenilen kelime" value={p.learned} hint={wordSections.filter(section=>wordSectionDone(section,p)).length + ' / ' + wordSections.length + ' kelime bölümü'} icon={Target} accent="mint"/>
       <Metric label="Çözülen soru" value={p.right+p.wrong} hint={p.right + ' doğru · ' + p.wrong + ' yanlış'} icon={ActivityIcon} accent="blue"/>
       <Metric label="Başarı oranı" value={pct(current)} hint={p.streak + ' gün seri · En uzun ' + p.longest + ' gün'} icon={Flame} accent="orange"/>
     </div>

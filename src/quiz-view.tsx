@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { Check, CircleCheck, RotateCcw, X } from 'lucide-react'
-import { grade, type Progress } from './learning'
+import { Check, CircleCheck, RotateCcw, Star, X } from 'lucide-react'
+import { grade, restartAttempt, type Progress } from './learning'
 import type { EventData, Quiz } from './types'
 import { Back, IconTile, ProgressBar } from './ui'
 import { SentenceCredit } from './meaning-credit'
 type Feedback = ReturnType<typeof grade> & { indexBefore: number }
 
-export function QuizView({ quiz, settings, record, exit, retry, next }: {
+export function QuizView({ quiz, settings, record, exit, retry, next, favorites, toggleFavorite }: {
   quiz: Quiz; settings: Progress['settings']; record: (event: EventData) => Promise<void>; exit: () => void; retry: () => void; next?: () => void
+  favorites: Set<string>; toggleFavorite: (wordId: string) => void
 }) {
   const [result, setResult] = useState<Feedback | null>(null)
   const [saving, setSaving] = useState(false)
@@ -17,20 +18,27 @@ export function QuizView({ quiz, settings, record, exit, retry, next }: {
   const prompt = useRef<HTMLHeadingElement>(null)
   const clear = () => { setResult(null); setTyped(''); setSelectedTokens([]); locked.current = false }
   useEffect(() => {
-    if (!result || !quiz.perfect) return
-    const timer = window.setTimeout(clear, result.correct ? settings.delay : settings.explain ? 2350 : 1150)
+    if (!result?.correct || !quiz.perfect) return
+    const timer = window.setTimeout(clear, settings.delay)
     return () => window.clearTimeout(timer)
-  }, [result, quiz.perfect, settings.delay, settings.explain])
+  }, [result, quiz.perfect, settings.delay])
   useEffect(() => { if (!result && quiz.index > 0) prompt.current?.focus({ preventScroll: true }) }, [quiz.index, result])
   const answer = async (value: string) => {
-    if (locked.current || !value.trim()) return
+    if (locked.current || quiz.restartAfter !== undefined || !value.trim()) return
     locked.current = true
     setSaving(true)
     const event = grade(quiz, value)
     try {
       await record(event)
-      setResult({ ...event, indexBefore: quiz.index })
+      if (event.quiz.restartAfter === undefined) setResult({ ...event, indexBefore: quiz.index })
     } catch { locked.current = false } finally { setSaving(false) }
+  }
+  const resetAttempt = async () => {
+    if (saving || quiz.restartAfter === undefined) return
+    setSaving(true)
+    try { await record({type:'session',quiz:restartAttempt(quiz)}); clear(); prompt.current?.focus({preventScroll:true}) }
+    catch { /* The workspace reports the save error. */ }
+    finally { setSaving(false) }
   }
   if (quiz.done && !result) {
     const success = quiz.perfect || quiz.attemptCorrect / quiz.questions.length >= 0.7
@@ -43,17 +51,20 @@ export function QuizView({ quiz, settings, record, exit, retry, next }: {
     </section></div>
   }
   const question = result?.question ?? quiz.questions[quiz.index]
+  const waitingForRestart = quiz.restartAfter !== undefined
+  const selected = quiz.restartAfter ?? result?.selected
+  const favorited = question.wordId ? favorites.has(question.wordId) : false
   const index = result?.indexBefore ?? quiz.index
   const tokenAnswer = selectedTokens.map(i => question.tokens?.[i]).join(' ')
   const submit = (event: FormEvent) => { event.preventDefault(); void answer(question.tokens ? tokenAnswer : typed) }
   return <div className="quiz-width"><Back onClick={exit}>Çalışmaya dön</Back><section className="panel quiz-panel">
     <div className="quiz-meta"><strong>{quiz.title}</strong><span>Soru {index + 1} / {quiz.questions.length}</span><span className="error-count">{quiz.errors} hata</span></div>
     <ProgressBar value={100 * index / quiz.questions.length} label="Test ilerlemesi"/>
-    <div className="question-heading"><p>{question.tokens ? 'CÜMLEYİ KUR' : question.input ? 'BOŞLUĞU DOLDUR' : question.wordId ? 'TÜRKÇE ANLAMINI SEÇ' : 'DOĞRU CEVABI SEÇ'}</p><h1 lang={question.language} tabIndex={-1} ref={prompt}>{question.prompt}</h1>{question.context && <p className="question-context" lang={question.wordId || question.language === 'en' ? 'en' : undefined}>{question.context}</p>}</div>
+    <div className="question-heading"><p>{question.tokens ? 'CÜMLEYİ KUR' : question.input ? 'BOŞLUĞU DOLDUR' : question.wordId ? 'TÜRKÇE ANLAMINI SEÇ' : 'DOĞRU CEVABI SEÇ'}</p><div className="question-title"><h1 lang={question.language} tabIndex={-1} ref={prompt}>{question.prompt}</h1>{question.wordId && <button className={'icon-button star ' + (favorited ? 'starred' : '')} type="button" aria-label="Kelimeyi favorilere ekle" aria-pressed={favorited} onClick={()=>toggleFavorite(question.wordId!)}><Star size={22} fill={favorited ? 'currentColor' : 'none'}/></button>}</div>{question.context && <p className="question-context" lang={question.wordId || question.language === 'en' ? 'en' : undefined}>{question.context}</p>}</div>
     <SentenceCredit credit={question.exampleCredit}/>
     {question.options && <div className="answer-list">{question.options.map((option, i) => {
-      const state = !result ? '' : option === question.correct ? ' correct' : option === result.selected ? ' wrong' : ''
-      return <button key={option} type="button" disabled={!!result || saving} className={'answer' + state} onClick={() => void answer(option)}>
+      const state = selected === undefined ? '' : option === question.correct ? ' correct' : option === selected ? ' wrong' : ''
+      return <button key={option} type="button" disabled={selected !== undefined || saving} className={'answer' + state} onClick={() => void answer(option)}>
         <span className="letter">{'ABCDE'[i]}</span><span>{option}</span>{state === ' correct' && <Check size={20}/>} {state === ' wrong' && <X size={20}/>}
       </button>
     })}</div>}
@@ -65,10 +76,11 @@ export function QuizView({ quiz, settings, record, exit, retry, next }: {
     </form>}
     {result && <div className={'feedback ' + (result.correct ? 'correct' : 'wrong')} role="status"><strong>{result.correct ? 'Doğru cevap' : 'Doğru cevap · ' + question.correct}</strong>
       {!result.correct && !quiz.perfect && <p>Yanıtın · {result.selected}</p>}
-      {(!quiz.perfect || (!result.correct && settings.explain)) && <p>{question.explanation}</p>}
-      {!result.correct && quiz.perfect && <p>Bölüm ilk sorudan yeniden başlıyor.</p>}
+      {!quiz.perfect && <p>{question.explanation}</p>}
       {!quiz.perfect && <button type="button" className="primary" onClick={clear}>{quiz.done ? 'Sonucu gör' : 'Sıradaki soru'}</button>}
-      {quiz.perfect && !result.correct && <button type="button" className="text-button" onClick={clear}>İlk soruya dön</button>}
+    </div>}
+    {waitingForRestart && <div className="feedback wrong"><div role="status"><strong>Doğru cevap · {question.correct}</strong>{settings.explain && <p>{question.explanation}</p>}</div>
+      <button type="button" className="primary" disabled={saving} onClick={()=>void resetAttempt()}>İlk soruya dön</button>
     </div>}
   </section></div>
 }

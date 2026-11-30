@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { conversation, conversationQuestions, grammar, sentences, tenses } from '../src/content'
 import frequencies from '../src/data/word-frequencies.json'
-import { createQuiz, dayKey, derive, grade, intervals, mergeEvents, shiftDay, verbQuestions, verbSections, wordQuestion, wordSections, wordStatus, words } from '../src/learning'
+import { createQuiz, dayKey, derive, grade, intervals, mergeEvents, restartAttempt, shiftDay, verbQuestions, verbSections, wordQuestion, wordSections, wordStatus, words } from '../src/learning'
 import type { EventData, Question, StudyEvent } from '../src/types'
 const today = '2026-11-27'
 const date = (day: string) => Date.parse(day + 'T12:00:00Z')
@@ -30,12 +30,16 @@ describe('10 soruluk hatasız bölümler', () => {
       }
       const tenth = quiz.questions[9]
       const missed = grade(quiz, tenth.options!.find(option => option !== tenth.correct)!)
-      expect(missed).toMatchObject({correct:false, learned:[], quiz:{index:0, done:false, errors:1, attemptCorrect:0}})
+      expect(missed).toMatchObject({correct:false, learned:[], quiz:{index:9, done:false, errors:1, attemptCorrect:0, restartAfter:missed.selected}})
       expect(missed.completion).toBeUndefined()
       expect(missed.quiz.questions.map(q => q.id)).toEqual(expectedOrder)
-      expect(derive([event(missed)],today).completed.size).toBe(0)
+      const restored = derive([event(JSON.parse(JSON.stringify(missed)))],today)
+      expect(restored.completed.size).toBe(0)
+      expect(restored.quiz).toMatchObject({index:9,restartAfter:missed.selected})
       expect(initial.index).toBe(0)
-      quiz = missed.quiz
+      quiz = restartAttempt(missed.quiz)
+      expect(quiz).toMatchObject({index:0,errors:1,attemptCorrect:0})
+      expect(quiz.restartAfter).toBeUndefined()
       for (let i = 0; i < 10; i++) {
         const answer = grade(quiz, quiz.questions[i].correct)
         if (i === 9) {

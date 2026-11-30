@@ -1,8 +1,8 @@
 import 'fake-indexeddb/auto'
 import { describe, expect, it } from 'vitest'
 import { loadLocal, loadPersonalList, storePersonalList } from '../src/persistence'
-import { makeBank } from '../src/study-bank'
-import { createQuiz, derive, grade, mergeEvents, wordQuestion } from '../src/learning'
+import { makeBank, wordSectionDone } from '../src/study-bank'
+import { createQuiz, derive, grade, levels, mergeEvents, wordQuestion } from '../src/learning'
 import type { StudyEvent } from '../src/types'
 import { parsePersonalText, readPersonalFile, readPersonalJson } from '../src/personal-words'
 
@@ -45,16 +45,15 @@ describe('kişisel Oxford eki', () => {
     const bank = makeBank(entries)
     expect(bank.readyFromList).toBe(1997)
     expect(bank.words).toHaveLength(2110)
-    expect(bank.sections).toHaveLength(211)
     expect(new Set(bank.words.map(word=>word.id)).size).toBe(2110)
     expect(bank.sections.every(section=>section.items.length===10)).toBe(true)
-    for (const section of bank.sections.slice(bank.firstOxford)) {
+    for (const section of bank.sections) {
       const word = section.items[0]
       const q = wordQuestion(word,bank.words)
       expect(q.options).toHaveLength(5)
       expect(q.options?.filter(option=>option.toLocaleLowerCase('tr')===q.correct.toLocaleLowerCase('tr'))).toHaveLength(1)
     }
-    const first = bank.sections[bank.firstOxford]
+    const first = bank.sections[0]
     let quiz = createQuiz(first.id,'words','Oxford test',first.items.map(word=>wordQuestion(word,bank.words)),true)
     const start = Date.now()
     const log: StudyEvent[] = []
@@ -67,9 +66,8 @@ describe('kişisel Oxford eki', () => {
     expect(p.completed.has(first.id)).toBe(true)
     expect(p.byWord.get(first.items[0].id)?.due).toBeTruthy()
   },15000)
-  it.skipIf(Object.keys(personal).length === 0)('Oxford 3000 girdilerini ekler ve önceki Oxford bölüm kimliklerini korur', () => {
+  it.skipIf(Object.keys(personal).length === 0)('Oxford listesini tek bir A1–C1 rotasında sunar ve mevcut kelime ilerlemesini korur', () => {
     const combined = readPersonalJson(Object.values(personal)[0])
-    const baseline = makeBank(combined.filter(entry=>!entry.collection))
     const bank = makeBank(combined)
     expect(combined.filter(entry=>entry.collection==='oxford-3000')).toHaveLength(3004)
     expect(bank.readyFromList).toBe(5001)
@@ -79,16 +77,22 @@ describe('kişisel Oxford eki', () => {
     expect(bank.byEntry.get('oxford-3000:patient')?.tr).toBe('hasta')
     expect(bank.byEntry.get('oxford-3000:lie-1')?.verb?.v3).toBe('lain')
     expect(bank.byEntry.get('oxford-3000:lie-2-tell-a-lie')?.verb?.v3).toBe('lied')
-    expect(bank.sections).toHaveLength(501)
-    expect(bank.sections.slice(0,211).map(section=>section.id)).toEqual(baseline.sections.map(section=>section.id))
-    expect(bank.firstOxford3000).toBe(211)
+    expect(bank.sections.map(section=>section.level)).toEqual(bank.sections.map(section=>section.level).sort())
+    expect([...new Set(bank.sections.map(section=>section.level))]).toEqual(levels)
+    expect(bank.sections.flatMap(section=>section.required).map(word=>word.id)).toEqual(bank.words.map(word=>word.id))
+    expect(bank.sections.every(section=>section.items.every(word=>word.level===section.level))).toBe(true)
+    const first = bank.sections[0]
+    const progress = {completed:new Set(['wsec-1']),byWord:new Map(first.required.map(word=>[word.id,{introduced:'2026-11-28'}]))}
+    expect(wordSectionDone(first,progress)).toBe(true)
+    progress.byWord.delete(first.required[0].id)
+    expect(wordSectionDone(first,progress)).toBe(false)
     expect(bank.byEntry.get('oxford-3000:ability')?.tr).toBeTruthy()
     expect(bank.byEntry.get('oxford-3000:fine')?.tr).toBe('iyi')
     expect(bank.byEntry.get('oxford-5000:fine')?.tr).toBe('ceza')
     expect(bank.byEntry.get('oxford-3000:may-proper')?.tr).toBe('mayıs')
     expect(bank.byEntry.get('oxford-3000:used-to-familiar-with-something')?.tr).toBe('alışkın')
     expect(bank.sections.every(section=>section.items.length===10)).toBe(true)
-    const sample = bank.sections[bank.firstOxford3000].items[0]
+    const sample = first.items[0]
     expect(wordQuestion(sample,bank.words).options).toHaveLength(5)
   })
 })

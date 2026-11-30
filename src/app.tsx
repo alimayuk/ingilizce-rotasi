@@ -5,6 +5,7 @@ import { ConversationPage, Lessons, LibraryPage, Mistakes, Review, sectionQuiz, 
 import { Dashboard, NavigationCards } from './dashboard'
 import { createQuiz, verbSections } from './learning'
 import { StudyCatalog, useCatalog } from './study-catalog'
+import { wordSectionDone } from './study-bank'
 import { QuizView } from './quiz-view'
 import { LibraryTabs } from './personal-library'
 import { SettingsPage, Stats, UnavailableQuiz } from './settings-stats'
@@ -60,7 +61,7 @@ function Workspace({ account }: { account: string }) {
   }
   const resume = () => {
     if (p.quiz && !p.quiz.done) {go('quiz'); return}
-    const first = bank.sections.findIndex(section => !p.completed.has(section.id))
+    const first = bank.sections.findIndex(section => !wordSectionDone(section,p))
     if (first < 0) go('words')
     else void start(sectionQuiz(false,first,bank))
   }
@@ -72,9 +73,9 @@ function Workspace({ account }: { account: string }) {
   const quiz = p.quiz
   const [sectionType, sectionNumber] = quiz?.id.split('-') ?? []
   const number = Number(sectionNumber)
-  const wordIndex = bank.sections.findIndex(section=>section.id === quiz?.id)
+  const firstIncomplete = bank.sections.findIndex(section=>!wordSectionDone(section,p))
   const next = !quiz || !p.completed.has(quiz.id) ? undefined
-    : wordIndex >= 0 && wordIndex+1 < bank.sections.length ? () => void start(sectionQuiz(false,wordIndex+1,bank))
+    : quiz.module === 'words' && firstIncomplete >= 0 ? () => void start(sectionQuiz(false,firstIncomplete,bank))
       : sectionType === 'vsec' && number < verbSections.length ? () => void start(sectionQuiz(true,number,bank)) : undefined
   const content = () => {
     switch(page) {
@@ -91,7 +92,7 @@ function Workspace({ account }: { account: string }) {
       case 'mistakes': return <Mistakes progress={p} start={start} today={study.today}/>
       case 'stats': return <Stats study={study}/>
       case 'settings': return <SettingsPage study={study} logout={logout}/>
-      case 'quiz': return quiz ? <QuizView key={quiz.id} quiz={quiz} settings={p.settings} record={study.record} exit={() => go(quiz.module)}
+      case 'quiz': return quiz ? <QuizView key={quiz.id} quiz={quiz} settings={p.settings} record={study.record} exit={() => go(quiz.module)} favorites={p.favorites} toggleFavorite={toggle}
         retry={() => void start(createQuiz(quiz.id,quiz.module,quiz.title,quiz.questions,quiz.perfect),true)} next={next}/> : <UnavailableQuiz go={() => go('words')}/>
     }
   }

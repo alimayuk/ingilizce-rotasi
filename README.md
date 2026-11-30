@@ -7,7 +7,7 @@ Türkçe arayüzlü kişisel İngilizce çalışma uygulaması. React, TypeScrip
 | İçerik | Hazır olan |
 | --- | --- |
 | Kelime kütüphanesi | Kişisel listelerle 5.005 İngilizce ve Türkçe örnekli kart, A1–C1 |
-| Kelime rotası | İki kişisel Oxford listesiyle 5.005 test kartı ve onar soruluk 501 bölüm |
+| Kelime rotası | İki kişisel Oxford listesiyle A1’den C1’e 5.005 test kartı |
 | Oxford 3000 | Sağlanan 3.004 girdinin tamamı Türkçe anlam testine bağlı |
 | Oxford 5000 eki | 1.997 girdinin tamamı beş seçenekli Türkçe anlam testine hazır |
 | Fiiller | 70 düzenli ve düzensiz fiil, 7 bölüm |
@@ -26,7 +26,7 @@ Oxford 3000, sık kullanılan ve öğrenci için işe yarayan kelimeleri öne al
 
 Paketle gelen `personal/word-list.local.json` dosyası `npm run dev` ile ve bu bilgisayardaki `npm run preview` önizlemesinde otomatik açılır. Vercel gibi yayımlanmış adreslerde **Kelime listesi içe aktar** düğmesiyle güncel JSON dosyasını seç. Liste tarayıcıda yerel olarak saklanır. Cihaz değiştirirsen aynı dosyayı o cihazdan içe aktar. `personal/*.local.json` Git dışında tutulur ve kişisel girdi dosyası üretim derlemesine eklenmez.
 
-**Kelime Öğren → Oxford 3000 bölümleri** düğmesi, 212. bölümden başlayan rotayı açar. Oxford 5000 ek rotası 16. bölümden başlar. Her iki rotanın ilk bölümü doğrudan açılabilir. Sonraki bölümler 10 hatasız cevapla açılır. Oxford 3000 listesindeki 109 girdi mevcut bir test kartına bağlandı. Kalan 2.895 girdi yeni kart olarak eklendi. [Kişisel veri kaynakları ve lisansları](personal/KAYNAKLAR.md)
+**Kelime Öğren** ekranında tüm çalışma kartları A1, A2, B1, B2 ve C1 sırasıyla ilerler. Her bölüm tek bir seviyeye aittir. Sonraki bölüm hatasız bir denemeyle açılır. Önceden tamamladığın kelimeler yeni rotada da ilerlemene sayılır. [Kişisel veri kaynakları ve lisansları](personal/KAYNAKLAR.md)
 
 Vercel ve PWA’da eksiksiz test içeriği için paketle gelen güncel JSON’u kullan. Önceki JSON veya ham metin tek başına Türkçe karşılıkları taşımaz. Yerel JSON’u orijinal metinden yeniden oluştururken mevcut dosyada eşleşen girdilerin Türkçe karşılıkları korunur.
 
@@ -106,7 +106,8 @@ Kullanılan metin modeli Gemini 3.1 Flash-Lite’tır. Ücretsiz kullanımda kal
 
 ## Öğrenme kuralları
 
-- Kelime ve fiil bölümündeki 10 sorunun tamamı art arda doğru cevaplandığında sonraki bölüm açılır. 10. sorudaki hata da ilk soruya döndürür. Başarıyla tamamlanmış bölümler tekrar çözülebilir.
+- Kelime ve fiil bölümündeki sorular art arda doğru cevaplandığında sonraki bölüm açılır. Hata yapınca geri bildirim ekranda kalır. **İlk soruya dön** düğmesiyle yeni denemeye başlarsın. Başarıyla tamamlanmış bölümler tekrar çözülebilir.
+- Soru ekranındaki yıldız, kelimeyi kütüphanedeki Favoriler listesine ekler veya oradan çıkarır.
 - Bölümün tamamlanması yeni kelimeyi tekrar listesine alır. Aralıklar 1, 3, 7, 15, 30, 60 ve 90 gündür. Tekrar hatası aralığı bir güne indirir. Bir kelime, yedi aralıklı tekrarda ilerledikten sonra öğrenildi sayılır.
 - Cümle, zaman ve gramer alıştırmaları doğru yanıtın gerekçesini gösterir. Konu testlerinde %70 ve üzeri başarı ders ilerlemesine işlenir.
 - Kütüphane, yanlışlar ve favoriler ayrı çalışma alanlarıdır. Bu özel testlerin sonucu bölüm kilitlerini veya tekrar takvimini değiştirmez.
@@ -116,7 +117,7 @@ Kullanılan metin modeli Gemini 3.1 Flash-Lite’tır. Ücretsiz kullanımda kal
 - `src/data/` içerik kayıtlarını, `src/learning.ts` test kuralları ve ilerleme hesaplarını içerir.
 - `src/persistence.ts` IndexedDB ile yedek formatını, `src/cloud.ts` Supabase erişimini ve eşitlemeyi içerir.
 - `supabase/` migration ve seed, `scripts/` seed ve üretim service worker oluşturma betikleridir.
-- Yeni kelime gruplarını onar kayıtla ekle. Daha önce yayımlanan bölümlerde kayıtların kimliğini ve yerini koru. Ders kimlikleri değişirse mevcut ilerleme kayıtları ilgili içeriği eşleyemez.
+- Kelime kayıtlarının kimliklerini koru. Kelime bölümleri seviyelerine ve sıklıklarına göre oluşturulur. Kelime kimlikleri mevcut ilerlemeyi yeni bölümlerle eşler.
 
 ```sh
 npm test

@@ -94,6 +94,7 @@ function quiz(value: unknown): value is Quiz {
     || !bool(value.perfect) || !bool(value.done) || !Array.isArray(value.questions) || !value.questions.length
     || !value.questions.every(question) || !int(value.index, 0, value.questions.length)
     || !int(value.errors, 0, Number.MAX_SAFE_INTEGER) || !int(value.attemptCorrect, 0, value.questions.length)) return false
+  if (value.restartAfter !== undefined && (!str(value.restartAfter) || !value.perfect || value.done)) return false
   return value.done ? value.index === value.questions.length : (value.index as number) < value.questions.length
 }
 export function isEvent(value: unknown): value is StudyEvent {

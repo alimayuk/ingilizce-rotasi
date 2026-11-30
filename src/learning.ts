@@ -112,16 +112,20 @@ function reshuffleQuestions(questions: Question[]) {
 export function createQuiz(id: string, module: Module, title: string, questions: Question[], perfect = false): Quiz {
   return { id, module, title, perfect, questions: reshuffleQuestions(questions), index: 0, errors: 0, attemptCorrect: 0, done: false }
 }
+export function restartAttempt(quiz: Quiz): Quiz {
+  return {...quiz, index:0, attemptCorrect:0, done:false, restartAfter:undefined, questions:reshuffleQuestions(quiz.questions)}
+}
 export function grade(quiz: Quiz, selected: string): Extract<EventData, { type: 'answer' }> {
   const question = quiz.questions[quiz.index]
   const correct = normalizedAnswer(selected) === normalizedAnswer(question.correct)
-  const index = !correct && quiz.perfect ? 0 : quiz.index + 1
+  const restartRequired = !correct && quiz.perfect
+  const index = restartRequired ? quiz.index : quiz.index + 1
   const done = index === quiz.questions.length
-  const attemptCorrect = !correct && quiz.perfect ? 0 : quiz.attemptCorrect + Number(correct)
+  const attemptCorrect = restartRequired ? 0 : quiz.attemptCorrect + Number(correct)
   const errors = quiz.errors + Number(!correct)
   const completion = done && (quiz.perfect || attemptCorrect / quiz.questions.length >= 0.7)
   return { type: 'answer', question, correct, selected, module: quiz.module,
-    quiz: { ...quiz, index, done, errors, attemptCorrect, questions: !correct && quiz.perfect ? reshuffleQuestions(quiz.questions) : quiz.questions },
+    quiz: { ...quiz, index, done, errors, attemptCorrect, ...(restartRequired && {restartAfter:selected}) },
     learned: completion && quiz.module === 'words' ? quiz.questions.flatMap(q => q.wordId ? [q.wordId] : []) : [],
     ...(completion && { completion: quiz.id }),
   }

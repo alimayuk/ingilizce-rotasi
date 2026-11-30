@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { useCatalog } from './study-catalog'
 import { MeaningCredit, SentenceCredit, WordExample, WordForms } from './meaning-credit'
 import { LessonHelp } from './lesson-help'
-import type { makeBank } from './study-bank'
+import { wordSectionDone, type makeBank } from './study-bank'
 import { BookOpen, Check, CircleAlert, Clock, Library, LockKeyhole, Play, Search, Star } from 'lucide-react'
 import { conversation, conversationQuestions, findLessons, grammar, lessonGroup, sentences, tenses, type Category } from './content'
 import { searchText } from './search'
@@ -15,7 +15,7 @@ type Start = (quiz: Quiz) => void
 export function sectionQuiz(verb: boolean, index: number, bank: ReturnType<typeof makeBank>) {
   const group = verb ? verbSections[index] : bank.sections[index].items
   const id = verb ? 'vsec-' + (index+1) : bank.sections[index].id
-  return createQuiz(id, verb ? 'verbs' : 'words', (verb ? 'Fiiller' : 'Kelimeler') + ' · Bölüm ' + (index+1), verb ? verbQuestions(group) : group.map(word=>wordQuestion(word,bank.words)), true)
+  return createQuiz(id, verb ? 'verbs' : 'words', (verb ? 'Fiiller' : bank.sections[index].level) + ' · Bölüm ' + (index+1), verb ? verbQuestions(group) : group.map(word=>wordQuestion(word,bank.words)), true)
 }
 export function Sections({ verb, progress, start }: { verb: boolean; progress: Progress; start: Start }) {
   const [preview, setPreview] = useState<number | null>(null)
@@ -24,9 +24,12 @@ export function Sections({ verb, progress, start }: { verb: boolean; progress: P
   const [page,setPage] = useState(0)
   const groups = verb ? verbSections : bank.sections.map(group=>group.items)
   const ids = verb ? verbSections.map((_,i)=>'vsec-'+(i+1)) : bank.sections.map(group=>group.id)
+  const firstIncomplete = verb ? -1 : bank.sections.findIndex(section=>!wordSectionDone(section,progress))
+  const [level,setLevel] = useState('')
+  const shown = groups.map((_,index)=>index).filter(index=>verb || !level || bank.sections[index].level===level)
   const pageSize = 15
-  const pages = Math.ceil(groups.length/pageSize)
-  const current = Math.min(page,pages-1)
+  const pages = Math.ceil(shown.length/pageSize)
+  const current = Math.min(page,Math.max(0,pages-1))
   const offset = current*pageSize
   if (verb && (table || preview !== null)) return <><Back onClick={() => { setPreview(null); setTable(false) }}>Fiillere dön</Back><Heading title={table ? 'Fiil kılavuzu' : 'Fiiller · Bölüm ' + (preview! + 1)} description="Fiil biçimlerini bağlam içinde incele." action={preview !== null && <button className="primary" onClick={() => start(sectionQuiz(true,preview,bank))}><Play size={17}/> Teste başla</button>}/><VerbGuide items={table ? verbs : groups[preview!]}/></>
   return <>
@@ -34,15 +37,15 @@ export function Sections({ verb, progress, start }: { verb: boolean; progress: P
       action={verb ? <button className="secondary" onClick={() => setTable(true)}>Fiil kılavuzu</button> : <span className="level-pill">{groups.length.toLocaleString('tr-TR')} bölüm hazır</span>}/>
     {!verb && <div className="inline-note"><BookOpen size={19}/><span>{bank.words.length.toLocaleString('tr-TR')} test kartı çalışmaya hazır.{bank.listSize>0 && ' Oxford listelerinden ' + bank.readyFromList.toLocaleString('tr-TR') + ' / ' + bank.listSize.toLocaleString('tr-TR') + ' girdi.'}</span></div>}
     {!verb && (!bank.listSize || bank.readyFromList<bank.listSize) && <a className="text-button back" href="#library">Oxford test kartlarını içe aktar</a>}
-    {!verb && (bank.firstOxford >= 0 || bank.firstOxford3000 >= 0) && <div className="actions library-tabs">
-      {bank.firstOxford3000 >= 0 && <button className="primary" onClick={() => setPage(Math.floor(bank.firstOxford3000/pageSize))}>Oxford 3000 bölümleri</button>}
-      {bank.firstOxford >= 0 && <button className="secondary" onClick={() => setPage(Math.floor(bank.firstOxford/pageSize))}>Oxford 5000 ek bölümleri</button>}
+    {!verb && <div className="actions library-tabs">
+      <label>Seviye <select value={level} onChange={e=>{setLevel(e.target.value);setPage(0)}}><option value="">Tüm seviyeler</option>{levels.filter(value=>bank.sections.some(section=>section.level===value)).map(value=><option key={value}>{value}</option>)}</select></label>
+      {firstIncomplete >= pageSize && <button className="secondary" onClick={()=>{setLevel('');setPage(Math.floor(firstIncomplete/pageSize))}}>Açık bölümü göster</button>}
     </div>}
-    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{groups.slice(offset,offset+pageSize).map((group,i) => {
-      const index = offset+i
+    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{shown.slice(offset,offset+pageSize).map(index => {
+      const group = groups[index]
       const id = ids[index]
-      const done = progress.completed.has(id)
-      const locked = !done && index > 0 && (verb || (index !== bank.firstOxford && index !== bank.firstOxford3000)) && !progress.completed.has(ids[index-1])
+      const done = verb ? progress.completed.has(id) : wordSectionDone(bank.sections[index],progress)
+      const locked = !done && (verb ? index > 0 && !progress.completed.has(ids[index-1]) : index !== firstIncomplete)
       return <article className={'panel section-card' + (locked ? ' locked' : '')} key={id}>
         <div><IconTile icon={done ? Check : locked ? LockKeyhole : BookOpen} accent={done ? 'mint' : locked ? 'quiet' : 'purple'}/><span className="tag">{group[0].level}</span></div>
         <small>Bölüm {index+1}</small><h2 lang="en">{verb ? group[0].en + ' – ' + group.at(-1)!.en : group.slice(0,3).map(word => word.en).join(', ')}</h2><p>{group.length} {verb ? 'fiil' : 'kelime'} · {done ? 'Tamamlandı' : locked ? 'Kilitli' : 'Çalışmaya açık'}</p>

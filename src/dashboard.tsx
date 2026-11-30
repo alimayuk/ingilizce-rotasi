@@ -1,5 +1,6 @@
 import { BookOpen, CheckCircle2, CircleGauge, Flame, Layers3, Play, RotateCcw, Target, TrendingUp } from 'lucide-react'
 import { useCatalog } from './study-catalog'
+import { wordSectionDone } from './study-bank'
 import { dayKey, levelNames, levels, shiftDay, target, type Progress } from './learning'
 import { Heading, IconTile, ProgressBar, RowLink, courses, nav, type Icon, type Page } from './ui'
 
@@ -43,8 +44,8 @@ export function duration(seconds: number) {
 }
 export function Dashboard({ progress: p, today, go, resume }: { progress: Progress; today: string; go: (page: Page) => void; resume: () => void }) {
   const {bank:{sections:wordSections,words}} = useCatalog()
-  const sections = wordSections.filter(section=>p.completed.has(section.id)).length
-  const currentLevel = wordSections.find(section => !p.completed.has(section.id))?.items[0].level ?? words.at(-1)!.level
+  const sections = wordSections.filter(section=>wordSectionDone(section,p)).length
+  const currentLevel = wordSections.find(section => !wordSectionDone(section,p))?.level ?? words.at(-1)!.level
   const accuracy = percent(p.right, p.right + p.wrong)
   const total = Math.max(target,words.length)
   const progressPct = percent(p.started, total)

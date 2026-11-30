@@ -64,6 +64,7 @@ export interface Quiz {
   index: number
   errors: number
   attemptCorrect: number
+  restartAfter?: string
   done: boolean
 }
 export interface Settings { goal: number; delay: number; explain: boolean; motion: boolean }
