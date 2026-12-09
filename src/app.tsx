@@ -86,7 +86,7 @@ function Workspace({ account }: { account: string }) {
     switch(page) {
       case 'home': return <Dashboard progress={p} today={study.today} go={go} resume={resume}/>
       case 'words': case 'verbs': return <Sections key={page} verb={page==='verbs'} progress={p} start={start} resumeWords={resumeWords}/>
-      case 'puzzles': return <Puzzles account={account}/>
+      case 'puzzles': return <Puzzles account={account} recordPuzzle={study.recordPuzzle}/>
       case 'courses': return <><Heading title="Dersler" description="Kelimelerini gramer, fiil ve cümle pratiğiyle kullan."/><NavigationCards items={courses} go={go}/></>
       case 'more': return <><Heading title="Diğer" description="Kütüphanene, ilerleme kayıtlarına ve ayarlarına ulaş."/><NavigationCards items={['puzzles','library',...progressNav]} go={go}/></>
       case 'grammar': case 'tenses': return <Lessons key={page} kind={page} progress={p} start={start}/>

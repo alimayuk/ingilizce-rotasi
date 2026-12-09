@@ -3,6 +3,7 @@ import { cloud, syncAccount } from './cloud'
 import { dayKey, derive, mergeEvents } from './learning'
 import { loadLocal, newEvent, restoreBackup, storeLocal } from './persistence'
 import type { EventData, StudyEvent } from './types'
+import { puzzleMistakeEvents, type puzzleResults } from './puzzle-results'
 const lastUserKey = 'ingilizce-rotasi:last-user'
 export function useAccount() {
   const [account, setAccount] = useState<string | null | undefined>(cloud ? undefined : 'local')
@@ -103,12 +104,18 @@ export function useStudy(scope: string) {
     return task
   }, [scope, sync])
   const record = useCallback((data: EventData) => enqueue(() => [newEvent(data, clock.current)]), [enqueue])
+  const recordPuzzle = useCallback((attempt: string, results: ReturnType<typeof puzzleResults>) => enqueue(async () => {
+    const local = await loadLocal(scope)
+    const known = new Set(local.events.map(event=>event.id))
+    const next = await puzzleMistakeEvents(attempt,results,Math.max(Date.now(),clock.current+1))
+    return next.filter(event=>!known.has(event.id))
+  }),[enqueue,scope])
   const importEvents = useCallback((incoming: StudyEvent[]) => enqueue(async () => {
     const local = await loadLocal(scope)
     return restoreBackup(local.events, incoming)
   }), [enqueue, scope])
   const progress = useMemo(() => derive(events, today), [events, today])
-  return { events, ready, today, fault, progress, record, importEvents, status, sync }
+  return { events, ready, today, fault, progress, record, recordPuzzle, importEvents, status, sync }
 }
 export type Study = ReturnType<typeof useStudy>
 

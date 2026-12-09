@@ -70,7 +70,7 @@ export interface Quiz {
 export interface Settings { goal: number; delay: number; explain: boolean; motion: boolean }
 export type EventData =
   | { type: 'session'; quiz: Quiz | null }
-  | { type: 'answer'; question: Question; correct: boolean; selected: string; module: Module; quiz: Quiz; learned: string[]; completion?: string }
+  | { type: 'answer'; question: Question; correct: boolean; selected: string; module: Module; quiz: Quiz; learned: string[]; completion?: string; source?: 'puzzle' }
   | { type: 'favorite'; wordId: string; value: boolean }
   | { type: 'settings'; patch: Partial<Settings> }
   | { type: 'time'; seconds: number }

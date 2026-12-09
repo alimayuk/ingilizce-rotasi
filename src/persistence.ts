@@ -103,6 +103,7 @@ export function isEvent(value: unknown): value is StudyEvent {
   switch (value.type) {
     case 'session': return value.quiz === null || quiz(value.quiz)
     case 'answer': return question(value.question) && bool(value.correct) && str(value.selected) && mod(value.module)
+      && (value.source === undefined || value.source === 'puzzle')
       && quiz(value.quiz) && strings(value.learned) && (value.completion === undefined || str(value.completion))
     case 'favorite': return str(value.wordId) && bool(value.value)
     case 'time': return int(value.seconds, 1, 300)

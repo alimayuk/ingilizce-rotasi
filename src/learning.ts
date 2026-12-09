@@ -166,8 +166,10 @@ export function derive(events: StudyEvent[], today = dayKey()) {
     daily.set(day, counters)
     days.add(day)
     if (event.type === 'time') { counters.seconds += event.seconds; continue }
-    quiz = event.quiz
-    lastTitle = quiz.title
+    if (event.source !== 'puzzle') {
+      quiz = event.quiz
+      lastTitle = quiz.title
+    }
     if (event.correct) { right++; counters.correct++ } else { wrong++; counters.wrong++ }
     const accuracy = event.module === 'words' ? learning : event.module === 'review' ? review : null
     if (accuracy) accuracy[event.correct ? 'right' : 'wrong']++
