@@ -1,3 +1,4 @@
+import { useUrlString, useUrlPage, usePageBounds } from './url-state'
 import { useMemo, useState } from 'react'
 import { useCatalog } from './study-catalog'
 import { MeaningCredit, SentenceCredit, WordExample, WordForms } from './meaning-credit'
@@ -21,17 +22,18 @@ export function Sections({ verb, progress, start, resumeWords }: { verb: boolean
   const [preview, setPreview] = useState<number | null>(null)
   const [table, setTable] = useState(false)
   const {bank} = useCatalog()
-  const [page,setPage] = useState(0)
+  const [page,setPage] = useUrlPage()
   const groups = verb ? verbSections : bank.sections.map(group=>group.items)
   const ids = verb ? verbSections.map((_,i)=>'vsec-'+(i+1)) : bank.sections.map(group=>group.id)
   const firstIncomplete = verb ? -1 : bank.sections.findIndex(section=>!wordSectionDone(section,progress))
   const activeWords = !verb && progress.quiz?.module === 'words' && !progress.quiz.done
   const legacy = useMemo(()=>verb ? [] : [...progress.wordCompletions.values()].filter(quiz=>!quiz.id.startsWith('wsec-level-')),[verb,progress.wordCompletions])
-  const [level,setLevel] = useState('')
+  const [level,setLevel] = useUrlString('level')
   const shown = groups.map((_,index)=>index).filter(index=>verb || !level || bank.sections[index].level===level)
   const pageSize = 15
   const pages = Math.ceil(shown.length/pageSize)
   const current = Math.min(page,Math.max(0,pages-1))
+  usePageBounds(page,current)
   const offset = current*pageSize
   if (verb && (table || preview !== null)) return <><Back onClick={() => { setPreview(null); setTable(false) }}>Fiillere dön</Back><Heading title={table ? 'Fiil kılavuzu' : 'Fiiller · Bölüm ' + (preview! + 1)} description="Fiil biçimlerini bağlam içinde incele." action={preview !== null && <button className="primary" onClick={() => start(sectionQuiz(true,preview,bank,progress))}><Play size={17}/> Teste başla</button>}/><VerbGuide items={table ? verbs : groups[preview!]}/></>
   return <>
@@ -80,8 +82,8 @@ function VerbGuide({ items }: { items: Word[] }) {
 }
 export function Lessons({ kind, progress, start }: { kind: 'grammar'|'tenses'; progress: Progress; start: Start }) {
   const [active, setActive] = useState<Lesson | null>(null)
-  const [query, setQuery] = useState('')
-  const [category, setCategory] = useState('')
+  const [query,setQuery] = useUrlString('q')
+  const [category,setCategory] = useUrlString('category')
   const list = kind === 'grammar' ? grammar : tenses
   const groups = [...new Set([...list.map(lessonGroup),'Zamanlar'])]
   const matching = useMemo(()=>findLessons(kind,query,category),[kind,query,category])
@@ -115,11 +117,11 @@ export function ConversationPage({ start, progress }: { start: Start; progress: 
 }
 const pageSize = 24
 export function LibraryPage({ progress, start, toggle, favoritesOnly = false, today }: { progress: Progress; start: Start; toggle: (id: string) => void; favoritesOnly?: boolean; today: string }) {
-  const [query,setQuery] = useState('')
-  const [level,setLevel] = useState('')
-  const [pos,setPos] = useState('')
-  const [status,setStatus] = useState('')
-  const [offset,setOffset] = useState(0)
+  const [query,setQuery] = useUrlString('q')
+  const [level,setLevel] = useUrlString('level')
+  const [pos,setPos] = useUrlString('pos')
+  const [status,setStatus] = useUrlString('status')
+  const [offset,setOffset] = useUrlPage()
   const [id,setId] = useState<string | null>(null)
   const {bank:{words,wordById}} = useCatalog()
   const parts = useMemo(()=>[...new Set(words.map(word=>word.pos))],[words])
@@ -133,6 +135,7 @@ export function LibraryPage({ progress, start, toggle, favoritesOnly = false, to
       && (!term || searchable.get(w.id)!.some(value=>value.includes(term)))
   }),[term,searchable,level,pos,status,favoritesOnly,progress,words,today])
   const actualOffset = Math.min(offset, Math.max(0, Math.ceil(filtered.length/pageSize)-1))
+  usePageBounds(offset,actualOffset)
   if (chosen) return <><Back onClick={() => setId(null)}>{favoritesOnly ? 'Favorilere dön' : 'Kütüphaneye dön'}</Back><Heading title={chosen.en} description={[chosen.tr,...chosen.alternatives].join(' · ')} action={<button className="secondary" onClick={() => toggle(chosen.id)}><Star size={18} fill={progress.favorites.has(chosen.id) ? 'currentColor' : 'none'}/>{progress.favorites.has(chosen.id) ? 'Favoriden çıkar' : 'Favoriye ekle'}</button>}/><section className="panel padded lesson">
     <div className="actions"><span className="tag">{chosen.level}</span><span className="tag">{chosen.pos}</span><span className="tag">{wordStatus(progress.byWord.get(chosen.id),today)}</span></div>
     {chosen.sense && <p lang="en">{chosen.sense}</p>}
@@ -159,11 +162,12 @@ export function Review({ progress, start }: { progress: Progress; start: Start }
     : <Empty title="Bugünkü listen temiz" detail={progress.started ? 'Süresi dolan kelimeler burada görünecek.' : 'Bir kelime bölümünü bitirince ilk tekrar ertesi gün açılır.'} icon={Clock}/>}</>
 }
 export function Mistakes({ progress, start, today }: { progress: Progress; start: Start; today: string }) {
-  const [filter,setFilter] = useState('')
-  const [page,setPage] = useState(0)
+  const [filter,setFilter] = useUrlString('type')
+  const [page,setPage] = useUrlPage()
   const {bank:{wordById}} = useCatalog()
   const list = progress.mistakes.filter(entry => !filter || (entry.question.wordId ? 'words' : entry.module) === filter)
   const current = Math.min(page, Math.max(0, Math.ceil(list.length/20)-1))
+  usePageBounds(page,current)
   return <><Heading title="Yanlışlarım" description="En çok zorlandığın soruları incele ve yeniden dene." action={list.length > 0 && <button className="primary" onClick={() => start(createQuiz('mistake-practice-' + filter + '-' + current,'mistakes','Yanlışlarım testi',list.slice(current*20,current*20+20).map(x => x.question)))}><Play size={17}/> {list.length > 20 ? 'Bu sayfadaki yanlışları çöz' : 'Yanlışları tekrar çöz'}</button>}/>
     <label className="standalone-filter">Çalışma türü <select value={filter} onChange={e => {setFilter(e.target.value);setPage(0)}}><option value="">Tümü</option>{(['words','verbs','grammar','tenses','sentences','conversation'] as const).map(id => <option key={id} value={id}>{moduleNames[id]}</option>)}</select></label>
     {!list.length ? <Empty title="Bu grupta yanlış cevap yok" icon={CircleAlert}/> : <div className="grid gap-3 sm:grid-cols-2">{list.slice(current*20,current*20+20).map(entry => {

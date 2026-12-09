@@ -1,16 +1,16 @@
 import type { ComponentType, ReactNode } from 'react'
-import { BookOpen, ChevronLeft, ChevronRight, GraduationCap, LayoutDashboard, Library, ListChecks, MessageCircle, RotateCcw, Settings2, Sigma, Sparkles, Star, Target, Type, ChartNoAxesColumnIncreasing, CircleAlert, MoreHorizontal, WifiOff, CloudCheck, HardDrive, CloudUpload, CloudOff, LogOut } from 'lucide-react'
+import { Puzzle, BookOpen, ChevronLeft, ChevronRight, GraduationCap, LayoutDashboard, Library, ListChecks, MessageCircle, RotateCcw, Settings2, Sigma, Sparkles, Star, Target, Type, ChartNoAxesColumnIncreasing, CircleAlert, MoreHorizontal, WifiOff, CloudCheck, HardDrive, CloudUpload, CloudOff, LogOut } from 'lucide-react'
 import type { Study } from './use-study'
 export type Icon = ComponentType<{ size?: number; strokeWidth?: number; className?: string }>
 export const nav = {
-  home: ['Kontrol Paneli', LayoutDashboard], words: ['Kelime Öğren', BookOpen], review: ['Aralıklı Tekrar', RotateCcw],
+  puzzles: ['Bulmacalar', Puzzle], home: ['Kontrol Paneli', LayoutDashboard], words: ['Kelime Öğren', BookOpen], review: ['Aralıklı Tekrar', RotateCcw],
   courses: ['Dersler', GraduationCap], verbs: ['Fiiller', Type], grammar: ['Gramer', ListChecks], tenses: ['Zamanlar', Sigma],
   sentences: ['Cümle Kurma', Sparkles], conversation: ['Günlük Konuşma', MessageCircle], library: ['Kelime Kütüphanesi', Library],
   mistakes: ['Yanlışlarım', CircleAlert], favorites: ['Favoriler', Star], stats: ['İstatistikler', ChartNoAxesColumnIncreasing],
   settings: ['Ayarlar', Settings2], more: ['Diğer', MoreHorizontal], quiz: ['Çalışma', Target],
 } satisfies Record<string, [string, Icon]>
 export type Page = keyof typeof nav
-export const mainNav: Page[] = ['home','words','review','courses','library']
+export const mainNav: Page[] = ['home','words','review','courses','puzzles','library']
 export const progressNav: Page[] = ['mistakes','favorites','stats','settings']
 export const courses: Page[] = ['verbs','grammar','tenses','sentences','conversation']
 export function ProgressBar({ value, label, accent = '' }: { value: number; label: string; accent?: string }) {

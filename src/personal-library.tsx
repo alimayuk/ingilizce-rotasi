@@ -1,3 +1,4 @@
+import { useUrlString, useUrlBoolean, useUrlPage, usePageBounds, updateParams } from './url-state'
 import { useMemo, useRef, useState, type ReactNode } from 'react'
 import { BookOpen, Library, Search, Upload } from 'lucide-react'
 import { useCatalog } from './study-catalog'
@@ -9,7 +10,9 @@ const pageSize = 24
 const normalize = (str: string, lang: 'en'|'tr') => str.trim().toLocaleLowerCase(lang).normalize('NFC')
 export function LibraryTabs({ children }: { children: ReactNode }) {
   const {entries,loading,loadError,importList} = useCatalog()
-  const [personal,setPersonal] = useState(false)
+  const [tab] = useUrlString('tab')
+  const personal = tab === 'oxford'
+  const setPersonal = (value: boolean) => updateParams({tab: value ? 'oxford' : null, p:'1', q:null, level:null, pos:null, status:null, collection:null, ready:null})
   const [error,setError] = useState('')
   const [notice,setNotice] = useState('')
   const [saving,setSaving] = useState(false)
@@ -45,13 +48,13 @@ export function LibraryTabs({ children }: { children: ReactNode }) {
 }
 function PersonalList({ entries }: { entries: PersonalWord[] }) {
   const {bank:{byEntry}} = useCatalog()
-  const [collection,setCollection] = useState('')
-  const [query,setQuery] = useState('')
-  const [level,setLevel] = useState('')
-  const [pos,setPos] = useState('')
-  const [readyOnly,setReadyOnly] = useState(false)
+  const [collection,setCollection] = useUrlString('collection')
+  const [query,setQuery] = useUrlString('q')
+  const [level,setLevel] = useUrlString('level')
+  const [pos,setPos] = useUrlString('pos')
+  const [readyOnly,setReadyOnly] = useUrlBoolean('ready')
   const [selected,setSelected] = useState<PersonalWord | null>(null)
-  const [page,setPage] = useState(0)
+  const [page,setPage] = useUrlPage()
   const sorted = useMemo(() => [...entries].sort((a,b) => a.en.localeCompare(b.en,'en')), [entries])
   const ready = useMemo(() => entries.filter(entry => byEntry.has(personalKey(entry))).length, [entries,byEntry])
   const matches = useMemo(() => sorted.filter(entry => {
@@ -63,6 +66,7 @@ function PersonalList({ entries }: { entries: PersonalWord[] }) {
   }),[sorted,query,level,pos,readyOnly,collection,byEntry])
   const pages = Math.max(1, Math.ceil(matches.length / pageSize))
   const current = Math.min(page,pages-1)
+  usePageBounds(page,current)
   if (selected) {
     const card = byEntry.get(personalKey(selected))
     return <><Back onClick={() => setSelected(null)}>Oxford listelerine dön</Back><Heading title={selected.en} description={card && [card.tr,...card.alternatives].join(' · ')}/>

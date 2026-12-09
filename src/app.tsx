@@ -1,3 +1,5 @@
+import { parseRoute } from './url-state'
+import { Puzzles } from './puzzles'
 import { useEffect, useState, type FormEvent } from 'react'
 import { BookOpen, CircleAlert, LoaderCircle, LockKeyhole, LogIn } from 'lucide-react'
 import { cloud } from './cloud'
@@ -14,7 +16,7 @@ import { useAccount, useStudy, useStudyTimer } from './use-study'
 import type { Quiz } from './types'
 
 const readPage = (): Page => {
-  const hash = window.location.hash.slice(1)
+  const hash = parseRoute(window.location.hash).page
   return Object.hasOwn(nav, hash) ? hash as Page : 'home'
 }
 function Login() {
@@ -84,8 +86,9 @@ function Workspace({ account }: { account: string }) {
     switch(page) {
       case 'home': return <Dashboard progress={p} today={study.today} go={go} resume={resume}/>
       case 'words': case 'verbs': return <Sections key={page} verb={page==='verbs'} progress={p} start={start} resumeWords={resumeWords}/>
+      case 'puzzles': return <Puzzles account={account}/>
       case 'courses': return <><Heading title="Dersler" description="Kelimelerini gramer, fiil ve cümle pratiğiyle kullan."/><NavigationCards items={courses} go={go}/></>
-      case 'more': return <><Heading title="Diğer" description="Kütüphanene, ilerleme kayıtlarına ve ayarlarına ulaş."/><NavigationCards items={['library',...progressNav]} go={go}/></>
+      case 'more': return <><Heading title="Diğer" description="Kütüphanene, ilerleme kayıtlarına ve ayarlarına ulaş."/><NavigationCards items={['puzzles','library',...progressNav]} go={go}/></>
       case 'grammar': case 'tenses': return <Lessons key={page} kind={page} progress={p} start={start}/>
       case 'sentences': return <SentencePage start={start}/>
       case 'conversation': return <ConversationPage start={start} progress={p}/>
