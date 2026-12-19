@@ -2,6 +2,7 @@ export type Level = 'A1' | 'A2' | 'B1' | 'B2' | 'C1'
 export type Form = 'v1' | 'v2' | 'v3'
 export type Verb = Record<Form, string> & { irregular: boolean }
 export interface ExampleCredit {
+  indirect?: boolean
   enId: number
   trId: number
   enAuthor: string
@@ -18,6 +19,7 @@ export interface Word {
   enExample: string
   trExample: string
   exampleCredit?: ExampleCredit
+  conjugations?: string[][]
   verbNote?: string
   note?: string
   verb?: Verb

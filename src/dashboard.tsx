@@ -19,10 +19,10 @@ const details: Partial<Record<Page, [string, string]>> = {
   settings: ['Hedeflerini, hesabını ve yedeklerini yönet.', 'blue'],
 }
 if(french) {
-  details.verbs=['Être ve avoir fiillerini çekimle.', 'purple']
-  details.grammar=['Artikeller ve olumsuz cümleler.', 'mint']
-  details.tenses=['Şimdi, geçmiş ve yakın gelecek.', 'orange']
-  details.conversation=['Tanışma, kafede sipariş ve yol tarifi.', 'pink']
+  details.verbs=['Çekim tablolarını incele ve 7 bölümde pratik yap.', 'purple']
+  details.grammar=['167 konu ve alıştırma.', 'mint']
+  details.tenses=['13 zaman ve kip dersi.', 'orange']
+  details.conversation=['18 günlük konuşma kategorisi.', 'pink']
   details.sentences=['Fransızca cümleleri sırala.', 'blue']
 }
 export function NavigationCards({ items, go }: { items: Page[]; go: (page: Page) => void }) {

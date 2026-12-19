@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto'
 import { readFile, readdir, writeFile } from 'node:fs/promises'
+await writeFile('dist/fr-forms.json',await readFile('src/data/fr-forms.json'))
 const files = ['/', '/index.html', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/icerik-kaynaklari.txt',
   ...(await readdir('dist/assets')).map(file => '/assets/' + file)]
 const hash = createHash('sha256')

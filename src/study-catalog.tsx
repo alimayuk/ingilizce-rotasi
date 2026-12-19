@@ -1,5 +1,5 @@
 import { french } from './language'
-import { frenchWords } from './french'
+import type { Word } from './types'
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { loadPersonalList, storePersonalList } from './persistence'
 import { personalKey, readPersonalFile, readPersonalJson, type PersonalWord } from './personal-words'
@@ -28,13 +28,18 @@ function enrich(entries: PersonalWord[], prepared: PersonalWord[]) {
 function usePersonal(scope: string) {
   const [entries,setEntries] = useState<PersonalWord[]>([])
   const [prepared,setPrepared] = useState<PersonalWord[]>([])
+  const [frenchWords,setFrenchWords]=useState<Word[]>([])
   const [loading,setLoading] = useState(true)
   const [loadError,setLoadError] = useState('')
   useEffect(() => {
-    if(french){setLoading(false);return}
     let active = true
     async function load() {
       try {
+        if(french){
+          const data=await import('./french')
+          if(active)setFrenchWords(data.frenchWords)
+          return
+        }
         const [source,cache] = await Promise.allSettled([loadPrepared(),loadPersonalList(scope)])
         if (!active) return
         const local = source.status === 'fulfilled' ? source.value : []
@@ -59,12 +64,13 @@ function usePersonal(scope: string) {
     setLoadError('')
     return incoming.length
   }
-  const bank = useMemo(()=>french ? makeBank([],frenchWords) : makeBank(entries),[entries])
+  const bank = useMemo(()=>french ? makeBank([],frenchWords) : makeBank(entries),[entries,frenchWords])
   return {entries,bank,loading,loadError,importList}
 }
 const CatalogContext = createContext<ReturnType<typeof usePersonal> | null>(null)
 export function StudyCatalog({scope,children}: {scope:string; children:ReactNode}) {
   const catalog = usePersonal(scope)
+  if(french && !catalog.loading && !catalog.bank.words.length)return <div className="alert">Fransızca içerik yüklenemedi. <button onClick={()=>location.reload()}>Tekrar dene</button></div>
   return <CatalogContext.Provider value={catalog}>{children}</CatalogContext.Provider>
 }
 export function useCatalog() {

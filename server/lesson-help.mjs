@@ -1,8 +1,9 @@
+import frenchLessons from '../src/data/fr-lessons.json' with {type:'json'}
 import grammar from '../src/data/grammar.json' with {type:'json'}
 import expanded from '../src/data/grammar-expanded.json' with {type:'json'}
 import tenses from '../src/data/tenses.json' with {type:'json'}
 
-const lessons = new Map([...grammar,...expanded,...tenses].map(lesson=>[lesson.id,lesson]))
+const lessons = new Map([...grammar,...expanded,...tenses,...frenchLessons].map(lesson=>[lesson.id,lesson]))
 const model = 'gemini-3.1-flash-lite'
 const generationTimeoutMs = 25_000
 const loopback = new Set(['127.0.0.1','::1','::ffff:127.0.0.1'])
@@ -46,6 +47,7 @@ async function authenticatedUser(request, env, fetcher) {
 }
 function promptFor(lesson) {
   const notes = JSON.stringify({title:lesson.title, summary:lesson.summary, usage:lesson.usage, contrast:lesson.compare})
+  if(lesson.id.startsWith('fr-'))return 'Bir Fransızca öğretmenisin. Konuyu Türkçe açıkla, sık yapılan bir hatayı düzelt ve iki yeni Fransızca örnekle Türkçe çevirilerini yaz. Düz metin kullan. '+notes
   const activity = lesson.passage
     ? 'Ardından yeni bir kısa İngilizce metin ve ana fikri bulmak için Türkçe bir ipucu ver. '
     : 'Ardından iki özgün İngilizce örnek ve her örneğin Türkçe karşılığını yaz. '

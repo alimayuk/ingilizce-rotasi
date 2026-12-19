@@ -17,12 +17,19 @@ export function Puzzles({account,recordPuzzle}: {account:string;recordPuzzle:Rec
   const [page,setPage] = useUrlPage()
   const current = Math.min(page,29)
   usePageBounds(page,current)
-  const puzzle = useMemo(()=>makeCrossword(words,level,current+1),[words,level,current])
+  const puzzle = useMemo(()=>{
+    if(french && (level==='A1'||level==='A2')){
+      const original=makeCrossword(words.filter(w=>w.level===level).slice(0,level==='A1'?80:20),level,current+1)
+      const key='crossword-v1:'+account+':'+level+':'+current+':'+original.entries.map(e=>e.word.id+':'+e.row+':'+e.col+':'+e.down).join('|')
+      try {if(localStorage.getItem(key+':attempt') || localStorage.getItem(key)) return original} catch { /* Storage may be disabled. */ }
+    }
+    return makeCrossword(words,level,current+1)
+  },[words,level,current,account])
   const signature = puzzle.entries.map(entry=>`${entry.word.id}:${entry.row}:${entry.col}:${entry.down}`).join('|')
   return <>
     <Heading title="Bulmacalar" description={`Türkçe ipuçlarını oku. Ok yönünde ilerleyerek ${languageName} kelimeyi yaz.`}/>
     <div className="panel filters puzzle-filters mb-4"><label>Seviye <select aria-label="Bulmaca seviyesi" value={level} onChange={e=>setLevel(e.target.value)}>{levels.filter(value=>!french || words.some(w=>w.level===value)).map(value=><option key={value}>{value}</option>)}</select></label><span>Ok yönlü bulmaca · {puzzle.entries.length} kelime</span></div>
-    {puzzle.entries.length<2 ? <Empty title="Bu seviyede bulmaca için yeterli kelime yok" detail="Başka bir seviye seç veya kütüphaneden Oxford kelime listeni içe aktar."/> : <Crossword key={`${account}:${level}:${current}:${signature}`} puzzle={puzzle} storageKey={`crossword-v1:${account}:${level}:${current}:${signature}`} recordPuzzle={recordPuzzle}/>}
+    {puzzle.entries.length<2 ? <Empty title="Bu seviyede bulmaca için yeterli kelime yok" detail={french?"Başka bir seviye seç.":"Başka bir seviye seç veya kütüphaneden Oxford kelime listeni içe aktar."}/> : <Crossword key={`${account}:${level}:${current}:${signature}`} puzzle={puzzle} storageKey={`crossword-v1:${account}:${level}:${current}:${signature}`} recordPuzzle={recordPuzzle}/>}
     <div className="pagination"><button className="secondary" disabled={!current} onClick={()=>setPage(current-1)}>Önceki bulmaca</button><span>Bulmaca {current+1} / 30</span><button className="secondary" disabled={current===29} onClick={()=>setPage(current+1)}>Sonraki bulmaca</button></div>
     <p className="puzzle-note">Cevapların bu tarayıcıda saklanır. Kontrol ettiğinde boş ve yanlış kelimeler Yanlışlarım listene kaydedilir; hesabın bağlıysa eşitlenir.</p>
   </>

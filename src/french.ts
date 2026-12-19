@@ -1,3 +1,5 @@
+import raw from './data/fr-cards.json?raw'
+import forms from './data/fr-forms.json?raw'
 import type { Word } from './types'
 
 // Each row belongs to a ten-word unit. Keep the order stable for returning learners.
@@ -102,9 +104,34 @@ répondre|yanıtlamak|Elle répond au message.|Mesajı yanıtlıyor.
 acheter|satın almak|J’achète du pain.|Ekmek alıyorum.
 payer|ödemek|Je paie par carte.|Kartla ödüyorum.`
 
-export const frenchWords: Word[] = cards.split('\n').map((line,i)=>{
+const starter: Word[] = cards.split('\n').map((line,i)=>{
   const [label,tr,enExample,trExample]=line.split('|')
   const en=label.replace(/^(le |la |un |une |l’)/,'')
   return {id:'fr-'+en,en,tr,enExample,trExample,alternatives:[],level:i<80?'A1':'A2',
     pos:label!==en?'isim':i<10?'ifade':i>=70 && i<80?'sıfat':'fiil',note:label!==en?label:undefined}
+})
+
+type Card = [string,string,string,string,string,string,number,string,number,string,number]
+const tables:Record<string,string[][]> = JSON.parse(forms)
+const additions:Word[] = (JSON.parse(raw) as Card[]).map(([en,tr,pos,gender,enExample,trExample,enId,enAuthor,trId,trAuthor,indirect],i)=>({
+  id:'fr-'+en,en,tr,pos,enExample,trExample,alternatives:[],meaningSource:'fr-dictionary',
+  note:pos==='isim' && gender ? (gender==='fem'?'une ':'un ')+en : undefined,
+  level:i<795?'A1':i<1594?'A2':i<2302?'B1':i<3605?'B2':'C1',
+  exampleCredit:{enId,enAuthor,trId,trAuthor,indirect:!!indirect}
+}))
+// Complements for the 70 verbs in the guided practice track.
+const complements:Record<string,string>={
+  être:'à la maison',avoir:'un vélo',aller:'au marché',venir:'en train',faire:'du sport',parler:'français',aimer:'la musique',manger:'une pomme',boire:'du thé',dormir:'ici',
+  dire:'la vérité',voir:'la mer',prendre:'le bus',mettre:'la table',savoir:'quoi faire',pouvoir:'venir',partir:'à midi',passer:'par Lyon',donner:'un cours',jouer:'au tennis',
+  lire:'le journal',vivre:'à Paris',sortir:'avec Paul',laisser:'un message',croire:'en toi',changer:'de train',rester:'ici',aider:'son frère',penser:'à toi',devenir:'plus forte',
+  arrêter:'la voiture',utiliser:'cet outil',regarder:'un film',travailler:'à Nice',perdre:'du temps',suivre:'le guide',gagner:'la course',arriver:'à midi',éviter:'la foule',porter:'un manteau',
+  entendre:'la musique',obtenir:'une réponse',créer:'un jeu',essayer:'cette veste',commencer:'à neuf heures',montrer:'le chemin',tomber:'dans la neige',assurer:'la sécurité',revenir:'en bus',tenir:'la porte',
+  vouloir:'partir',expliquer:'la règle',permettre:'aux enfants de jouer',garder:'le secret',écrire:'une lettre',envoyer:'un message',ouvrir:'la fenêtre',oublier:'son mot de passe',finir:'son travail',vendre:'des livres',
+  compter:'les billets',découvrir:'la ville',rencontrer:'le directeur',servir:'le dîner',rire:'avec mes amis',recevoir:'une lettre',présenter:'son projet',entrer:'dans la salle',remettre:'le dossier',protéger:'la forêt'
+}
+export const frenchWords = [...starter,...additions].map(word=>{
+  const conjugations=tables[word.en]
+  const suffix=complements[word.en]
+  const samples=suffix && conjugations ? conjugations.map(forms=>'Léa '+forms[2]+' '+suffix+'.') : undefined
+  return {...word,conjugations,samples}
 })

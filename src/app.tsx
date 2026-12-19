@@ -1,5 +1,5 @@
 import { french, languageName } from './language'
-import { FrenchLessons } from './french-lessons'
+import { FrenchLessons, verbPractice } from './french-lessons'
 import { parseRoute } from './url-state'
 import { Puzzles } from './puzzles'
 import { useEffect, useState, type FormEvent } from 'react'
@@ -83,6 +83,7 @@ function Workspace({ account }: { account: string }) {
   }
   const next = !quiz || !p.completed.has(quiz.id) ? undefined
     : quiz.module === 'words' && firstIncomplete >= 0 ? () => void start(sectionQuiz(false,firstIncomplete,bank,p))
+      : french && quiz.id.startsWith('fr-conj-') && Number(quiz.id.slice(8))<6 ? ()=>void start(verbPractice(bank.words.filter(w=>w.conjugations),Number(quiz.id.slice(8))+1))
       : sectionType === 'vsec' && number < verbSections.length ? () => void start(sectionQuiz(true,number,bank,p)) : undefined
   const content = () => {
     if(french && (page==='grammar'||page==='verbs'||page==='tenses'||page==='conversation'||page==='sentences'))
