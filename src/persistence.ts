@@ -83,7 +83,7 @@ function question(value: unknown): value is Question {
   return object(value) && str(value.id) && str(value.prompt) && str(value.correct) && str(value.explanation)
     && (value.wordId === undefined || str(value.wordId))
     && (value.context === undefined || str(value.context))
-    && (value.language === undefined || ['en','tr'].includes(value.language as string))
+    && (value.language === undefined || ['en','tr','fr'].includes(value.language as string))
     && (value.options === undefined || (strings(value.options) && value.options.length === 5 && new Set(value.options).size === 5 && value.options.includes(value.correct)))
     && (value.tokens === undefined || (strings(value.tokens) && value.tokens.length > 0))
     && (value.input === undefined || bool(value.input))
@@ -100,6 +100,7 @@ function quiz(value: unknown): value is Quiz {
 export function isEvent(value: unknown): value is StudyEvent {
   if (!object(value) || !str(value.id) || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value.id)
     || !int(value.at, 1, Date.now() + 86400000) || (value.recordedAt !== undefined && !int(value.recordedAt, 1, value.at as number))) return false
+  if (value.track !== undefined && value.track !== 'en' && value.track !== 'fr') return false
   switch (value.type) {
     case 'session': return value.quiz === null || quiz(value.quiz)
     case 'answer': return question(value.question) && bool(value.correct) && str(value.selected) && mod(value.module)

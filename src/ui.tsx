@@ -1,3 +1,4 @@
+import { language, languageName } from './language'
 import type { ComponentType, ReactNode } from 'react'
 import { Puzzle, BookOpen, ChevronLeft, ChevronRight, GraduationCap, LayoutDashboard, Library, ListChecks, MessageCircle, RotateCcw, Settings2, Sigma, Sparkles, Star, Target, Type, ChartNoAxesColumnIncreasing, CircleAlert, MoreHorizontal, WifiOff, CloudCheck, HardDrive, CloudUpload, CloudOff, LogOut } from 'lucide-react'
 import type { Study } from './use-study'
@@ -32,20 +33,20 @@ export function RowLink({ title, description, icon, accent, onClick }: { title: 
   return <button type="button" className="panel row-link" onClick={onClick}><IconTile icon={icon} accent={accent} /><span><strong>{title}</strong><small>{description}</small></span><ChevronRight size={18} className="end-icon"/></button>
 }
 export function Brand() {
-  return <span className="brand"><span className="brand-icon"><BookOpen size={22} strokeWidth={2.2}/><i /></span><span>İngilizce <strong>Rotası</strong></span></span>
+  return <span className="brand"><span className="brand-icon"><BookOpen size={22} strokeWidth={2.2}/><i /></span><span>{languageName} <strong>Rotası</strong></span></span>
 }
 export function Navigation({ page, go, due, logout }: { page: Page; go: (page: Page) => void; due: number; logout?: () => void }) {
   const selected = courses.includes(page) ? 'courses' : page
   const item = (key: Page, bottom = false) => {
     const [label, Icon] = nav[key]
-    const active = selected === key || (key === 'more' && ['library','more',...progressNav].includes(page))
+    const active = selected === key || (key === 'more' && ['library','puzzles','more',...progressNav].includes(page))
     return <a key={key} href={'#' + key} onClick={event => { event.preventDefault(); go(key) }} className={(bottom ? 'mobile-link' : 'nav-link') + (active ? ' selected' : '')} aria-current={active ? 'page' : undefined}>
       <Icon size={bottom ? 21 : 19} strokeWidth={1.85}/><span>{bottom && key === 'home' ? 'Ana Sayfa' : bottom && key === 'words' ? 'Kelimeler' : bottom && key === 'review' ? 'Tekrar' : label}</span>
       {key === 'review' && due > 0 && !bottom && <small>{due}</small>}
     </a>
   }
   return <><aside className="sidebar"><a className="brand-link" href="#home" onClick={event => { event.preventDefault(); go('home') }}><Brand/></a><nav aria-label="Ana menü"><p>ÖĞRENME</p>{mainNav.map(key => item(key))}<p>İLERLEME</p>{progressNav.map(key => item(key))}</nav>
-    <div className="side-footer"><span className="avatar">İR</span><div><strong>Kişisel çalışma</strong><small>İngilizce çalışma alanı</small></div>{logout && <button className="icon-button" type="button" onClick={logout} aria-label="Çıkış yap"><LogOut size={18}/></button>}</div>
+    <div className="side-footer"><span className="avatar">İR</span><div><strong>Kişisel çalışma</strong><small>{languageName} çalışma alanı</small></div>{logout && <button className="icon-button" type="button" onClick={logout} aria-label="Çıkış yap"><LogOut size={18}/></button>}</div>
   </aside><nav aria-label="Mobil ana menü" className="bottom-nav">{(['home','words','review','courses','more'] as const).map(key => item(key, true))}</nav></>
 }
 const statusData = {
@@ -56,6 +57,6 @@ export function Topbar({ page, study, go }: { page: Page; study: Study; go: (pag
   const [status, StatusIcon] = statusData[study.status]
   const date = new Intl.DateTimeFormat('tr-TR',{day:'numeric',month:'long',timeZone:'Europe/Istanbul'}).format()
   return <header className="topbar"><div className="breadcrumbs"><button onClick={() => go('home')}>Çalışma Alanım</button><ChevronRight size={14}/><span>{nav[page][0]}</span></div>
-    <div className="mobile-brand"><Brand /></div><div className="header-right"><span className="header-date">{date}</span><button className={'status-pill ' + study.status} onClick={() => study.status === 'local' ? go('settings') : void study.sync()} title={study.status === 'local' ? 'Senkronizasyon ayarları' : 'Eşitlemeyi dene'}><StatusIcon size={15}/>{status}</button></div></header>
+    <div className="mobile-brand"><Brand /></div><div className="header-right"><select className="language-select" aria-label="Öğrenme dili" value={language} onChange={e=>window.location.assign(e.target.value==='fr'?'/?lang=fr#home':'/#home')}><option value="en">İngilizce</option><option value="fr">Fransızca</option></select><span className="header-date">{date}</span><button className={'status-pill ' + study.status} onClick={() => study.status === 'local' ? go('settings') : void study.sync()} title={study.status === 'local' ? 'Senkronizasyon ayarları' : 'Eşitlemeyi dene'}><StatusIcon size={15}/>{status}</button></div></header>
 }
 

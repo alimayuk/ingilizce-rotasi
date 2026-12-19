@@ -6,6 +6,9 @@ export const cellKey = (row: number, col: number) => `${row},${col}`
 export function entryCells(entry: Entry) {
   return [...entry.answer].map((letter, index) => ({row: entry.row + (entry.down ? index : 0), col: entry.col + (entry.down ? 0 : index), letter}))
 }
+export function gridLetters(text:string) {
+  return text.toUpperCase().replaceAll('Œ','OE').normalize('NFD').replace(/\p{Diacritic}/gu,'')
+}
 function hash(text: string) {
   let value = 2166136261
   for (const char of text) value = Math.imul(value ^ char.charCodeAt(0), 16777619)
@@ -13,9 +16,9 @@ function hash(text: string) {
 }
 // Deterministic connected grid: only crossing cells may touch another answer.
 export function makeCrossword(words: Word[], level: string, edition: number) {
-  const candidates = [...words].filter(word => word.level === level && /^[a-z]{3,12}$/i.test(word.en) && word.tr)
+  const candidates = [...words].filter(word => word.level === level && /^[A-Z]{3,12}$/.test(gridLetters(word.en)) && word.tr)
     .sort((a,b) => hash(`${edition}:${a.id}`) - hash(`${edition}:${b.id}`) || a.id.localeCompare(b.id))
-  const unique = [...new Map(candidates.map(word => [word.en.toUpperCase(), word])).values()].slice(0,250)
+  const unique = [...new Map(candidates.map(word => [gridLetters(word.en), word])).values()].slice(0,250)
   const placed: Entry[] = []
   const board = new Map<string, {letter: string; directions: boolean[]}>()
   const add = (entry: Entry) => {
@@ -26,10 +29,10 @@ export function makeCrossword(words: Word[], level: string, edition: number) {
       board.set(key,{letter:cell.letter,directions:[...(previous?.directions ?? []),entry.down]})
     }
   }
-  if (unique.length) add({word:unique[0],answer:unique[0].en.toUpperCase(),row:8,col:Math.floor((17-unique[0].en.length)/2),down:false,number:0})
+  if (unique.length) add({word:unique[0],answer:gridLetters(unique[0].en),row:8,col:Math.floor((17-gridLetters(unique[0].en).length)/2),down:false,number:0})
   for (let pass=0;pass<3 && placed.length<10;pass++) for (const word of unique) {
     if (placed.length >= 10) break
-    const answer = word.en.toUpperCase()
+    const answer = gridLetters(word.en)
     if (placed.some(entry=>entry.answer===answer)) continue
     let best: Entry | undefined
     let bestScore = -Infinity

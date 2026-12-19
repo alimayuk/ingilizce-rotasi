@@ -37,7 +37,7 @@ export interface Question {
   input?: boolean
   explanation: string
   wordId?: string
-  language?: 'en' | 'tr'
+  language?: 'en' | 'tr' | 'fr'
 }
 export interface Lesson {
   group?: string
@@ -75,4 +75,4 @@ export type EventData =
   | { type: 'settings'; patch: Partial<Settings> }
   | { type: 'time'; seconds: number }
   | { type: 'reset' }
-export type StudyEvent = EventData & { id: string; at: number; recordedAt?: number }
+export type StudyEvent = EventData & { track?: 'fr'|'en'; id: string; at: number; recordedAt?: number }

@@ -1,7 +1,8 @@
+import { french, language, languageName } from './language'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useCatalog } from './study-catalog'
 import { levels } from './learning'
-import { cellKey, entryCells, makeCrossword } from './crossword'
+import { gridLetters, cellKey, entryCells, makeCrossword } from './crossword'
 import { puzzleResults } from './puzzle-results'
 import type { Study } from './use-study'
 import { Heading, Empty } from './ui'
@@ -19,8 +20,8 @@ export function Puzzles({account,recordPuzzle}: {account:string;recordPuzzle:Rec
   const puzzle = useMemo(()=>makeCrossword(words,level,current+1),[words,level,current])
   const signature = puzzle.entries.map(entry=>`${entry.word.id}:${entry.row}:${entry.col}:${entry.down}`).join('|')
   return <>
-    <Heading title="Bulmacalar" description="Karelerin içindeki Türkçe ipuçlarını oku. Ok yönünde ilerleyerek İngilizce kelimeyi yaz."/>
-    <div className="panel filters puzzle-filters mb-4"><label>Seviye <select aria-label="Bulmaca seviyesi" value={level} onChange={e=>setLevel(e.target.value)}>{levels.map(value=><option key={value}>{value}</option>)}</select></label><span>Ok yönlü bulmaca · {puzzle.entries.length} kelime</span></div>
+    <Heading title="Bulmacalar" description={`Türkçe ipuçlarını oku. Ok yönünde ilerleyerek ${languageName} kelimeyi yaz.`}/>
+    <div className="panel filters puzzle-filters mb-4"><label>Seviye <select aria-label="Bulmaca seviyesi" value={level} onChange={e=>setLevel(e.target.value)}>{levels.filter(value=>!french || words.some(w=>w.level===value)).map(value=><option key={value}>{value}</option>)}</select></label><span>Ok yönlü bulmaca · {puzzle.entries.length} kelime</span></div>
     {puzzle.entries.length<2 ? <Empty title="Bu seviyede bulmaca için yeterli kelime yok" detail="Başka bir seviye seç veya kütüphaneden Oxford kelime listeni içe aktar."/> : <Crossword key={`${account}:${level}:${current}:${signature}`} puzzle={puzzle} storageKey={`crossword-v1:${account}:${level}:${current}:${signature}`} recordPuzzle={recordPuzzle}/>}
     <div className="pagination"><button className="secondary" disabled={!current} onClick={()=>setPage(current-1)}>Önceki bulmaca</button><span>Bulmaca {current+1} / 30</span><button className="secondary" disabled={current===29} onClick={()=>setPage(current+1)}>Sonraki bulmaca</button></div>
     <p className="puzzle-note">Cevapların bu tarayıcıda saklanır. Kontrol ettiğinde boş ve yanlış kelimeler Yanlışlarım listene kaydedilir; hesabın bağlıysa eşitlenir.</p>
@@ -86,9 +87,9 @@ function Crossword({puzzle,storageKey,recordPuzzle}:{puzzle:ReturnType<typeof ma
   return <>
     {saveError && <p className="alert" role="alert">Tarayıcı bulmacayı saklayamadı. Bu sayfadaki cevaplarını kapatmadan önce kontrol et.</p>}
     <section className="panel padded crossword-paper" aria-label="Ok yönlü bulmaca">
-      <div className="crossword-masthead"><span>İNGİLİZCE ROTASI · KELİME MOLASI</span><strong>Bir ipucu, bir kelime.</strong><small>OKLARI TAKİP ET · KARELERİ TAMAMLA</small></div>
-      <div className="active-clue"><span className="clue-direction">{entry.down?'↓':'→'}</span><div><strong>{entry.word.tr}</strong><small>{entry.answer.length} harf · {entry.down?'Yukarıdan aşağıya':'Soldan sağa'}{checked && <> · <b lang="en">{entry.answer}</b></>}</small></div><span className="puzzle-count">{checked ? `${results.length-missed} / ${results.length} kelime` : `${filled} / ${puzzle.cells.size} harf`}</span></div>
-      <p className="puzzle-scroll-hint">İpucu karesine dokunarak kelimeyi seç. Geniş bulmacayı sağa–sola kaydırabilirsin.</p>
+      <div className="crossword-masthead"><span>{languageName.toLocaleUpperCase('tr')} ROTASI · KELİME MOLASI</span><strong>Bir ipucu, bir kelime.</strong><small>OKLARI TAKİP ET · KARELERİ TAMAMLA</small></div>
+      <div className="active-clue"><span className="clue-direction">{entry.down?'↓':'→'}</span><div><strong>{entry.word.tr}</strong><small>{entry.answer.length} harf · {entry.down?'Yukarıdan aşağıya':'Soldan sağa'}{checked && <> · <b lang={language}>{entry.answer}</b></>}</small></div><span className="puzzle-count">{checked ? `${results.length-missed} / ${results.length} kelime` : `${filled} / ${puzzle.cells.size} harf`}</span></div>
+      <p className="puzzle-scroll-hint">{french && 'Karelere aksansız yazabilirsin. '}İpucu karesine dokunarak kelimeyi seç. Geniş bulmacayı sağa–sola kaydırabilirsin.</p>
       <div className="crossword-scroll" tabIndex={0} aria-label="Bulmaca ızgarası, yatay kaydırılabilir"><div className="crossword-grid" style={{gridTemplateColumns:`repeat(${cols}, minmax(0, 1fr))`,minWidth:cols*54,maxWidth:cols*64}}>
         {Array.from({length:rows*cols},(_,index)=>{
           const row=Math.floor(index/cols)+top,col=index%cols+left,key=cellKey(row,col),cell=puzzle.cells.get(key)
@@ -104,7 +105,7 @@ function Crossword({puzzle,storageKey,recordPuzzle}:{puzzle:ReturnType<typeof ma
               onFocus={()=>{if(!selectedKeys.has(key)) setActive(puzzle.entries.findIndex(item=>entryCells(item).some(cell=>cellKey(cell.row,cell.col)===key)))}}
               onChange={event=>{
                 if(checked)return
-                const value=event.target.value.toUpperCase().replace(/[^A-Z]/g,'').slice(-1)
+                const value=gridLetters(event.target.value).replace(/[^A-Z]/g,'').slice(-1)
                 setAttempt(previous=>({...previous,answers:{...previous.answers,[key]:value}}))
                 if(value){const index=selected.findIndex(cell=>cellKey(cell.row,cell.col)===key);const next=selected[index+1];if(next)focus(cellKey(next.row,next.col))}
               }}
@@ -123,7 +124,7 @@ function Crossword({puzzle,storageKey,recordPuzzle}:{puzzle:ReturnType<typeof ma
         <p role="status" className="puzzle-feedback">{saveStatus==='pending'?'Sonuçların kaydediliyor…':saveStatus==='error'?'Yanlışların kaydedilemedi. Yeniden dene.':missed?`${missed} kelime Yanlışlarım listene kaydedildi.`:'Bulmaca tamamlandı.'}</p>
         {saveStatus==='error' && <button className="secondary" onClick={()=>setRetry(value=>value+1)}>Kaydetmeyi yeniden dene</button>}
         <p className="result-legend">Yeşil: senin bulduğun harfler · Turuncu: gösterilen cevaplar</p>
-        <div className="puzzle-answer-list">{results.map(({entry,correct,selected})=><div key={entry.word.id} className={correct?'answer-correct':'answer-missed'}><span>{correct?'✓':'↗'}</span><div><strong lang="en">{entry.answer}</strong><span>{entry.word.tr}</span>{!correct && <small>{/^_+$/.test(selected)?'Boş bıraktın':`Senin cevabın: ${selected}`}</small>}</div><small>{correct?'Doğru':'Bulunamadı'}</small></div>)}</div>
+        <div className="puzzle-answer-list">{results.map(({entry,correct,selected})=><div key={entry.word.id} className={correct?'answer-correct':'answer-missed'}><span>{correct?'✓':'↗'}</span><div><strong lang={language}>{entry.word.en.toUpperCase()}</strong><span>{entry.word.tr}</span>{!correct && <small>{/^_+$/.test(selected)?'Boş bıraktın':`Senin cevabın: ${selected}`}</small>}</div><small>{correct?'Doğru':'Bulunamadı'}</small></div>)}</div>
         <a className="puzzle-mistakes-link" href="#mistakes">Yanlışlarımı çalış →</a>
       </div>}
     </section>

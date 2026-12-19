@@ -38,11 +38,11 @@ export function wordSectionQuestions(section: RouteSection, progress: {completed
   if (progress.completed.has(section.id) || !remaining.length) return section.items
   return remaining.length < section.required.length ? remaining : section.items
 }
-export function makeBank(entries: PersonalWord[]) {
-  const wordById = new Map(words.map(word=>[word.id,word]))
+export function makeBank(entries: PersonalWord[], base = words) {
+  const wordById = new Map(base.map(word=>[word.id,word]))
   const byEntry = new Map<string,Word>()
   const pending = [...entries].sort((a,b)=>Number(a.collection === 'oxford-3000')-Number(b.collection === 'oxford-3000'))
-  const frequency = new Map(words.map(word=>[word.id,curatedFrequency[word.en] ?? 0]))
+  const frequency = new Map(base.map((word,i)=>[word.id,base===words ? curatedFrequency[word.en] ?? 0 : base.length-i]))
   for (const entry of pending) {
     const possible = entry.existingWordId && wordById.get(entry.existingWordId)
     const existing = possible && possible.en.toLowerCase() === entry.en.toLowerCase()

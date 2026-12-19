@@ -1,3 +1,4 @@
+import { french, language, languageName } from './language'
 import { useUrlString, useUrlPage, usePageBounds } from './url-state'
 import { useMemo, useState } from 'react'
 import { useCatalog } from './study-catalog'
@@ -40,10 +41,10 @@ export function Sections({ verb, progress, start, resumeWords }: { verb: boolean
     <Heading title={verb ? 'Fiiller' : 'Kelime Öğren'} description={verb ? 'Düzenli ve düzensiz fiillerin V1, V2 ve V3 biçimlerini çalış.' : 'Sıradaki bölümü açmak için kalan kelimeleri art arda doğru cevapla.'}
       action={verb ? <button className="secondary" onClick={() => setTable(true)}>Fiil kılavuzu</button> : <span className="level-pill">{groups.length.toLocaleString('tr-TR')} bölüm hazır</span>}/>
     {!verb && <div className="inline-note"><BookOpen size={19}/><span>{bank.words.length.toLocaleString('tr-TR')} test kartı çalışmaya hazır.{bank.listSize>0 && ' Oxford listelerinden ' + bank.readyFromList.toLocaleString('tr-TR') + ' / ' + bank.listSize.toLocaleString('tr-TR') + ' girdi.'}</span></div>}
-    {!verb && (!bank.listSize || bank.readyFromList<bank.listSize) && <a className="text-button back" href="#library">Oxford test kartlarını içe aktar</a>}
+    {!verb && !french && (!bank.listSize || bank.readyFromList<bank.listSize) && <a className="text-button back" href="#library">Oxford test kartlarını içe aktar</a>}
     {!verb && progress.started > 0 && <div className="inline-note"><Check size={19}/><span>{progress.started.toLocaleString('tr-TR')} kelime çalışıldı · {progress.wordCompletions.size.toLocaleString('tr-TR')} kelime testi tamamlandı.</span></div>}
     {legacy.length > 0 && <details className="panel padded topic-details mb-4"><summary>Önceki rotada tamamladığın bölümler ({legacy.length.toLocaleString('tr-TR')})</summary><ul>{legacy.map(quiz=><li key={quiz.id}>
-      <span><strong>{quiz.title}</strong> · <span lang="en">{quiz.questions.slice(0,3).map(question=>question.prompt).join(', ')}</span></span>
+      <span><strong>{quiz.title}</strong> · <span lang={language}>{quiz.questions.slice(0,3).map(question=>question.prompt).join(', ')}</span></span>
       <button className="secondary" onClick={()=>start(createQuiz(quiz.id,'words',quiz.title,quiz.questions,true))}>Tekrar çöz</button>
     </li>)}</ul></details>}
     {!verb && <div className="actions library-tabs">
@@ -60,7 +61,7 @@ export function Sections({ verb, progress, start, resumeWords }: { verb: boolean
       const locked = !done && (verb ? index > 0 && !progress.completed.has(ids[index-1]) : index !== firstIncomplete)
       return <article className={'panel section-card' + (locked ? ' locked' : '')} key={id}>
         <div><IconTile icon={done ? Check : locked ? LockKeyhole : BookOpen} accent={done ? 'mint' : locked ? 'quiet' : 'purple'}/><span className="tag">{group[0].level}</span></div>
-        <small>Bölüm {index+1}</small><h2 lang="en">{verb ? group[0].en + ' – ' + group.at(-1)!.en : group.slice(0,3).map(word => word.en).join(', ')}</h2><p>{group.length} {verb ? 'fiil' : 'kelime'} · {done ? 'Tamamlandı' : locked ? 'Kilitli' : 'Çalışmaya açık'}</p>
+        <small>Bölüm {index+1}</small><h2 lang={language}>{verb ? group[0].en + ' – ' + group.at(-1)!.en : group.slice(0,3).map(word => word.en).join(', ')}</h2><p>{group.length} {verb ? 'fiil' : 'kelime'} · {done ? 'Tamamlandı' : locked ? 'Kilitli' : 'Çalışmaya açık'}</p>
         {!done && !!credited && <p>{credited} / {section!.required.length} kelime çalışıldı</p>}
         <button className={locked ? 'secondary' : done ? 'secondary' : 'primary'} disabled={locked} onClick={() => verb ? setPreview(index) : start(sectionQuiz(false,index,bank,progress))}>{locked ? 'Önceki bölümü tamamla' : verb ? 'Fiilleri incele' : done ? 'Tekrar çöz' : 'Bölümü aç'}</button>
       </article>
@@ -77,7 +78,7 @@ function VerbGuide({ items }: { items: Word[] }) {
     <p>Düzensiz biçimleri ayrı ayrı öğren. Örneğin go → went → gone.</p>
   </section><div className="verb-guide">{items.map(word => {
     const verb = word.verb!, samples = word.samples ?? (examples as Record<string,string[]>)[word.en] ?? extra.find(item => item.en === word.en)?.samples
-    return <details className="panel verb-row" key={word.id}><summary><strong lang="en">{verb.v1}</strong><span lang="en">{verb.v2}</span><span lang="en">{verb.v3}</span><span>{word.tr}</span></summary><div className="examples"><p>{verb.irregular ? 'Düzensiz fiil' : 'Düzenli fiil'}</p>{samples?.map((sample,i) => <p key={sample}><strong>V{i+1}</strong> <span lang="en">{sample}</span></p>)}{word.note && <p>{word.note}</p>}</div></details>
+    return <details className="panel verb-row" key={word.id}><summary><strong lang={language}>{verb.v1}</strong><span lang={language}>{verb.v2}</span><span lang={language}>{verb.v3}</span><span>{word.tr}</span></summary><div className="examples"><p>{verb.irregular ? 'Düzensiz fiil' : 'Düzenli fiil'}</p>{samples?.map((sample,i) => <p key={sample}><strong>V{i+1}</strong> <span lang={language}>{sample}</span></p>)}{word.note && <p>{word.note}</p>}</div></details>
   })}</div></>
 }
 export function Lessons({ kind, progress, start }: { kind: 'grammar'|'tenses'; progress: Progress; start: Start }) {
@@ -90,8 +91,8 @@ export function Lessons({ kind, progress, start }: { kind: 'grammar'|'tenses'; p
   if (active) return <><Back onClick={() => setActive(null)}>{moduleNames[kind]} derslerine dön</Back><Heading title={active.title} description={active.summary} action={<button className="primary" onClick={() => start(createQuiz(active.id,active.id.startsWith('t-') ? 'tenses' : 'grammar',active.title,active.questions))}><Play size={17}/> Konu testini çöz</button>}/>
     <section className="panel lesson padded"><h2>Kullanımı</h2><p>{active.usage}</p><h2>Benzer yapılardan farkı</h2><p>{active.compare}</p><h2>Dikkat edilecek noktalar</h2><p>{active.avoid === active.mistake ? active.avoid : active.avoid + ' ' + active.mistake}</p>
       {active.patterns && <dl className="pattern-list">{Object.entries(active.patterns).map(([key,value]) => <div key={key}><dt>{key}</dt><dd lang={key !== 'Formül' ? 'en' : undefined}>{value}</dd></div>)}</dl>}
-      {active.passage && <><h2>Okuma metni</h2><div className="example" lang="en">{active.passage}</div></>}
-      {!!active.examples.length && <><h2>Örnekler</h2>{active.examples.map(example => <div className="example" key={example.en}><strong lang="en">{example.en}</strong><span>{example.tr}</span>{example.note && <small>{example.note}</small>}</div>)}</>}
+      {active.passage && <><h2>Okuma metni</h2><div className="example" lang={language}>{active.passage}</div></>}
+      {!!active.examples.length && <><h2>Örnekler</h2>{active.examples.map(example => <div className="example" key={example.en}><strong lang={language}>{example.en}</strong><span>{example.tr}</span>{example.note && <small>{example.note}</small>}</div>)}</>}
     </section><LessonHelp key={active.id} id={active.id}/></>
   return <><Heading title={moduleNames[kind]} description={kind === 'grammar' ? list.length+' ders ve alıştırma. Temel konulardan ileri yapılara ve okumaya geç.' : '12 zaman ve görünüş yapısını ve be going to kalıbını öğren.'}/>
     <div className="panel filters mb-4">
@@ -112,7 +113,7 @@ export function SentencePage({ start }: { start: Start }) {
 export function ConversationPage({ start, progress }: { start: Start; progress: Progress }) {
   const [category, setCategory] = useState<Category | null>(null)
   if (category) return <><Back onClick={() => setCategory(null)}>Günlük konuşmaya dön</Back><Heading title={category.title} description="İfadeleri gerçek konuşmalarda kullanılabilecek bağlamlarıyla öğren." action={<button className="primary" onClick={() => start(createQuiz(category.id,'conversation',category.title,conversationQuestions(category)))}><Play size={17}/> İfadeleri test et</button>}/>
-    <section className="panel lesson padded">{category.phrases.map(phrase => <div className="example" key={phrase.en}><strong lang="en">{phrase.en}</strong><span>{phrase.tr}</span><small>{phrase.note}</small></div>)}</section></>
+    <section className="panel lesson padded">{category.phrases.map(phrase => <div className="example" key={phrase.en}><strong lang={language}>{phrase.en}</strong><span>{phrase.tr}</span><small>{phrase.note}</small></div>)}</section></>
   return <><Heading title="Günlük Konuşma" description="Günlük hayat, seyahat, arkadaşlık ve iş için İngilizce ifadeler."/><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{conversation.map(category => <RowLink key={category.id} title={category.title} description={progress.completed.has(category.id) ? 'Tamamlandı' : category.phrases.length + ' ifade ve test'} icon={nav.conversation[1]} accent="pink" onClick={() => setCategory(category)}/>)}</div></>
 }
 const pageSize = 24
@@ -138,19 +139,19 @@ export function LibraryPage({ progress, start, toggle, favoritesOnly = false, to
   usePageBounds(offset,actualOffset)
   if (chosen) return <><Back onClick={() => setId(null)}>{favoritesOnly ? 'Favorilere dön' : 'Kütüphaneye dön'}</Back><Heading title={chosen.en} description={[chosen.tr,...chosen.alternatives].join(' · ')} action={<button className="secondary" onClick={() => toggle(chosen.id)}><Star size={18} fill={progress.favorites.has(chosen.id) ? 'currentColor' : 'none'}/>{progress.favorites.has(chosen.id) ? 'Favoriden çıkar' : 'Favoriye ekle'}</button>}/><section className="panel padded lesson">
     <div className="actions"><span className="tag">{chosen.level}</span><span className="tag">{chosen.pos}</span><span className="tag">{wordStatus(progress.byWord.get(chosen.id),today)}</span></div>
-    {chosen.sense && <p lang="en">{chosen.sense}</p>}
-    <WordExample word={chosen}/>
+    {chosen.sense && <p lang={language}>{chosen.sense}</p>}
+    {french && chosen.note && <h2 lang="fr">{chosen.note}</h2>}<WordExample word={chosen}/>
     {chosen.meaningSource && !chosen.enExample && <p>Bu kart için örnek cümle henüz hazırlanmadı.</p>}
     <MeaningCredit word={chosen}/>
     <WordForms word={chosen}/>
   </section></>
-  return <><Heading title={favoritesOnly ? 'Favoriler' : 'Kelime Kütüphanesi'} description={favoritesOnly ? 'Kaydettiğin kelimeleri incele ve bir test oluştur.' : words.length.toLocaleString('tr-TR') + (words.length < libraryTarget ? ' / ' + libraryTarget.toLocaleString('tr-TR') : '') + ' kelime kartı hazır.'} action={favoritesOnly && filtered.length > 0 && <button className="primary" onClick={() => start(createQuiz('favorite-practice-' + actualOffset + '-' + filtered[actualOffset*pageSize].id,'favorites','Favori kelimeler',filtered.slice(actualOffset*pageSize,(actualOffset+1)*pageSize).map(word=>wordQuestion(word,words))))}><Play size={17}/> {filtered.length > pageSize ? 'Bu sayfadan test' : 'Favori testi'}</button>}/>
-  <div className="panel filters"><label className="search"><Search size={18}/><input type="search" value={query} onChange={e => {setQuery(e.target.value);setOffset(0)}} placeholder="İngilizce veya Türkçe ara" aria-label="Kelime ara"/></label>
-    <select aria-label="Seviye" value={level} onChange={e => {setLevel(e.target.value);setOffset(0)}}><option value="">Tüm seviyeler</option>{levels.map(l => <option key={l}>{l}</option>)}</select>
+  return <><Heading title={favoritesOnly ? 'Favoriler' : 'Kelime Kütüphanesi'} description={favoritesOnly ? 'Kaydettiğin kelimeleri incele ve bir test oluştur.' : words.length.toLocaleString('tr-TR') + (!french && words.length < libraryTarget ? ' / ' + libraryTarget.toLocaleString('tr-TR') : '') + ' kelime kartı hazır.'} action={favoritesOnly && filtered.length > 0 && <button className="primary" onClick={() => start(createQuiz('favorite-practice-' + actualOffset + '-' + filtered[actualOffset*pageSize].id,'favorites','Favori kelimeler',filtered.slice(actualOffset*pageSize,(actualOffset+1)*pageSize).map(word=>wordQuestion(word,words))))}><Play size={17}/> {filtered.length > pageSize ? 'Bu sayfadan test' : 'Favori testi'}</button>}/>
+  <div className="panel filters"><label className="search"><Search size={18}/><input type="search" value={query} onChange={e => {setQuery(e.target.value);setOffset(0)}} placeholder={languageName+" veya Türkçe ara"} aria-label="Kelime ara"/></label>
+    <select aria-label="Seviye" value={level} onChange={e => {setLevel(e.target.value);setOffset(0)}}><option value="">Tüm seviyeler</option>{levels.filter(l=>!french || words.some(w=>w.level===l)).map(l => <option key={l}>{l}</option>)}</select>
     <select aria-label="Kelime türü" value={pos} onChange={e => {setPos(e.target.value);setOffset(0)}}><option value="">Tüm kelime türleri</option>{parts.map(p => <option key={p}>{p}</option>)}</select>
     <select aria-label="Öğrenme durumu" value={status} onChange={e => {setStatus(e.target.value);setOffset(0)}}><option value="">Tüm durumlar</option>{['Henüz öğrenilmedi','Öğreniliyor','Tekrar gerekiyor','Pekiştirildi','Öğrenildi'].map(state=><option key={state}>{state}</option>)}</select>
   </div>
-  {filtered.length === 0 ? <Empty title={favoritesOnly && !progress.favorites.size ? 'Favori kelimen yok' : 'Sonuç bulunamadı'} detail="Aramayı değiştirebilir veya kütüphaneden yeni kelimeler kaydedebilirsin." icon={favoritesOnly ? Star : Library}/> : <div className="panel word-list">{filtered.slice(actualOffset*pageSize,(actualOffset+1)*pageSize).map(word => <div className="word-row" key={word.id}><button className="word-link" onClick={() => setId(word.id)}><strong lang="en">{word.en}</strong><span>{word.tr}</span><small>{word.level}</small></button><button className={'icon-button star ' + (progress.favorites.has(word.id) ? 'starred' : '')} onClick={() => toggle(word.id)} aria-label={word.en + ' · favori'} aria-pressed={progress.favorites.has(word.id)}><Star size={19} fill={progress.favorites.has(word.id) ? 'currentColor' : 'none'}/></button></div>)}</div>}
+  {filtered.length === 0 ? <Empty title={favoritesOnly && !progress.favorites.size ? 'Favori kelimen yok' : 'Sonuç bulunamadı'} detail="Aramayı değiştirebilir veya kütüphaneden yeni kelimeler kaydedebilirsin." icon={favoritesOnly ? Star : Library}/> : <div className="panel word-list">{filtered.slice(actualOffset*pageSize,(actualOffset+1)*pageSize).map(word => <div className="word-row" key={word.id}><button className="word-link" onClick={() => setId(word.id)}><strong lang={language}>{french ? word.note ?? word.en : word.en}</strong><span>{word.tr}</span><small>{word.level}</small></button><button className={'icon-button star ' + (progress.favorites.has(word.id) ? 'starred' : '')} onClick={() => toggle(word.id)} aria-label={word.en + ' · favori'} aria-pressed={progress.favorites.has(word.id)}><Star size={19} fill={progress.favorites.has(word.id) ? 'currentColor' : 'none'}/></button></div>)}</div>}
   {filtered.length > pageSize && <div className="pagination"><button className="secondary" disabled={actualOffset===0} onClick={() => setOffset(actualOffset-1)}>Önceki</button><span>{actualOffset+1} / {Math.ceil(filtered.length/pageSize)}</span><button className="secondary" disabled={(actualOffset+1)*pageSize>=filtered.length} onClick={() => setOffset(actualOffset+1)}>Sonraki</button></div>}</>
 }
 export function Review({ progress, start }: { progress: Progress; start: Start }) {
@@ -172,7 +173,7 @@ export function Mistakes({ progress, start, today }: { progress: Progress; start
     <label className="standalone-filter">Çalışma türü <select value={filter} onChange={e => {setFilter(e.target.value);setPage(0)}}><option value="">Tümü</option>{(['words','verbs','grammar','tenses','sentences','conversation'] as const).map(id => <option key={id} value={id}>{moduleNames[id]}</option>)}</select></label>
     {!list.length ? <Empty title="Bu grupta yanlış cevap yok" icon={CircleAlert}/> : <div className="grid gap-3 sm:grid-cols-2">{list.slice(current*20,current*20+20).map(entry => {
       const word = entry.question.wordId ? wordById.get(entry.question.wordId) : null
-      return <article key={entry.question.id} className="panel padded mistake"><div className="actions"><span className="tag">{word ? wordStatus(progress.byWord.get(word.id),today) : moduleNames[entry.module]}</span><span className="tag mistake-tag">{entry.wrong} yanlış</span><span className="tag">{entry.correct} doğru</span></div><h2 lang={entry.question.language}>{entry.question.prompt}</h2><p>{entry.question.language === 'tr' ? entry.question.correct : word?.tr ?? entry.question.correct}</p>{word?.enExample && <><p><span lang="en">{word.enExample}</span> · {word.trExample}</p><SentenceCredit credit={word.exampleCredit}/></>}<small>Son hata {new Date(entry.lastWrong!).toLocaleDateString('tr-TR', {timeZone:'Europe/Istanbul'})}</small></article>
+      return <article key={entry.question.id} className="panel padded mistake"><div className="actions"><span className="tag">{word ? wordStatus(progress.byWord.get(word.id),today) : moduleNames[entry.module]}</span><span className="tag mistake-tag">{entry.wrong} yanlış</span><span className="tag">{entry.correct} doğru</span></div><h2 lang={entry.question.language}>{entry.question.prompt}</h2><p>{entry.question.language === 'tr' ? entry.question.correct : word?.tr ?? entry.question.correct}</p>{word?.enExample && <><p><span lang={language}>{word.enExample}</span> · {word.trExample}</p><SentenceCredit credit={word.exampleCredit}/></>}<small>Son hata {new Date(entry.lastWrong!).toLocaleDateString('tr-TR', {timeZone:'Europe/Istanbul'})}</small></article>
     })}</div>}
     {list.length > 20 && <div className="pagination"><button className="secondary" disabled={!current} onClick={() => setPage(current-1)}>Önceki</button><span>{current+1} / {Math.ceil(list.length/20)}</span><button className="secondary" disabled={(current+1)*20>=list.length} onClick={() => setPage(current+1)}>Sonraki</button></div>}
   </>

@@ -1,3 +1,5 @@
+import { french, language, languageName } from './language'
+import { lessons } from './french-lessons'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Activity as ActivityIcon, BookOpen, ChartNoAxesColumnIncreasing, Cloud, Download, Flame, LogOut, Target, Trash2, Upload } from 'lucide-react'
 import { cloud, cloudConfigIncomplete } from './cloud'
@@ -30,14 +32,15 @@ export function Stats({ study }: { study: Study }) {
     <div className="grid gap-4 lg:grid-cols-2 stats-grid">
       <section className="panel padded lesson"><h2>Seviye ilerlemesi</h2>{levels.map((level,i) => {
         const group = words.filter(w => w.level === level)
+        if (!group.length) return null
         const known = group.filter(w => (p.byWord.get(w.id)?.stage ?? 0) >= 7).length
         const introduced = group.filter(w => p.byWord.get(w.id)?.introduced).length
         return <div className="stat-line" key={level}><div><strong>{level} · {levelNames[i]}</strong><span>{known} öğrenildi · {introduced} / {group.length} çalışıldı</span></div><ProgressBar value={percent(known,group.length)} label={level + ' kalıcı öğrenme'}/></div>
       })}</section>
-      <section className="panel padded lesson"><h2>Ders ilerlemesi</h2>{[['Fiil bölümü', countPrefix(p.completed,'vsec-'),verbSections.length], ['Gramer konusu',countPrefix(p.completed,'g-'),grammar.length], ['Zaman ve görünüş',countPrefix(p.completed,'t-'),tenses.length]].map(([label,done,total]) => <div className="stat-line" key={label}><div><strong>{label}</strong><span>{done} / {total}</span></div><ProgressBar value={percent(Number(done),Number(total))} label={String(label)}/></div>)}
-      <details className="topic-details"><summary>Konu bazında gramer ilerlemesi</summary><ul>{grammar.map(lesson => <li key={lesson.id}>{lesson.title}<span>{p.completed.has(lesson.id) ? 'Tamamlandı' : 'Bekliyor'}</span></li>)}</ul></details></section>
+      <section className="panel padded lesson"><h2>Ders ilerlemesi</h2>{french ? <ul>{lessons.map(item=><li className="stat-line" key={item.id}>{item.title} · {p.completed.has(item.id)?'Tamamlandı':'Bekliyor'}</li>)}</ul> : <>{[['Fiil bölümü', countPrefix(p.completed,'vsec-'),verbSections.length], ['Gramer konusu',countPrefix(p.completed,'g-'),grammar.length], ['Zaman ve görünüş',countPrefix(p.completed,'t-'),tenses.length]].map(([label,done,total]) => <div className="stat-line" key={label}><div><strong>{label}</strong><span>{done} / {total}</span></div><ProgressBar value={percent(Number(done),Number(total))} label={String(label)}/></div>)}
+      <details className="topic-details"><summary>Konu bazında gramer ilerlemesi</summary><ul>{grammar.map(lesson => <li key={lesson.id}>{lesson.title}<span>{p.completed.has(lesson.id) ? 'Tamamlandı' : 'Bekliyor'}</span></li>)}</ul></details></>}</section>
     </div>
-    <section className="panel padded lesson"><h2>En çok zorlanılan kelimeler</h2>{wordMistakes.length ? <ul className="ranking">{wordMistakes.slice(0,8).map(([id,data]) => <li key={id}><strong lang="en">{wordById.get(id)?.en ?? id}</strong><span>{data.wrong} yanlış · {data.correct} doğru</span></li>)}</ul> : <p>Yanlış cevaplanan kelimeler burada sıralanır.</p>}</section>
+    <section className="panel padded lesson"><h2>En çok zorlanılan kelimeler</h2>{wordMistakes.length ? <ul className="ranking">{wordMistakes.slice(0,8).map(([id,data]) => <li key={id}><strong lang={language}>{wordById.get(id)?.en ?? id}</strong><span>{data.wrong} yanlış · {data.correct} doğru</span></li>)}</ul> : <p>Yanlış cevaplanan kelimeler burada sıralanır.</p>}</section>
   </>
 }
 export function SettingsPage({ study, logout }: { study: Study; logout?: () => void }) {
@@ -59,7 +62,7 @@ export function SettingsPage({ study, logout }: { study: Study; logout?: () => v
     const payload = { version:1, exportedAt:new Date().toISOString(), events:study.events.slice(lastReset+1) }
     const url = URL.createObjectURL(new Blob([JSON.stringify(payload)],{type:'application/json'}))
     const a = document.createElement('a')
-    a.href = url; a.download = 'ingilizce-rotasi-' + study.today + '.json'; a.click()
+    a.href = url; a.download = (french?'fransizca-rotasi-':'ingilizce-rotasi-') + study.today + '.json'; a.click()
     window.setTimeout(() => URL.revokeObjectURL(url),1000)
     setNote('Yedek dosyası hazırlandı.')
   }
@@ -93,7 +96,7 @@ export function SettingsPage({ study, logout }: { study: Study; logout?: () => v
     </section>
     <a className="text-button" href="/icerik-kaynaklari.txt" target="_blank" rel="noreferrer">İçerik kaynakları ve lisans</a>
     {note && <div role="status" className="inline-note">{note}</div>}
-    <dialog ref={dialog} className="panel reset-dialog" aria-labelledby="reset-title"><h2 id="reset-title">İlerlemeyi sıfırla?</h2><p>Çalışma sonuçların, favorilerin ve ayarların sıfırlanacak. Bu değişiklik hesabına da eşitlenir.</p><div className="actions"><button className="secondary" autoFocus onClick={() => dialog.current?.close()}>Vazgeç</button><button className="danger" onClick={() => void reset()}>Sıfırla</button></div></dialog>
+    <dialog ref={dialog} className="panel reset-dialog" aria-labelledby="reset-title"><h2 id="reset-title">İlerlemeyi sıfırla?</h2><p>{languageName} çalışma sonuçların, favorilerin ve ayarların sıfırlanacak. Bu değişiklik hesabına da eşitlenir.</p><div className="actions"><button className="secondary" autoFocus onClick={() => dialog.current?.close()}>Vazgeç</button><button className="danger" onClick={() => void reset()}>Sıfırla</button></div></dialog>
   </>
 }
 export function UnavailableQuiz({ go }: { go: () => void }) {

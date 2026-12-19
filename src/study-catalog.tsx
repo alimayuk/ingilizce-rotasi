@@ -1,3 +1,5 @@
+import { french } from './language'
+import { frenchWords } from './french'
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { loadPersonalList, storePersonalList } from './persistence'
 import { personalKey, readPersonalFile, readPersonalJson, type PersonalWord } from './personal-words'
@@ -29,6 +31,7 @@ function usePersonal(scope: string) {
   const [loading,setLoading] = useState(true)
   const [loadError,setLoadError] = useState('')
   useEffect(() => {
+    if(french){setLoading(false);return}
     let active = true
     async function load() {
       try {
@@ -56,7 +59,7 @@ function usePersonal(scope: string) {
     setLoadError('')
     return incoming.length
   }
-  const bank = useMemo(()=>makeBank(entries),[entries])
+  const bank = useMemo(()=>french ? makeBank([],frenchWords) : makeBank(entries),[entries])
   return {entries,bank,loading,loadError,importList}
 }
 const CatalogContext = createContext<ReturnType<typeof usePersonal> | null>(null)

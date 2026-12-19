@@ -1,3 +1,4 @@
+import { language, languageEvents } from './language'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { cloud, syncAccount } from './cloud'
 import { dayKey, derive, mergeEvents } from './learning'
@@ -89,7 +90,7 @@ export function useStudy(scope: string) {
   }, [scope, load, sync])
   const enqueue = useCallback((make: () => StudyEvent[] | Promise<StudyEvent[]>) => {
     const task = queue.current.then(async () => {
-      const next = await make()
+      const next: StudyEvent[] = (await make()).map(event=>language==='fr' ? {...event,track:language} : event)
       if (!next.length) return
       await storeLocal(scope, next, !!cloud)
       clock.current = Math.max(clock.current, next.at(-1)!.at)
@@ -112,10 +113,12 @@ export function useStudy(scope: string) {
   }),[enqueue,scope])
   const importEvents = useCallback((incoming: StudyEvent[]) => enqueue(async () => {
     const local = await loadLocal(scope)
-    return restoreBackup(local.events, incoming)
+    if (languageEvents(incoming,language).length!==incoming.length) throw new Error('Bu yedek başka bir dile ait.')
+    return restoreBackup(languageEvents(local.events,language), incoming)
   }), [enqueue, scope])
-  const progress = useMemo(() => derive(events, today), [events, today])
-  return { events, ready, today, fault, progress, record, recordPuzzle, importEvents, status, sync }
+  const currentEvents = useMemo(()=>languageEvents(events,language),[events])
+  const progress = useMemo(() => derive(currentEvents, today), [currentEvents, today])
+  return { events:currentEvents, ready, today, fault, progress, record, recordPuzzle, importEvents, status, sync }
 }
 export type Study = ReturnType<typeof useStudy>
 

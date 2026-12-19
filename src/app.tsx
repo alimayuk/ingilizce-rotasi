@@ -1,3 +1,5 @@
+import { french, languageName } from './language'
+import { FrenchLessons } from './french-lessons'
 import { parseRoute } from './url-state'
 import { Puzzles } from './puzzles'
 import { useEffect, useState, type FormEvent } from 'react'
@@ -83,6 +85,8 @@ function Workspace({ account }: { account: string }) {
     : quiz.module === 'words' && firstIncomplete >= 0 ? () => void start(sectionQuiz(false,firstIncomplete,bank,p))
       : sectionType === 'vsec' && number < verbSections.length ? () => void start(sectionQuiz(true,number,bank,p)) : undefined
   const content = () => {
+    if(french && (page==='grammar'||page==='verbs'||page==='tenses'||page==='conversation'||page==='sentences'))
+      return <FrenchLessons key={page} kind={page} start={start} completed={p.completed}/>
     switch(page) {
       case 'home': return <Dashboard progress={p} today={study.today} go={go} resume={resume}/>
       case 'words': case 'verbs': return <Sections key={page} verb={page==='verbs'} progress={p} start={start} resumeWords={resumeWords}/>
@@ -92,7 +96,7 @@ function Workspace({ account }: { account: string }) {
       case 'grammar': case 'tenses': return <Lessons key={page} kind={page} progress={p} start={start}/>
       case 'sentences': return <SentencePage start={start}/>
       case 'conversation': return <ConversationPage start={start} progress={p}/>
-      case 'library': return <LibraryTabs><LibraryPage progress={p} start={start} toggle={toggle} today={study.today}/></LibraryTabs>
+      case 'library': return french ? <LibraryPage progress={p} start={start} toggle={toggle} today={study.today}/> : <LibraryTabs><LibraryPage progress={p} start={start} toggle={toggle} today={study.today}/></LibraryTabs>
       case 'favorites': return <LibraryPage progress={p} start={start} toggle={toggle} favoritesOnly today={study.today}/>
       case 'review': return <Review progress={p} start={start}/>
       case 'mistakes': return <Mistakes progress={p} start={start} today={study.today}/>
@@ -113,6 +117,7 @@ function Workspace({ account }: { account: string }) {
 }
 export function App() {
   const account = useAccount()
+  useEffect(()=>{document.title=languageName+' Rotası'},[])
   if (account === undefined) return <div className="auth"><div className="panel auth-panel"><Brand/><p className="loading"><BookOpen size={20}/> Oturum kontrol ediliyor…</p></div></div>
   if (account === null) return <Login/>
   return <StudyCatalog key={account} scope={account}><Workspace account={account}/></StudyCatalog>

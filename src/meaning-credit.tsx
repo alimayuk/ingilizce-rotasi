@@ -1,3 +1,5 @@
+import { Listen } from './listen'
+import { french, language } from './language'
 import type { ExampleCredit, Word } from './types'
 export function SentenceCredit({credit}: {credit?: ExampleCredit}) {
   if (!credit) return null
@@ -5,11 +7,11 @@ export function SentenceCredit({credit}: {credit?: ExampleCredit}) {
 }
 export function WordExample({word}: {word:Word}) {
   if (!word.enExample) return null
-  return <div className="example"><strong lang="en">{word.enExample}</strong><span>{word.trExample}</span>{word.note && <small>{word.note}</small>}<SentenceCredit credit={word.exampleCredit}/></div>
+  return <div className="example"><strong lang={language}>{word.enExample}</strong><span>{word.trExample}</span>{french && <Listen text={word.enExample}/>}{!french && word.note && <small>{word.note}</small>}<SentenceCredit credit={word.exampleCredit}/></div>
 }
 export function WordForms({word}: {word:Word}) {
   if (!word.verb && !word.verbNote) return null
-  return <><h2>Fiil biçimleri</h2>{word.verb && <><p lang="en">V1 {word.verb.v1} · V2 {word.verb.v2} · V3 {word.verb.v3}</p><small>{word.verb.irregular ? 'Düzensiz fiil' : 'Düzenli fiil'}</small></>}{word.verbNote && <p>{word.verbNote}</p>}</>
+  return <><h2>Fiil biçimleri</h2>{word.verb && <><p lang={language}>V1 {word.verb.v1} · V2 {word.verb.v2} · V3 {word.verb.v3}</p><small>{word.verb.irregular ? 'Düzensiz fiil' : 'Düzenli fiil'}</small></>}{word.verbNote && <p>{word.verbNote}</p>}</>
 }
 export function MeaningCredit({word}: {word:Word}) {
   const source = word.meaningSource
