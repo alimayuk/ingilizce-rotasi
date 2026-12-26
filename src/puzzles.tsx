@@ -18,8 +18,8 @@ export function Puzzles({account,recordPuzzle}: {account:string;recordPuzzle:Rec
   const current = Math.min(page,29)
   usePageBounds(page,current)
   const puzzle = useMemo(()=>{
-    if(french && (level==='A1'||level==='A2')){
-      const original=makeCrossword(words.filter(w=>w.level===level).slice(0,level==='A1'?80:20),level,current+1)
+    if(language!=='en' && (level==='A1'||level==='A2')){
+      const original=makeCrossword(words.filter(w=>w.level===level).slice(0,level==='A1'?80:french?20:40),level,current+1)
       const key='crossword-v1:'+account+':'+level+':'+current+':'+original.entries.map(e=>e.word.id+':'+e.row+':'+e.col+':'+e.down).join('|')
       try {if(localStorage.getItem(key+':attempt') || localStorage.getItem(key)) return original} catch { /* Storage may be disabled. */ }
     }

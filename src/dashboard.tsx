@@ -19,10 +19,10 @@ const details: Partial<Record<Page, [string, string]>> = {
   settings: ['Hedeflerini, hesabını ve yedeklerini yönet.', 'blue'],
 }
 if(bulgarian) {
-  details.verbs=['Kişilere göre fiil çekimleri.', 'purple']
-  details.grammar=['Kiril alfabesi, isimler ve sorular.', 'mint']
-  details.tenses=['Şimdiki, geçmiş ve gelecek zaman.', 'orange']
-  details.conversation=['Selamlaşma ve günlük ihtiyaçlar.', 'pink']
+  details.verbs=['7 bölümde fiil çekimlerini çalış.', 'purple']
+  details.grammar=['167 konu ve alıştırma.', 'mint']
+  details.tenses=['13 zaman ve kip dersi.', 'orange']
+  details.conversation=['18 günlük konuşma kategorisi.', 'pink']
   details.sentences=['Bulgarca cümleleri sırala.', 'blue']
 }
 if(french) {

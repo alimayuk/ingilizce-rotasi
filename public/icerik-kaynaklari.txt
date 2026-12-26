@@ -20,6 +20,34 @@ Serbestçe erişilebilen SUBTLEX-US ve SUBTLEX-UK verileri · Marc Brysbaert, Bo
 
 Türkçe anlamlar, CEFR etiketleri, örnekler ve ders anlatımları proje için oluşturuldu.
 
+Bulgarca Rotası · Kaynaklar ve uyarlama
+İlk 120 kartın sırası ve kimlikleri, mevcut çalışmaları korumak için saklandı. Devamındaki A1–C1 grupları öğrenme amaçlı yaklaşık sıklık sırasıdır. İngilizce rotasıyla kart ve bölüm sayıları eşleştirilmiştir. Resmî bir Bulgarca seviye sınıflandırması değildir.
+
+Sözlük, çekimler ve örneklerin bir kısmı
+FreeDict / WikDict, tur-bul 2025.11.23 ve eng-bul 2026.12.07. Karl Bartel ve Wiktionary katkıcıları.
+https://freedict.org/downloads/ · https://www.wikdict.com/ · CC BY-SA 3.0
+Vikisözlük ve Wiktionary yazarları, Kaikki / Wiktextract ile çıkarılan madde ve çekim verileri, İngilizce-Türkçe Wiktionary sözlük dökümü.
+https://kaikki.org/trwiktionary/Bulgarca/ · https://kaikki.org/dictionary/Bulgarian/
+Madde geçmişleri https://tr.wiktionary.org ve https://en.wiktionary.org üzerinden görülebilir.
+Kartların sıralanmasında FrequencyWords (2018, bg, OpenSubtitles kaynaklı) sıklık listesi kullanıldı.
+https://github.com/hermitdave/FrequencyWords
+Türkçe karşılıklar doğrudan veya ortak İngilizce anlam aracılığıyla eşleştirildi. Çekimler sadeleştirildi, kurallı tablolar ve örnekler eklendi. Otomatik eşleştirmelerde bağlam ve anlam hataları olabilir.
+Uyarlanmış sözlük ve çekim verileri CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/
+
+Örnek cümleler
+Tatoeba katkıcıları, CC BY 2.0 FR · https://creativecommons.org/licenses/by/2.0/fr/
+Cümle bağlantıları ile yazarları ilgili kartta gösterilir. Ortak İngilizce çeviri üzerinden bağlanan çiftler ayrıca belirtilir.
+OPUS koleksiyonlarından seçilen Bulgarca-Türkçe cümleler için kartlarda koleksiyon ve satır numarası bulunur.
+J. Tiedemann (2012), Parallel Data, Tools and Interfaces in OPUS, LREC 2012.
+SETIMES v2 · https://opus.nlpl.eu/datasets/SETIMES/v2 · SETimes.com katkıcıları
+Global Voices v2018q4 · https://opus.nlpl.eu/datasets/GlobalVoices/v2018q4 · Global Voices katkıcıları
+WikiMatrix v1 ve Wikimedia v20230407 · Vikipedi katkıcıları, CC BY-SA
+https://opus.nlpl.eu/datasets/WikiMatrix/v1 · https://opus.nlpl.eu/datasets/wikimedia/v20230407
+Schwenk ve diğerleri, WikiMatrix: Mining 135M Parallel Sentences in 1620 Language Pairs from Wikipedia.
+https://bg.wikipedia.org/ · https://tr.wikipedia.org/ · https://creativecommons.org/licenses/by-sa/3.0/
+Alıntı örnekler dil çalışması içindir. Özellikle haber metinleri geçmişteki olayları yansıtabilir.
+
+
 Fransızca Rotası
 
 Sözlük verileri seçildi, kısaltıldı, birleştirildi ve sıralandı. Uyarlanmış sözlük CC BY-SA 4.0.

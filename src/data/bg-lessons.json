@@ -1,433 +1,3428 @@
 [
-  {
-    "kind": "grammar",
-    "title": "Kiril alfabesi",
-    "summary": "А Б В Г Д Е Ж З И Й К Л М Н О П Р С Т У Ф Х Ц Ч Ш Щ Ъ Ь Ю Я. В v, Н n, Р r, С s, У u, Х h okunur. Ъ Türkçedeki ı sesine yakındır.",
-    "id": "bg-lesson-1",
-    "group": "Başlangıç",
-    "examples": [
-      [
-        "вода",
-        "su"
-      ],
-      [
-        "нос",
-        "burun"
-      ],
-      [
-        "риба",
-        "balık"
-      ],
-      [
-        "сок",
-        "meyve suyu"
-      ],
-      [
-        "хляб",
-        "ekmek"
-      ],
-      [
-        "път",
-        "yol"
-      ]
-    ]
-  },
-  {
-    "kind": "grammar",
-    "title": "Sesleri ayırt et",
-    "summary": "Ж j, Ч ç, Ш ş, Щ şt, Ц ts, Ю yu, Я ya ve Й y sesini verir. Ь kendinden önceki ünsüzü yumuşatır.",
-    "id": "bg-lesson-2",
-    "group": "Başlangıç",
-    "examples": [
-      [
-        "жена",
-        "kadın"
-      ],
-      [
-        "чай",
-        "çay"
-      ],
-      [
-        "шал",
-        "atkı"
-      ],
-      [
-        "щука",
-        "turna balığı"
-      ],
-      [
-        "цвят",
-        "renk"
-      ],
-      [
-        "юг",
-        "güney"
-      ],
-      [
-        "ябълка",
-        "elma"
-      ],
-      [
-        "май",
-        "Mayıs"
-      ]
-    ]
-  },
-  {
-    "kind": "grammar",
-    "title": "İsimlerde cinsiyet",
-    "summary": "Ünsüzle biten isimler çoğunlukla eril, -а ve -я ile bitenler dişil, -о ve -е ile bitenler nötrdür. Bir sözcüğü de isme uyar.",
-    "id": "bg-lesson-3",
-    "group": "Başlangıç",
-    "examples": [
-      [
-        "един град",
-        "bir şehir"
-      ],
-      [
-        "една къща",
-        "bir ev"
-      ],
-      [
-        "едно дете",
-        "bir çocuk"
-      ],
-      [
-        "една книга",
-        "bir kitap"
-      ]
-    ]
-  },
-  {
-    "kind": "grammar",
-    "title": "Ли ile soru sorma",
-    "summary": "Evet veya hayır sorularında ли vurgulanan sözcüğün ardından gelir.",
-    "id": "bg-lesson-4",
-    "group": "Başlangıç",
-    "examples": [
-      [
-        "Имаш ли време?",
-        "Vaktin var mı?"
-      ],
-      [
-        "Тук ли си?",
-        "Burada mısın?"
-      ],
-      [
-        "Говориш ли турски?",
-        "Türkçe konuşuyor musun?"
-      ],
-      [
-        "Искаш ли чай?",
-        "Çay ister misin?"
-      ]
-    ]
-  },
-  {
-    "kind": "verbs",
-    "title": "Съм · olmak",
-    "summary": "Şimdiki zamanda kişi zamirine göre съм, си, е, сме, сте, са kullanılır.",
-    "id": "bg-lesson-5",
-    "group": "Başlangıç",
-    "examples": [
-      [
-        "Аз съм тук.",
-        "Ben buradayım."
-      ],
-      [
-        "Ти си тук.",
-        "Sen buradasın."
-      ],
-      [
-        "Той е тук.",
-        "O burada."
-      ],
-      [
-        "Ние сме тук.",
-        "Biz buradayız."
-      ],
-      [
-        "Вие сте тук.",
-        "Siz buradasınız."
-      ],
-      [
-        "Те са тук.",
-        "Onlar buradalar."
-      ]
-    ]
-  },
-  {
-    "kind": "verbs",
-    "title": "Имам · sahip olmak",
-    "summary": "Kişi değişince fiil sonuna dikkat et. Olumsuz biçim нямам ile başlar.",
-    "id": "bg-lesson-6",
-    "group": "Başlangıç",
-    "examples": [
-      [
-        "Имам билет.",
-        "Biletim var."
-      ],
-      [
-        "Имаш билет.",
-        "Biletin var."
-      ],
-      [
-        "Има билет.",
-        "Bileti var."
-      ],
-      [
-        "Имаме билет.",
-        "Biletimiz var."
-      ],
-      [
-        "Имате билет.",
-        "Biletiniz var."
-      ],
-      [
-        "Имат билет.",
-        "Biletleri var."
-      ],
-      [
-        "Нямам билет.",
-        "Biletim yok."
-      ]
-    ]
-  },
-  {
-    "kind": "verbs",
-    "title": "Чета · okumak",
-    "summary": "Özne fiilden anlaşılabilir. Чета fiilinin ben ve onlar biçimlerine dikkat et.",
-    "id": "bg-lesson-7",
-    "group": "Başlangıç",
-    "examples": [
-      [
-        "Чета книга.",
-        "Kitap okuyorum."
-      ],
-      [
-        "Четеш книга.",
-        "Kitap okuyorsun."
-      ],
-      [
-        "Чете книга.",
-        "Kitap okuyor."
-      ],
-      [
-        "Четем книга.",
-        "Kitap okuyoruz."
-      ],
-      [
-        "Четете книга.",
-        "Kitap okuyorsunuz."
-      ],
-      [
-        "Четат книга.",
-        "Kitap okuyorlar."
-      ]
-    ]
-  },
-  {
-    "kind": "tenses",
-    "title": "Şimdiki zaman",
-    "summary": "Şimdiki zaman hem o anda yapılan işleri hem alışkanlıkları anlatabilir.",
-    "id": "bg-lesson-8",
-    "group": "Başlangıç",
-    "examples": [
-      [
-        "Сега работя.",
-        "Şimdi çalışıyorum."
-      ],
-      [
-        "Всеки ден работя.",
-        "Her gün çalışırım."
-      ],
-      [
-        "Сега чета.",
-        "Şimdi okuyorum."
-      ],
-      [
-        "Вечер чета.",
-        "Akşamları okurum."
-      ]
-    ]
-  },
-  {
-    "kind": "tenses",
-    "title": "Geçmişte olmak",
-    "summary": "Бях, беше ve бяхме geçmişte bir yerde bulunmayı anlatabilir.",
-    "id": "bg-lesson-9",
-    "group": "Başlangıç",
-    "examples": [
-      [
-        "Вчера бях тук.",
-        "Dün buradaydım."
-      ],
-      [
-        "Тя беше там.",
-        "O oradaydı."
-      ],
-      [
-        "Бяхме в София.",
-        "Sofya’daydık."
-      ],
-      [
-        "Те бяха вкъщи.",
-        "Onlar evdeydi."
-      ]
-    ]
-  },
-  {
-    "kind": "tenses",
-    "title": "Gelecek zaman",
-    "summary": "Ще sözcüğünün ardından fiilin kişiye uygun şimdiki zaman biçimi gelir. Olumsuzda няма да kullanılır.",
-    "id": "bg-lesson-10",
-    "group": "Başlangıç",
-    "examples": [
-      [
-        "Ще работя.",
-        "Çalışacağım."
-      ],
-      [
-        "Ще пътуваме.",
-        "Seyahat edeceğiz."
-      ],
-      [
-        "Ще чета.",
-        "Okuyacağım."
-      ],
-      [
-        "Няма да работя.",
-        "Çalışmayacağım."
-      ]
-    ]
-  },
-  {
-    "kind": "conversation",
-    "title": "Tanışma",
-    "summary": "Здравей yakın birine, Здравейте bir gruba ya da resmî hitapta söylenir.",
-    "id": "bg-lesson-11",
-    "group": "Başlangıç",
-    "examples": [
-      [
-        "Здравейте!",
-        "Merhaba!"
-      ],
-      [
-        "Как се казвате?",
-        "Adınız nedir?"
-      ],
-      [
-        "Казвам се Али.",
-        "Adım Ali."
-      ],
-      [
-        "Приятно ми е.",
-        "Memnun oldum."
-      ],
-      [
-        "Довиждане!",
-        "Hoşça kalın!"
-      ]
-    ]
-  },
-  {
-    "kind": "conversation",
-    "title": "Kafede",
-    "summary": "Sipariş verirken моля ile isteğini nazikçe belirt.",
-    "id": "bg-lesson-12",
-    "group": "Başlangıç",
-    "examples": [
-      [
-        "Едно кафе, моля.",
-        "Bir kahve lütfen."
-      ],
-      [
-        "Имате ли чай?",
-        "Çayınız var mı?"
-      ],
-      [
-        "Без захар, моля.",
-        "Şekersiz lütfen."
-      ],
-      [
-        "Може ли сметката?",
-        "Hesabı alabilir miyim?"
-      ]
-    ]
-  },
-  {
-    "kind": "conversation",
-    "title": "Yol tarifi",
-    "summary": "Къде е ile bir yerin nerede olduğunu sor. Yönleri dinlerken на ile başlayan sözcüklere dikkat et.",
-    "id": "bg-lesson-13",
-    "group": "Başlangıç",
-    "examples": [
-      [
-        "Къде е спирката?",
-        "Durak nerede?"
-      ],
-      [
-        "Вървете направо.",
-        "Dümdüz yürüyün."
-      ],
-      [
-        "Завийте надясно.",
-        "Sağa dönün."
-      ],
-      [
-        "Далече ли е?",
-        "Uzak mı?"
-      ]
-    ]
-  },
-  {
-    "kind": "sentences",
-    "title": "Özne ve fiil",
-    "summary": "Önce özneyi, sonra uygun fiili ve nesneyi yerleştir.",
-    "id": "bg-lesson-14",
-    "group": "Başlangıç",
-    "examples": [
-      [
-        "Аз пия вода.",
-        "Ben su içiyorum."
-      ],
-      [
-        "Тя чете книга.",
-        "O kitap okuyor."
-      ],
-      [
-        "Ние учим български.",
-        "Biz Bulgarca öğreniyoruz."
-      ],
-      [
-        "Те ядат хляб.",
-        "Onlar ekmek yiyor."
-      ]
-    ]
-  },
-  {
-    "kind": "sentences",
-    "title": "Olumsuz cümleler",
-    "summary": "Не sözcüğü olumsuz yapılan fiilin önüne gelir.",
-    "id": "bg-lesson-15",
-    "group": "Başlangıç",
-    "examples": [
-      [
-        "Аз не пуша.",
-        "Ben sigara içmiyorum."
-      ],
-      [
-        "Той не работи.",
-        "O çalışmıyor."
-      ],
-      [
-        "Не говоря английски.",
-        "İngilizce konuşmuyorum."
-      ],
-      [
-        "Ние не знаем.",
-        "Biz bilmiyoruz."
-      ]
-    ]
-  }
+ {
+  "kind": "grammar",
+  "title": "Kiril alfabesi",
+  "summary": "А Б В Г Д Е Ж З И Й К Л М Н О П Р С Т У Ф Х Ц Ч Ш Щ Ъ Ь Ю Я. В v, Н n, Р r, С s, У u, Х h okunur. Ъ Türkçedeki ı sesine yakındır.",
+  "id": "bg-lesson-1",
+  "group": "Başlangıç",
+  "examples": [
+   [
+    "вода",
+    "su"
+   ],
+   [
+    "нос",
+    "burun"
+   ],
+   [
+    "риба",
+    "balık"
+   ],
+   [
+    "сок",
+    "meyve suyu"
+   ],
+   [
+    "хляб",
+    "ekmek"
+   ],
+   [
+    "път",
+    "yol"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "title": "Sesleri ayırt et",
+  "summary": "Ж j, Ч ç, Ш ş, Щ şt, Ц ts, Ю yu, Я ya ve Й y sesini verir. Ь kendinden önceki ünsüzü yumuşatır.",
+  "id": "bg-lesson-2",
+  "group": "Başlangıç",
+  "examples": [
+   [
+    "жена",
+    "kadın"
+   ],
+   [
+    "чай",
+    "çay"
+   ],
+   [
+    "шал",
+    "atkı"
+   ],
+   [
+    "щука",
+    "turna balığı"
+   ],
+   [
+    "цвят",
+    "renk"
+   ],
+   [
+    "юг",
+    "güney"
+   ],
+   [
+    "ябълка",
+    "elma"
+   ],
+   [
+    "май",
+    "Mayıs"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "title": "İsimlerde cinsiyet",
+  "summary": "Ünsüzle biten isimler çoğunlukla eril, -а ve -я ile bitenler dişil, -о ve -е ile bitenler nötrdür. “Bir” sözcüğü de isme uyar.",
+  "id": "bg-lesson-3",
+  "group": "Başlangıç",
+  "examples": [
+   [
+    "един град",
+    "bir şehir"
+   ],
+   [
+    "една къща",
+    "bir ev"
+   ],
+   [
+    "едно дете",
+    "bir çocuk"
+   ],
+   [
+    "една книга",
+    "bir kitap"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "title": "Ли ile soru sorma",
+  "summary": "Evet veya hayır sorularında ли vurgulanan sözcüğün ardından gelir.",
+  "id": "bg-lesson-4",
+  "group": "Başlangıç",
+  "examples": [
+   [
+    "Имаш ли време?",
+    "Vaktin var mı?"
+   ],
+   [
+    "Тук ли си?",
+    "Burada mısın?"
+   ],
+   [
+    "Говориш ли турски?",
+    "Türkçe konuşuyor musun?"
+   ],
+   [
+    "Искаш ли чай?",
+    "Çay ister misin?"
+   ]
+  ]
+ },
+ {
+  "kind": "verbs",
+  "title": "Съм · olmak",
+  "summary": "Şimdiki zamanda kişi zamirine göre съм, си, е, сме, сте, са kullanılır.",
+  "id": "bg-lesson-5",
+  "group": "Başlangıç",
+  "examples": [
+   [
+    "Аз съм тук.",
+    "Ben buradayım."
+   ],
+   [
+    "Ти си тук.",
+    "Sen buradasın."
+   ],
+   [
+    "Той е тук.",
+    "O burada."
+   ],
+   [
+    "Ние сме тук.",
+    "Biz buradayız."
+   ],
+   [
+    "Вие сте тук.",
+    "Siz buradasınız."
+   ],
+   [
+    "Те са тук.",
+    "Onlar buradalar."
+   ]
+  ]
+ },
+ {
+  "kind": "verbs",
+  "title": "Имам · sahip olmak",
+  "summary": "Kişi değişince fiil sonuna dikkat et. Olumsuz biçim нямам ile başlar.",
+  "id": "bg-lesson-6",
+  "group": "Başlangıç",
+  "examples": [
+   [
+    "Имам билет.",
+    "Biletim var."
+   ],
+   [
+    "Имаш билет.",
+    "Biletin var."
+   ],
+   [
+    "Има билет.",
+    "Bileti var."
+   ],
+   [
+    "Имаме билет.",
+    "Biletimiz var."
+   ],
+   [
+    "Имате билет.",
+    "Biletiniz var."
+   ],
+   [
+    "Имат билет.",
+    "Biletleri var."
+   ],
+   [
+    "Нямам билет.",
+    "Biletim yok."
+   ]
+  ]
+ },
+ {
+  "kind": "verbs",
+  "title": "Чета · okumak",
+  "summary": "Özne fiilden anlaşılabilir. Чета fiilinin ben ve onlar biçimlerine dikkat et.",
+  "id": "bg-lesson-7",
+  "group": "Başlangıç",
+  "examples": [
+   [
+    "Чета книга.",
+    "Kitap okuyorum."
+   ],
+   [
+    "Четеш книга.",
+    "Kitap okuyorsun."
+   ],
+   [
+    "Чете книга.",
+    "Kitap okuyor."
+   ],
+   [
+    "Четем книга.",
+    "Kitap okuyoruz."
+   ],
+   [
+    "Четете книга.",
+    "Kitap okuyorsunuz."
+   ],
+   [
+    "Четат книга.",
+    "Kitap okuyorlar."
+   ]
+  ]
+ },
+ {
+  "kind": "tenses",
+  "title": "Şimdiki zaman",
+  "summary": "Şimdiki zaman hem o anda yapılan işleri hem alışkanlıkları anlatabilir.",
+  "id": "bg-lesson-8",
+  "group": "Başlangıç",
+  "examples": [
+   [
+    "Сега работя.",
+    "Şimdi çalışıyorum."
+   ]
+  ]
+ },
+ {
+  "kind": "tenses",
+  "title": "Geçmişte olmak",
+  "summary": "Бях, беше ve бяхме geçmişte bir yerde bulunmayı anlatabilir.",
+  "id": "bg-lesson-9",
+  "group": "Başlangıç",
+  "examples": [
+   [
+    "Вчера бях тук.",
+    "Dün buradaydım."
+   ]
+  ]
+ },
+ {
+  "kind": "tenses",
+  "title": "Gelecek zaman",
+  "summary": "Ще sözcüğünün ardından fiilin kişiye uygun şimdiki zaman biçimi gelir. Olumsuzda няма да kullanılır.",
+  "id": "bg-lesson-10",
+  "group": "Başlangıç",
+  "examples": [
+   [
+    "Ще работя.",
+    "Çalışacağım."
+   ]
+  ]
+ },
+ {
+  "kind": "conversation",
+  "title": "Tanışma",
+  "summary": "Здравей yakın birine, Здравейте bir gruba ya da resmî hitapta söylenir.",
+  "id": "bg-lesson-11",
+  "group": "Başlangıç",
+  "examples": [
+   [
+    "Здравейте!",
+    "Merhaba!"
+   ],
+   [
+    "Как се казвате?",
+    "Adınız nedir?"
+   ],
+   [
+    "Казвам се Али.",
+    "Adım Ali."
+   ]
+  ]
+ },
+ {
+  "kind": "conversation",
+  "title": "Kafede",
+  "summary": "Sipariş verirken моля ile isteğini nazikçe belirt.",
+  "id": "bg-lesson-12",
+  "group": "Başlangıç",
+  "examples": [
+   [
+    "Едно кафе, моля.",
+    "Bir kahve lütfen."
+   ],
+   [
+    "Имате ли чай?",
+    "Çayınız var mı?"
+   ],
+   [
+    "Без захар, моля.",
+    "Şekersiz lütfen."
+   ]
+  ]
+ },
+ {
+  "kind": "conversation",
+  "title": "Yol tarifi",
+  "summary": "Къде е ile bir yerin nerede olduğunu sor. Yönleri dinlerken на ile başlayan sözcüklere dikkat et.",
+  "id": "bg-lesson-13",
+  "group": "Başlangıç",
+  "examples": [
+   [
+    "Къде е спирката?",
+    "Durak nerede?"
+   ],
+   [
+    "Вървете направо.",
+    "Dümdüz yürüyün."
+   ],
+   [
+    "Завийте надясно.",
+    "Sağa dönün."
+   ]
+  ]
+ },
+ {
+  "kind": "sentences",
+  "title": "Özne ve fiil · Sıralama",
+  "summary": "Önce özneyi, sonra uygun fiili ve nesneyi yerleştir.",
+  "id": "bg-lesson-14",
+  "group": "Başlangıç",
+  "examples": [
+   [
+    "Аз пия вода.",
+    "Ben su içiyorum."
+   ],
+   [
+    "Тя чете книга.",
+    "O kitap okuyor."
+   ],
+   [
+    "Ние учим български.",
+    "Biz Bulgarca öğreniyoruz."
+   ],
+   [
+    "Те ядат хляб.",
+    "Onlar ekmek yiyor."
+   ],
+   [
+    "Той играе футбол.",
+    "O futbol oynuyor."
+   ],
+   [
+    "Вие пишете писмо.",
+    "Siz mektup yazıyorsunuz."
+   ]
+  ]
+ },
+ {
+  "kind": "sentences",
+  "title": "Olumsuz cümleler · Boşluk doldurma",
+  "summary": "Не sözcüğü olumsuz yapılan fiilin önüne gelir.",
+  "id": "bg-lesson-15",
+  "group": "Başlangıç",
+  "examples": [
+   [
+    "Аз не пуша.",
+    "Ben sigara içmiyorum."
+   ],
+   [
+    "Той не работи.",
+    "O çalışmıyor."
+   ],
+   [
+    "Не говоря английски.",
+    "İngilizce konuşmuyorum."
+   ],
+   [
+    "Ние не знаем.",
+    "Biz bilmiyoruz."
+   ],
+   [
+    "Тя не чете.",
+    "O okumuyor."
+   ],
+   [
+    "Аз не пия кафе.",
+    "Ben kahve içmiyorum."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sesler ve yazım",
+  "id": "bg-unit-15",
+  "title": "В ve Б",
+  "summary": "В harfini v, Б harfini b olarak oku.",
+  "examples": [
+   [
+    "влак",
+    "tren"
+   ],
+   [
+    "брат",
+    "erkek kardeş"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sesler ve yazım",
+  "id": "bg-unit-16",
+  "title": "Р ve П",
+  "summary": "Р harfi r, düz çatılı П ise p sesidir.",
+  "examples": [
+   [
+    "риба",
+    "balık"
+   ],
+   [
+    "парк",
+    "park"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sesler ve yazım",
+  "id": "bg-unit-17",
+  "title": "Н ve И",
+  "summary": "Н n sesini, И i sesini gösterir.",
+  "examples": [
+   [
+    "нос",
+    "burun"
+   ],
+   [
+    "име",
+    "isim"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sesler ve yazım",
+  "id": "bg-unit-18",
+  "title": "С ve З",
+  "summary": "С sessiz s, З sesli z olarak okunur.",
+  "examples": [
+   [
+    "село",
+    "köy"
+   ],
+   [
+    "зима",
+    "kış"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sesler ve yazım",
+  "id": "bg-unit-19",
+  "title": "У ve Ю",
+  "summary": "У u sesini verir. Ю sözcük başında yu okunur.",
+  "examples": [
+   [
+    "ухо",
+    "kulak"
+   ],
+   [
+    "юни",
+    "haziran"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sesler ve yazım",
+  "id": "bg-unit-20",
+  "title": "Я ve А",
+  "summary": "Я sözcük başında ya okunur. А tek bir a sesidir.",
+  "examples": [
+   [
+    "ясно",
+    "açık"
+   ],
+   [
+    "адрес",
+    "adres"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sesler ve yazım",
+  "id": "bg-unit-21",
+  "title": "И ve Й",
+  "summary": "И tek başına hece olur. Й bir ünlüye yaslanan y sesidir.",
+  "examples": [
+   [
+    "игра",
+    "oyun"
+   ],
+   [
+    "чай",
+    "çay"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sesler ve yazım",
+  "id": "bg-unit-22",
+  "title": "Ш ve Щ",
+  "summary": "Ш tek başına ş, Щ ise şt seslerini verir.",
+  "examples": [
+   [
+    "шапка",
+    "şapka"
+   ],
+   [
+    "нощ",
+    "gece"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sesler ve yazım",
+  "id": "bg-unit-23",
+  "title": "Ц ve Ч",
+  "summary": "Ц harfini ts, Ч harfini ç olarak oku.",
+  "examples": [
+   [
+    "цена",
+    "fiyat"
+   ],
+   [
+    "час",
+    "saat"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sesler ve yazım",
+  "id": "bg-unit-24",
+  "title": "Ж ve Х",
+  "summary": "Ж Türkçedeki j sesidir. Х boğazdan çıkan h sesidir.",
+  "examples": [
+   [
+    "живот",
+    "hayat"
+   ],
+   [
+    "хора",
+    "insanlar"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sesler ve yazım",
+  "id": "bg-unit-25",
+  "title": "Ъ ve Ь",
+  "summary": "Ъ bir ünlüdür. Ь ise о önünde önceki ünsüzü yumuşatır.",
+  "examples": [
+   [
+    "сън",
+    "uyku"
+   ],
+   [
+    "шофьор",
+    "şoför"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sesler ve yazım",
+  "id": "bg-unit-26",
+  "title": "Sözcük sonunda ötümsüzleşme",
+  "summary": "Son ünsüz yazıda korunur. Г k, Д t gibi duyulabilir.",
+  "examples": [
+   [
+    "сняг",
+    "kar"
+   ],
+   [
+    "град",
+    "şehir"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sesler ve yazım",
+  "id": "bg-unit-27",
+  "title": "Büyük harfler",
+  "summary": "Kişi ve şehir adları büyük harfle başlar.",
+  "examples": [
+   [
+    "Мария",
+    "Mariya"
+   ],
+   [
+    "София",
+    "Sofya"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sesler ve yazım",
+  "id": "bg-unit-28",
+  "title": "Dil adları",
+  "summary": "Dil adlarını cümle içinde küçük harfle yaz.",
+  "examples": [
+   [
+    "Уча български.",
+    "Bulgarca öğreniyorum."
+   ],
+   [
+    "Говоря турски.",
+    "Türkçe konuşuyorum."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "İsimler ve tanımlıklar",
+  "id": "bg-unit-29",
+  "title": "Eril isimler",
+  "summary": "Birçok eril isim ünsüzle biter ve един alır.",
+  "examples": [
+   [
+    "един стол",
+    "bir sandalye"
+   ],
+   [
+    "един прозорец",
+    "bir pencere"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "İsimler ve tanımlıklar",
+  "id": "bg-unit-30",
+  "title": "Dişil isimler",
+  "summary": "Dişil isimlerde bir anlamı için една kullan.",
+  "examples": [
+   [
+    "една жена",
+    "bir kadın"
+   ],
+   [
+    "една стая",
+    "bir oda"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "İsimler ve tanımlıklar",
+  "id": "bg-unit-31",
+  "title": "Nötr isimler",
+  "summary": "Nötr isimlerle едно kullanılır.",
+  "examples": [
+   [
+    "едно село",
+    "bir köy"
+   ],
+   [
+    "едно море",
+    "bir deniz"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "İsimler ve tanımlıklar",
+  "id": "bg-unit-32",
+  "title": "Ünsüzle biten dişiller",
+  "summary": "Нощ ve пролет ünsüzle bitse de dişildir.",
+  "examples": [
+   [
+    "една нощ",
+    "bir gece"
+   ],
+   [
+    "една пролет",
+    "bir ilkbahar"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "İsimler ve tanımlıklar",
+  "id": "bg-unit-33",
+  "title": "А ile biten eriller",
+  "summary": "Baba ve amca sözcükleri а veya о ile bitse bile erildir.",
+  "examples": [
+   [
+    "един баща",
+    "bir baba"
+   ],
+   [
+    "един чичо",
+    "bir amca"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "İsimler ve tanımlıklar",
+  "id": "bg-unit-34",
+  "title": "Sıfır tanımlık",
+  "summary": "Meslek bildirirken genellikle bir sözcüğü gerekmez.",
+  "examples": [
+   [
+    "Тя е лекар.",
+    "O doktor."
+   ],
+   [
+    "Той е учител.",
+    "O öğretmen."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "İsimler ve tanımlıklar",
+  "id": "bg-unit-35",
+  "title": "Belirli dişil isim",
+  "summary": "Bilinen dişil isme -та ekle.",
+  "examples": [
+   [
+    "Книгата е тук.",
+    "Kitap burada."
+   ],
+   [
+    "Вратата е отворена.",
+    "Kapı açık."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "İsimler ve tanımlıklar",
+  "id": "bg-unit-36",
+  "title": "Belirli nötr isim",
+  "summary": "Nötr sözcüğün sonuna -то gelir.",
+  "examples": [
+   [
+    "Детето спи.",
+    "Çocuk uyuyor."
+   ],
+   [
+    "Морето е синьо.",
+    "Deniz mavi."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "İsimler ve tanımlıklar",
+  "id": "bg-unit-37",
+  "title": "Eril tam tanımlık",
+  "summary": "Özne olan eril tekil isimde -ът ya da -ят kullan.",
+  "examples": [
+   [
+    "Влакът идва.",
+    "Tren geliyor."
+   ],
+   [
+    "Учителят чете.",
+    "Öğretmen okuyor."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "İsimler ve tanımlıklar",
+  "id": "bg-unit-38",
+  "title": "Eril kısa tanımlık",
+  "summary": "Nesne olan eril tekil isimde -а ya da -я kullan.",
+  "examples": [
+   [
+    "Виждам влака.",
+    "Treni görüyorum."
+   ],
+   [
+    "Познавам учителя.",
+    "Öğretmeni tanıyorum."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "İsimler ve tanımlıklar",
+  "id": "bg-unit-39",
+  "title": "Edat sonrası tanımlık",
+  "summary": "Eril tekil isim edattan sonra kısa biçim alır.",
+  "examples": [
+   [
+    "в града",
+    "şehirde"
+   ],
+   [
+    "до прозореца",
+    "pencerenin yanında"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "İsimler ve tanımlıklar",
+  "id": "bg-unit-40",
+  "title": "Çoğulda -те",
+  "summary": "Çoğul biçim и veya е ile biterse -те kullan.",
+  "examples": [
+   [
+    "книгите",
+    "kitaplar"
+   ],
+   [
+    "мъжете",
+    "erkekler"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "İsimler ve tanımlıklar",
+  "id": "bg-unit-41",
+  "title": "Çoğulda -та",
+  "summary": "Çoğul biçim а veya я ile biterse -та ekle.",
+  "examples": [
+   [
+    "децата",
+    "çocuklar"
+   ],
+   [
+    "селата",
+    "köyler"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "İsimler ve tanımlıklar",
+  "id": "bg-unit-42",
+  "title": "Çift т",
+  "summary": "Т ile biten dişil isimde -та eklenince iki т yazılır.",
+  "examples": [
+   [
+    "нощта",
+    "gece (belirli)"
+   ],
+   [
+    "пролетта",
+    "ilkbahar (belirli)"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "İsimler ve tanımlıklar",
+  "id": "bg-unit-43",
+  "title": "Eril çoğulda -ове",
+  "summary": "Tek heceli birçok eril isim -ове alır.",
+  "examples": [
+   [
+    "столове",
+    "sandalyeler"
+   ],
+   [
+    "градове",
+    "şehirler"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "İsimler ve tanımlıklar",
+  "id": "bg-unit-44",
+  "title": "Eril çoğulda -и",
+  "summary": "Çok heceli birçok eril isim çoğulda -и alır.",
+  "examples": [
+   [
+    "учители",
+    "öğretmenler"
+   ],
+   [
+    "автобуси",
+    "otobüsler"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "İsimler ve tanımlıklar",
+  "id": "bg-unit-45",
+  "title": "Dişil çoğul",
+  "summary": "Son а veya я çoğu kez и olur.",
+  "examples": [
+   [
+    "жени",
+    "kadınlar"
+   ],
+   [
+    "стаи",
+    "odalar"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "İsimler ve tanımlıklar",
+  "id": "bg-unit-46",
+  "title": "Nötr çoğul",
+  "summary": "О ile biten nötr isimlerde о genellikle а olur.",
+  "examples": [
+   [
+    "села",
+    "köyler"
+   ],
+   [
+    "езера",
+    "göller"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "İsimler ve tanımlıklar",
+  "id": "bg-unit-47",
+  "title": "Nötr çoğulda -ета",
+  "summary": "Bazı е sonlu isimler çoğulda -ета alır.",
+  "examples": [
+   [
+    "кучета",
+    "köpekler"
+   ],
+   [
+    "момчета",
+    "erkek çocuklar"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "İsimler ve tanımlıklar",
+  "id": "bg-unit-48",
+  "title": "Düzensiz çoğul",
+  "summary": "Човек ve дете için farklı çoğul kökleri öğren.",
+  "examples": [
+   [
+    "хора",
+    "insanlar"
+   ],
+   [
+    "деца",
+    "çocuklar"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "İsimler ve tanımlıklar",
+  "id": "bg-unit-49",
+  "title": "Ünsüz değişimi",
+  "summary": "Ученик çoğulda ученици, белег ise белези olur.",
+  "examples": [
+   [
+    "ученици",
+    "öğrenciler"
+   ],
+   [
+    "белези",
+    "izler"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "İsimler ve tanımlıklar",
+  "id": "bg-unit-50",
+  "title": "Seslenme",
+  "summary": "Birine doğrudan seslenirken adın sonu değişebilir.",
+  "examples": [
+   [
+    "Здравей, Иване!",
+    "Merhaba İvan!"
+   ],
+   [
+    "Благодаря, мамо!",
+    "Teşekkürler anne!"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "İsimler ve tanımlıklar",
+  "id": "bg-unit-51",
+  "title": "Miktar birimleri",
+  "summary": "Bir ölçüden sonra ismi araya edat koymadan getir.",
+  "examples": [
+   [
+    "чаша вода",
+    "bir bardak su"
+   ],
+   [
+    "килограм ориз",
+    "bir kilo pirinç"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "İsimler ve tanımlıklar",
+  "id": "bg-unit-52",
+  "title": "Aitlik için на",
+  "summary": "Sahibi на edatından sonra belirt.",
+  "examples": [
+   [
+    "чантата на Ана",
+    "Ana’nın çantası"
+   ],
+   [
+    "името на града",
+    "şehrin adı"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Zamirler",
+  "id": "bg-unit-53",
+  "title": "Ben ve sen",
+  "summary": "Аз konuşanı, ти tek bir yakın dinleyiciyi gösterir.",
+  "examples": [
+   [
+    "Аз чета.",
+    "Ben okuyorum."
+   ],
+   [
+    "Ти пишеш.",
+    "Sen yazıyorsun."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Zamirler",
+  "id": "bg-unit-54",
+  "title": "Üçüncü kişi",
+  "summary": "Той eril, тя dişil, то nötr bir ismin yerini tutar.",
+  "examples": [
+   [
+    "Тя работи.",
+    "O çalışıyor."
+   ],
+   [
+    "То спи.",
+    "O uyuyor."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Zamirler",
+  "id": "bg-unit-55",
+  "title": "Çoğul özneler",
+  "summary": "Ние biz, вие siz ve те onlar demektir.",
+  "examples": [
+   [
+    "Ние пътуваме.",
+    "Biz seyahat ediyoruz."
+   ],
+   [
+    "Те чакат.",
+    "Onlar bekliyor."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Zamirler",
+  "id": "bg-unit-56",
+  "title": "Saygılı hitap",
+  "summary": "Tek kişiye resmî hitapta Вие ve çoğul fiil kullan.",
+  "examples": [
+   [
+    "Вие как сте?",
+    "Siz nasılsınız?"
+   ],
+   [
+    "Говорите ли английски?",
+    "İngilizce konuşuyor musunuz?"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Zamirler",
+  "id": "bg-unit-57",
+  "title": "Özneyi düşürme",
+  "summary": "Fiilin kişi eki anlamı veriyorsa zamir atılabilir.",
+  "examples": [
+   [
+    "Работя тук.",
+    "Burada çalışıyorum."
+   ],
+   [
+    "Живеем в София.",
+    "Sofya’da yaşıyoruz."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Zamirler",
+  "id": "bg-unit-58",
+  "title": "Beni ve seni",
+  "summary": "Kısa nesne zamiri normalde fiilden önce gelir.",
+  "examples": [
+   [
+    "Той ме чака.",
+    "O beni bekliyor."
+   ],
+   [
+    "Аз те виждам.",
+    "Ben seni görüyorum."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Zamirler",
+  "id": "bg-unit-59",
+  "title": "Onu ve onları",
+  "summary": "Го eril ve nötr, я dişil, ги çoğul nesneyi karşılar.",
+  "examples": [
+   [
+    "Виждам го.",
+    "Onu görüyorum."
+   ],
+   [
+    "Познавам ги.",
+    "Onları tanıyorum."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Zamirler",
+  "id": "bg-unit-60",
+  "title": "Uzun nesne zamiri",
+  "summary": "Vurgu için мен veya теб kullan.",
+  "examples": [
+   [
+    "Търсят теб.",
+    "Seni arıyorlar."
+   ],
+   [
+    "Чакат мен.",
+    "Beni bekliyorlar."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Zamirler",
+  "id": "bg-unit-61",
+  "title": "Bana ve sana",
+  "summary": "Dolaylı nesnede ми ve ти kullanılır.",
+  "examples": [
+   [
+    "Дай ми вода.",
+    "Bana su ver."
+   ],
+   [
+    "Пиша ти писмо.",
+    "Sana mektup yazıyorum."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Zamirler",
+  "id": "bg-unit-62",
+  "title": "Ona ve onlara",
+  "summary": "Му erile, ѝ dişile, им çoğula gönderme yapar.",
+  "examples": [
+   [
+    "Дай му ключа.",
+    "Anahtarı ona ver."
+   ],
+   [
+    "Пиши им.",
+    "Onlara yaz."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Zamirler",
+  "id": "bg-unit-63",
+  "title": "Bize ve size",
+  "summary": "Ни ve ви nesne veya dolaylı nesne olabilir.",
+  "examples": [
+   [
+    "Чуваш ли ни?",
+    "Bizi duyuyor musun?"
+   ],
+   [
+    "Благодаря ви.",
+    "Size teşekkür ederim."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Zamirler",
+  "id": "bg-unit-64",
+  "title": "İki kısa zamir",
+  "summary": "Dolaylı nesneyi doğrudan nesneden önce getir.",
+  "examples": [
+   [
+    "Дай ми го.",
+    "Onu bana ver."
+   ],
+   [
+    "Ще ти я дам.",
+    "Onu sana vereceğim."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Zamirler",
+  "id": "bg-unit-65",
+  "title": "Kısa iyelik zamiri",
+  "summary": "İyelik zamirini genellikle belirli isimden sonra koy.",
+  "examples": [
+   [
+    "книгата ми",
+    "kitabım"
+   ],
+   [
+    "телефонът ти",
+    "telefonun"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Zamirler",
+  "id": "bg-unit-66",
+  "title": "Akrabalarda iyelik",
+  "summary": "Yakın akrabalarda tanımlık çoğu zaman düşer.",
+  "examples": [
+   [
+    "майка ми",
+    "annem"
+   ],
+   [
+    "брат ти",
+    "erkek kardeşin"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Zamirler",
+  "id": "bg-unit-67",
+  "title": "Benim ve senin",
+  "summary": "Uzun iyelik biçimi sahip olunan isimle uyum sağlar.",
+  "examples": [
+   [
+    "моята къща",
+    "benim evim"
+   ],
+   [
+    "твоето име",
+    "senin adın"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Zamirler",
+  "id": "bg-unit-68",
+  "title": "Onun",
+  "summary": "Негов erkek, неин kadın sahip için kullanılır.",
+  "examples": [
+   [
+    "неговата кола",
+    "onun arabası (erkek sahibi)"
+   ],
+   [
+    "нейният брат",
+    "onun erkek kardeşi (kadın sahibi)"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Zamirler",
+  "id": "bg-unit-69",
+  "title": "Bizim ve sizin",
+  "summary": "Наш ve ваш isimle cinsiyet ve sayıda uyuşur.",
+  "examples": [
+   [
+    "нашето училище",
+    "okulumuz"
+   ],
+   [
+    "вашите деца",
+    "çocuklarınız"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Zamirler",
+  "id": "bg-unit-70",
+  "title": "Kendi",
+  "summary": "Özne ile sahip aynıysa си kullan.",
+  "examples": [
+   [
+    "Тя взе чантата си.",
+    "Çantasını aldı."
+   ],
+   [
+    "Той обича града си.",
+    "Şehrini seviyor."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Zamirler",
+  "id": "bg-unit-71",
+  "title": "Dönüşlü nesne",
+  "summary": "Себе си eylemin özneye döndüğünü vurgular.",
+  "examples": [
+   [
+    "Вярвам в себе си.",
+    "Kendime inanıyorum."
+   ],
+   [
+    "Говори за себе си.",
+    "Kendinden bahsediyor."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Zamirler",
+  "id": "bg-unit-72",
+  "title": "Yakın işaret",
+  "summary": "Този, тази, това ve тези yakını gösterir.",
+  "examples": [
+   [
+    "този човек",
+    "bu kişi"
+   ],
+   [
+    "тези цветя",
+    "bu çiçekler"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Zamirler",
+  "id": "bg-unit-73",
+  "title": "Uzak işaret",
+  "summary": "Онзи, онази, онова ve онези uzağı gösterir.",
+  "examples": [
+   [
+    "онази къща",
+    "şu ev"
+   ],
+   [
+    "онези дървета",
+    "şu ağaçlar"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Zamirler",
+  "id": "bg-unit-74",
+  "title": "Belirsiz zamirler",
+  "summary": "Някой bir kişi, нещо bir şey demektir.",
+  "examples": [
+   [
+    "Някой звъни.",
+    "Biri arıyor."
+   ],
+   [
+    "Искам нещо.",
+    "Bir şey istiyorum."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Zamirler",
+  "id": "bg-unit-75",
+  "title": "Olumsuz zamirler",
+  "summary": "Никой ve нищо ile fiili de olumsuz yap.",
+  "examples": [
+   [
+    "Никой не знае.",
+    "Kimse bilmiyor."
+   ],
+   [
+    "Не виждам нищо.",
+    "Hiçbir şey görmüyorum."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Zamirler",
+  "id": "bg-unit-76",
+  "title": "Herkes ve her şey",
+  "summary": "Всеки tekil, всички çoğul fiille kullanılır.",
+  "examples": [
+   [
+    "Всеки знае.",
+    "Herkes biliyor."
+   ],
+   [
+    "Всички са тук.",
+    "Herkes burada."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sıfatlar ve zarflar",
+  "id": "bg-unit-77",
+  "title": "Sıfat uyumu",
+  "summary": "Eril biçim çoğu kez ünsüzle biter. Dişilde -а gelir.",
+  "examples": [
+   [
+    "нов дом",
+    "yeni yuva"
+   ],
+   [
+    "нова работа",
+    "yeni iş"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sıfatlar ve zarflar",
+  "id": "bg-unit-78",
+  "title": "Nötr sıfat",
+  "summary": "Nötr isimle çoğunlukla -о bitişi kullanılır.",
+  "examples": [
+   [
+    "ново училище",
+    "yeni okul"
+   ],
+   [
+    "малко село",
+    "küçük köy"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sıfatlar ve zarflar",
+  "id": "bg-unit-79",
+  "title": "Çoğul sıfat",
+  "summary": "Çoğulda cinsiyet farkı kalkar. Sıfat çoğunlukla -и alır.",
+  "examples": [
+   [
+    "нови книги",
+    "yeni kitaplar"
+   ],
+   [
+    "добри приятели",
+    "iyi arkadaşlar"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sıfatlar ve zarflar",
+  "id": "bg-unit-80",
+  "title": "Sıfatta tanımlık",
+  "summary": "İsmin önünde sıfat varsa tanımlığı sıfat alır.",
+  "examples": [
+   [
+    "малката къща",
+    "küçük ev (belirli)"
+   ],
+   [
+    "новото училище",
+    "yeni okul (belirli)"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sıfatlar ve zarflar",
+  "id": "bg-unit-81",
+  "title": "Eril sıfatta tam biçim",
+  "summary": "Özne olan eril sıfat -ият ile biter.",
+  "examples": [
+   [
+    "Новият ученик чете.",
+    "Yeni öğrenci okuyor."
+   ],
+   [
+    "Белият влак спря.",
+    "Beyaz tren durdu."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sıfatlar ve zarflar",
+  "id": "bg-unit-82",
+  "title": "Eril sıfatta kısa biçim",
+  "summary": "Nesne veya edat sonrası için -ия kullan.",
+  "examples": [
+   [
+    "Виждам новия мост.",
+    "Yeni köprüyü görüyorum."
+   ],
+   [
+    "до стария парк",
+    "eski parkın yanında"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sıfatlar ve zarflar",
+  "id": "bg-unit-83",
+  "title": "Ünlü düşmesi",
+  "summary": "Добър ve малък ek alınca ъ düşer.",
+  "examples": [
+   [
+    "добра идея",
+    "iyi fikir"
+   ],
+   [
+    "малки деца",
+    "küçük çocuklar"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sıfatlar ve zarflar",
+  "id": "bg-unit-84",
+  "title": "Renkler",
+  "summary": "Renk bildiren sıfat da isme uyar.",
+  "examples": [
+   [
+    "синя чанта",
+    "mavi çanta"
+   ],
+   [
+    "зелени очи",
+    "yeşil gözler"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sıfatlar ve zarflar",
+  "id": "bg-unit-85",
+  "title": "Karşılaştırma",
+  "summary": "Daha anlamında по- sıfata kısa çizgiyle bağlanır.",
+  "examples": [
+   [
+    "по-голям град",
+    "daha büyük şehir"
+   ],
+   [
+    "по-добра цена",
+    "daha iyi fiyat"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sıfatlar ve zarflar",
+  "id": "bg-unit-86",
+  "title": "Üstünlük",
+  "summary": "En anlamında най- kısa çizgiyle yazılır.",
+  "examples": [
+   [
+    "най-добрият играч",
+    "en iyi oyuncu"
+   ],
+   [
+    "най-високата планина",
+    "en yüksek dağ"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sıfatlar ve zarflar",
+  "id": "bg-unit-87",
+  "title": "Kıyas için от",
+  "summary": "Karşılaştırılan ikinci öğeden önce от getir.",
+  "examples": [
+   [
+    "Ана е по-висока от мен.",
+    "Ana benden uzun."
+   ],
+   [
+    "Днес е по-топло от вчера.",
+    "Bugün dünden sıcak."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sıfatlar ve zarflar",
+  "id": "bg-unit-88",
+  "title": "Eşitlik",
+  "summary": "Колкото ile aynı derecede olmayı anlat.",
+  "examples": [
+   [
+    "Той е висок колкото мен.",
+    "O benim kadar uzun."
+   ],
+   [
+    "Тя е бърза колкото теб.",
+    "O senin kadar hızlı."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sıfatlar ve zarflar",
+  "id": "bg-unit-89",
+  "title": "Zarf yapımı",
+  "summary": "Sıfatın nötr biçimi çoğu kez eylemin nasıl yapıldığını bildirir.",
+  "examples": [
+   [
+    "Говори бавно.",
+    "Yavaş konuş."
+   ],
+   [
+    "Пише красиво.",
+    "Güzel yazıyor."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sıfatlar ve zarflar",
+  "id": "bg-unit-90",
+  "title": "Derece zarfları",
+  "summary": "Много çok, твърде gereğinden fazla anlamı verir.",
+  "examples": [
+   [
+    "много лесно",
+    "çok kolay"
+   ],
+   [
+    "твърде скъпо",
+    "fazla pahalı"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sıfatlar ve zarflar",
+  "id": "bg-unit-91",
+  "title": "Sıklık zarfları",
+  "summary": "Често sık, рядко seyrek yapılan eylemi belirtir.",
+  "examples": [
+   [
+    "Често плувам.",
+    "Sık sık yüzerim."
+   ],
+   [
+    "Рядко пътувам.",
+    "Nadiren seyahat ederim."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sayılar ve zaman",
+  "id": "bg-unit-92",
+  "title": "Bir sayısı",
+  "summary": "Един ismin cinsiyetine göre değişir.",
+  "examples": [
+   [
+    "едно яйце",
+    "bir yumurta"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sayılar ve zaman",
+  "id": "bg-unit-93",
+  "title": "İki sayısı",
+  "summary": "Erilde два, dişil ve nötrde две kullan.",
+  "examples": [
+   [
+    "два билета",
+    "iki bilet"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sayılar ve zaman",
+  "id": "bg-unit-94",
+  "title": "İnsanları sayma",
+  "summary": "Erkeklerden veya karma gruptan söz ederken двама kullan.",
+  "examples": [
+   [
+    "двама приятели",
+    "iki arkadaş"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sayılar ve zaman",
+  "id": "bg-unit-95",
+  "title": "Sayma biçimi",
+  "summary": "Eril cansız isim sayıdan sonra özel biçim alır.",
+  "examples": [
+   [
+    "три стола",
+    "üç sandalye"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sayılar ve zaman",
+  "id": "bg-unit-96",
+  "title": "Çoğul ve sayı farkı",
+  "summary": "Много ardından normal çoğul kullanılır.",
+  "examples": [
+   [
+    "много столове",
+    "çok sayıda sandalye"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sayılar ve zaman",
+  "id": "bg-unit-97",
+  "title": "Onlu sayılar",
+  "summary": "On birden on dokuza kadar -надесет bitişini tanı.",
+  "examples": [
+   [
+    "петнадесет минути",
+    "on beş dakika"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sayılar ve zaman",
+  "id": "bg-unit-98",
+  "title": "Bileşik sayılar",
+  "summary": "Onluk ve birlik arasına и koy.",
+  "examples": [
+   [
+    "двадесет и две години",
+    "yirmi iki yıl"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sayılar ve zaman",
+  "id": "bg-unit-99",
+  "title": "Yüzlükler",
+  "summary": "Yüzden sonra doğrudan birlik gelirse и kullan.",
+  "examples": [
+   [
+    "сто и пет лева",
+    "yüz beş leva"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sayılar ve zaman",
+  "id": "bg-unit-100",
+  "title": "Sıra sayıları",
+  "summary": "Sıra sayısı bir sıfat gibi isme uyar.",
+  "examples": [
+   [
+    "първата среща",
+    "ilk buluşma"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sayılar ve zaman",
+  "id": "bg-unit-101",
+  "title": "Sonraki sıra",
+  "summary": "Втори ikinci, трети üçüncü anlamındadır.",
+  "examples": [
+   [
+    "на третия етаж",
+    "üçüncü katta"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sayılar ve zaman",
+  "id": "bg-unit-102",
+  "title": "Kesirler",
+  "summary": "Половин ölçü adından önce gelir.",
+  "examples": [
+   [
+    "половин час",
+    "yarım saat"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sayılar ve zaman",
+  "id": "bg-unit-103",
+  "title": "Saat sorma",
+  "summary": "Saat için колко ve часът kullan.",
+  "examples": [
+   [
+    "Колко е часът?",
+    "Saat kaç?"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sayılar ve zaman",
+  "id": "bg-unit-104",
+  "title": "Tam saat",
+  "summary": "Saat başında saat sayısından sonra часа gelir.",
+  "examples": [
+   [
+    "Часът е два.",
+    "Saat iki."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sayılar ve zaman",
+  "id": "bg-unit-105",
+  "title": "Buçuk",
+  "summary": "Saatten sonra и половина ekle.",
+  "examples": [
+   [
+    "в три и половина",
+    "saat üç buçukta"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sayılar ve zaman",
+  "id": "bg-unit-106",
+  "title": "Kala",
+  "summary": "Без ile sonraki saate kaç dakika kaldığını belirt.",
+  "examples": [
+   [
+    "пет без десет",
+    "beşe on var"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sayılar ve zaman",
+  "id": "bg-unit-107",
+  "title": "Haftanın günleri",
+  "summary": "Günlerden önce в, ikinci sözcük в ile başlarsa във kullan.",
+  "examples": [
+   [
+    "във вторник",
+    "salı günü"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sayılar ve zaman",
+  "id": "bg-unit-108",
+  "title": "Aylar",
+  "summary": "Bir ay içinde demek için през kullan.",
+  "examples": [
+   [
+    "през март",
+    "mart ayında"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sayılar ve zaman",
+  "id": "bg-unit-109",
+  "title": "Tarihler",
+  "summary": "Gün için eril sıra sayısı kullan.",
+  "examples": [
+   [
+    "на първи май",
+    "bir mayısta"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sayılar ve zaman",
+  "id": "bg-unit-110",
+  "title": "Yaş söyleme",
+  "summary": "Yaş belirtirken съм ve на kullan.",
+  "examples": [
+   [
+    "Аз съм на тридесет години.",
+    "Otuz yaşındayım."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sayılar ve zaman",
+  "id": "bg-unit-111",
+  "title": "Süre",
+  "summary": "Bir eylemin süresini doğrudan fiilden sonra belirtebilirsin.",
+  "examples": [
+   [
+    "Чаках два часа.",
+    "İki saat bekledim."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Yer ve yön",
+  "id": "bg-unit-112",
+  "title": "İçinde ve yönünde",
+  "summary": "В hem konum hem hedef bildirir.",
+  "examples": [
+   [
+    "Отивам в парка.",
+    "Parka gidiyorum."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Yer ve yön",
+  "id": "bg-unit-113",
+  "title": "Във biçimi",
+  "summary": "В veya ф sesi öncesinde във kullan.",
+  "examples": [
+   [
+    "Живея във Варна.",
+    "Varna’da yaşıyorum."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Yer ve yön",
+  "id": "bg-unit-114",
+  "title": "Üstünde",
+  "summary": "На bir yüzeydeki konumu gösterebilir.",
+  "examples": [
+   [
+    "Чашата е на масата.",
+    "Bardak masanın üstünde."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Yer ve yön",
+  "id": "bg-unit-115",
+  "title": "Altında",
+  "summary": "Под ile alttaki konumu göster.",
+  "examples": [
+   [
+    "Котката е под стола.",
+    "Kedi sandalyenin altında."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Yer ve yön",
+  "id": "bg-unit-116",
+  "title": "Üzerinde",
+  "summary": "Над temas olmadan yukarıdaki konumu bildirir.",
+  "examples": [
+   [
+    "Лампата е над масата.",
+    "Lamba masanın yukarısında."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Yer ve yön",
+  "id": "bg-unit-117",
+  "title": "Önünde",
+  "summary": "Пред bir nesnenin ön tarafını gösterir.",
+  "examples": [
+   [
+    "Чакам пред гарата.",
+    "İstasyonun önünde bekliyorum."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Yer ve yön",
+  "id": "bg-unit-118",
+  "title": "Arkasında",
+  "summary": "Зад arka tarafı gösterir.",
+  "examples": [
+   [
+    "Градината е зад къщата.",
+    "Bahçe evin arkasında."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Yer ve yön",
+  "id": "bg-unit-119",
+  "title": "Yanında",
+  "summary": "До yakınlık veya varış sınırı bildirir.",
+  "examples": [
+   [
+    "Седя до Ана.",
+    "Ana’nın yanında oturuyorum."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Yer ve yön",
+  "id": "bg-unit-120",
+  "title": "Arasında",
+  "summary": "Между ile iki yeri и kullanarak bağla.",
+  "examples": [
+   [
+    "между парка и реката",
+    "parkla nehir arasında"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Yer ve yön",
+  "id": "bg-unit-121",
+  "title": "Karşısında",
+  "summary": "Срещу ile karşı konumu ifade et.",
+  "examples": [
+   [
+    "срещу банката",
+    "bankanın karşısında"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Yer ve yön",
+  "id": "bg-unit-122",
+  "title": "Yakınında",
+  "summary": "Близо до bir yere yakınlığı anlatır.",
+  "examples": [
+   [
+    "близо до морето",
+    "denize yakın"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Yer ve yön",
+  "id": "bg-unit-123",
+  "title": "Uzağında",
+  "summary": "Далеч от ile uzaklığı belirt.",
+  "examples": [
+   [
+    "далеч от дома",
+    "evden uzakta"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Yer ve yön",
+  "id": "bg-unit-124",
+  "title": "Başlangıç noktası",
+  "summary": "От hareketin kaynağını belirtir.",
+  "examples": [
+   [
+    "Идвам от Анкара.",
+    "Ankara’dan geliyorum."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Yer ve yön",
+  "id": "bg-unit-125",
+  "title": "Yönelme",
+  "summary": "Към bir hedefe doğru hareketi anlatır.",
+  "examples": [
+   [
+    "Вървя към гарата.",
+    "İstasyona doğru yürüyorum."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Yer ve yön",
+  "id": "bg-unit-126",
+  "title": "İçinden geçme",
+  "summary": "През geçilen yeri gösterir.",
+  "examples": [
+   [
+    "Минавам през парка.",
+    "Parkın içinden geçiyorum."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Yer ve yön",
+  "id": "bg-unit-127",
+  "title": "Birliktelik",
+  "summary": "С kişi veya araçla birlikteliği belirtir.",
+  "examples": [
+   [
+    "Пътувам с приятел.",
+    "Bir arkadaşımla seyahat ediyorum."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Yer ve yön",
+  "id": "bg-unit-128",
+  "title": "Със biçimi",
+  "summary": "С veya з sesi önünde със kullan.",
+  "examples": [
+   [
+    "чай със захар",
+    "şekerli çay"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Yer ve yön",
+  "id": "bg-unit-129",
+  "title": "Yokluk",
+  "summary": "Без bir şeyin eksikliğini bildirir.",
+  "examples": [
+   [
+    "кафе без мляко",
+    "sütsüz kahve"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Yer ve yön",
+  "id": "bg-unit-130",
+  "title": "Amaç ve alıcı",
+  "summary": "За bir şeyin kimin için olduğunu gösterir.",
+  "examples": [
+   [
+    "Това е за теб.",
+    "Bu senin için."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Yer ve yön",
+  "id": "bg-unit-131",
+  "title": "Yön zarfları",
+  "summary": "Тук burayı, там orayı, натам o yönü gösterir.",
+  "examples": [
+   [
+    "Върви натам.",
+    "O tarafa git."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sorular ve fiiller",
+  "id": "bg-unit-132",
+  "title": "Kim sorusu",
+  "summary": "Кой bir kişinin kimliğini sorar.",
+  "examples": [
+   [
+    "Кой е там?",
+    "Orada kim var?"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sorular ve fiiller",
+  "id": "bg-unit-133",
+  "title": "Ne sorusu",
+  "summary": "Какво bir nesne veya eylemi sorar.",
+  "examples": [
+   [
+    "Какво четеш?",
+    "Ne okuyorsun?"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sorular ve fiiller",
+  "id": "bg-unit-134",
+  "title": "Hangi sorusu",
+  "summary": "Кой, коя, кое ve кои sorulan isme uyar.",
+  "examples": [
+   [
+    "Коя книга искаш?",
+    "Hangi kitabı istiyorsun?"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sorular ve fiiller",
+  "id": "bg-unit-135",
+  "title": "Nasıl sorusu",
+  "summary": "Как bir işin yapılış biçimini sorar.",
+  "examples": [
+   [
+    "Как пътуваш?",
+    "Nasıl seyahat ediyorsun?"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sorular ve fiiller",
+  "id": "bg-unit-136",
+  "title": "Neden sorusu",
+  "summary": "Защо sebebi sorar.",
+  "examples": [
+   [
+    "Защо бързаш?",
+    "Neden acele ediyorsun?"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sorular ve fiiller",
+  "id": "bg-unit-137",
+  "title": "Nerede sorusu",
+  "summary": "Къде konumu veya hedefi sorar.",
+  "examples": [
+   [
+    "Къде живееш?",
+    "Nerede yaşıyorsun?"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sorular ve fiiller",
+  "id": "bg-unit-138",
+  "title": "Nereden sorusu",
+  "summary": "Откъде kaynağı sorar.",
+  "examples": [
+   [
+    "Откъде идваш?",
+    "Nereden geliyorsun?"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sorular ve fiiller",
+  "id": "bg-unit-139",
+  "title": "Ne zaman sorusu",
+  "summary": "Кога ile zamanı sor.",
+  "examples": [
+   [
+    "Кога тръгваме?",
+    "Ne zaman çıkıyoruz?"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sorular ve fiiller",
+  "id": "bg-unit-140",
+  "title": "Miktar sorusu",
+  "summary": "Колко fiyat veya sayı sormaya yarar.",
+  "examples": [
+   [
+    "Колко билета искате?",
+    "Kaç bilet istiyorsunuz?"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sorular ve fiiller",
+  "id": "bg-unit-141",
+  "title": "Kime sorusu",
+  "summary": "На кого dolaylı nesneyi sorar.",
+  "examples": [
+   [
+    "На кого пишеш?",
+    "Kime yazıyorsun?"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sorular ve fiiller",
+  "id": "bg-unit-142",
+  "title": "Kimin sorusu",
+  "summary": "Чий biçimi sahip olunan isme uyar.",
+  "examples": [
+   [
+    "Чия е тази чанта?",
+    "Bu çanta kimin?"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Sorular ve fiiller",
+  "id": "bg-unit-143",
+  "title": "Onay sorusu",
+  "summary": "Нали ile beklenen cevabı doğrulat.",
+  "examples": [
+   [
+    "Идваш, нали?",
+    "Geliyorsun, değil mi?"
+   ]
+  ],
+  "reverse": true
+ },
+ {
+  "kind": "grammar",
+  "group": "Sorular ve fiiller",
+  "id": "bg-unit-144",
+  "title": "Var ve yok",
+  "summary": "Има ve няма yer bildiren cümlelerde değişmez.",
+  "examples": [
+   [
+    "Тук няма банка.",
+    "Burada banka yok."
+   ]
+  ],
+  "reverse": true
+ },
+ {
+  "kind": "grammar",
+  "group": "Sorular ve fiiller",
+  "id": "bg-unit-145",
+  "title": "Olumsuz olmak",
+  "summary": "Не, съм çekiminden önce gelir.",
+  "examples": [
+   [
+    "Не съм готов.",
+    "Hazır değilim. (erkek)"
+   ]
+  ],
+  "reverse": true
+ },
+ {
+  "kind": "grammar",
+  "group": "Sorular ve fiiller",
+  "id": "bg-unit-146",
+  "title": "Birinci çekim",
+  "summary": "Üçüncü tekil biçimi -е ile biten fiilleri tanı.",
+  "examples": [
+   [
+    "Той чете вестник.",
+    "O gazete okuyor."
+   ]
+  ],
+  "reverse": true
+ },
+ {
+  "kind": "grammar",
+  "group": "Sorular ve fiiller",
+  "id": "bg-unit-147",
+  "title": "İkinci çekim",
+  "summary": "Üçüncü tekil biçim -и ile biter.",
+  "examples": [
+   [
+    "Тя говори тихо.",
+    "O alçak sesle konuşuyor."
+   ]
+  ],
+  "reverse": true
+ },
+ {
+  "kind": "grammar",
+  "group": "Sorular ve fiiller",
+  "id": "bg-unit-148",
+  "title": "Üçüncü çekim",
+  "summary": "Работя ikinci gruptadır. Гледам gibi -ам sonlu üçüncü grup fiillerde м düşer.",
+  "examples": [
+   [
+    "Той гледа филм.",
+    "O film izliyor."
+   ]
+  ],
+  "reverse": true
+ },
+ {
+  "kind": "grammar",
+  "group": "Sorular ve fiiller",
+  "id": "bg-unit-149",
+  "title": "Dönüşlü се",
+  "summary": "Се eylemin özneye yöneldiğini gösterebilir.",
+  "examples": [
+   [
+    "Мия се.",
+    "Yıkanıyorum."
+   ]
+  ],
+  "reverse": true
+ },
+ {
+  "kind": "grammar",
+  "group": "Sorular ve fiiller",
+  "id": "bg-unit-150",
+  "title": "Karşılıklı eylem",
+  "summary": "Çoğul özne ve се karşılıklı eylem anlatabilir.",
+  "examples": [
+   [
+    "Виждаме се често.",
+    "Sık sık görüşüyoruz."
+   ]
+  ],
+  "reverse": true
+ },
+ {
+  "kind": "grammar",
+  "group": "Sorular ve fiiller",
+  "id": "bg-unit-151",
+  "title": "Kendisi için си",
+  "summary": "Си öznenin kendi yararına yaptığı işi gösterir.",
+  "examples": [
+   [
+    "Купих си книга.",
+    "Kendime kitap aldım."
+   ]
+  ],
+  "reverse": true
+ },
+ {
+  "kind": "grammar",
+  "group": "Sorular ve fiiller",
+  "id": "bg-unit-152",
+  "title": "Yeterlilik",
+  "summary": "Мога ardından да ve çekimli fiil gelir.",
+  "examples": [
+   [
+    "Мога да плувам.",
+    "Yüzebilirim."
+   ]
+  ],
+  "reverse": true
+ },
+ {
+  "kind": "grammar",
+  "group": "Sorular ve fiiller",
+  "id": "bg-unit-153",
+  "title": "Zorunluluk",
+  "summary": "Трябва kişiyle değişmez, ikinci fiil çekimlenir.",
+  "examples": [
+   [
+    "Трябва да тръгнем.",
+    "Gitmemiz gerekiyor."
+   ]
+  ],
+  "reverse": true
+ },
+ {
+  "kind": "grammar",
+  "group": "Sorular ve fiiller",
+  "id": "bg-unit-154",
+  "title": "İstek",
+  "summary": "Искам да ile yapmak istediğin şeyi anlat.",
+  "examples": [
+   [
+    "Искам да уча.",
+    "Öğrenmek istiyorum."
+   ]
+  ],
+  "reverse": true
+ },
+ {
+  "kind": "grammar",
+  "group": "Sorular ve fiiller",
+  "id": "bg-unit-155",
+  "title": "Kibar rica",
+  "summary": "Може ли ile izin iste.",
+  "examples": [
+   [
+    "Може ли да вляза?",
+    "Girebilir miyim?"
+   ]
+  ],
+  "reverse": true
+ },
+ {
+  "kind": "grammar",
+  "group": "Sorular ve fiiller",
+  "id": "bg-unit-156",
+  "title": "Tekil emir",
+  "summary": "Yakın birine emir verirken fiilin emir biçimini kullan.",
+  "examples": [
+   [
+    "Чети внимателно.",
+    "Dikkatle oku."
+   ]
+  ],
+  "reverse": true
+ },
+ {
+  "kind": "grammar",
+  "group": "Sorular ve fiiller",
+  "id": "bg-unit-157",
+  "title": "Çoğul emir",
+  "summary": "Bir gruba veya resmî hitapta -те ekle.",
+  "examples": [
+   [
+    "Пишете бавно.",
+    "Yavaş yazın."
+   ]
+  ],
+  "reverse": true
+ },
+ {
+  "kind": "grammar",
+  "group": "Sorular ve fiiller",
+  "id": "bg-unit-158",
+  "title": "Olumsuz emir",
+  "summary": "Не ile bitmemiş görünüşteki emir biçimini kullan.",
+  "examples": [
+   [
+    "Не бързай.",
+    "Acele etme."
+   ]
+  ],
+  "reverse": true
+ },
+ {
+  "kind": "grammar",
+  "group": "Sorular ve fiiller",
+  "id": "bg-unit-159",
+  "title": "Öneri",
+  "summary": "Нека ve да ile ortak bir eylem öner.",
+  "examples": [
+   [
+    "Нека да започнем.",
+    "Haydi başlayalım."
+   ]
+  ],
+  "reverse": true
+ },
+ {
+  "kind": "grammar",
+  "group": "Sorular ve fiiller",
+  "id": "bg-unit-160",
+  "title": "Fiilde görünüş",
+  "summary": "Прочета okuma işini sonuna kadar götürmeyi ifade eder.",
+  "examples": [
+   [
+    "Ще прочета книгата.",
+    "Kitabı okuyup bitireceğim."
+   ]
+  ],
+  "reverse": true
+ },
+ {
+  "kind": "grammar",
+  "group": "Birleşik cümleler",
+  "id": "bg-unit-161",
+  "title": "Ekleme",
+  "summary": "И benzer öğeleri bağlar.",
+  "examples": [
+   [
+    "Чета и пиша.",
+    "Okuyorum ve yazıyorum."
+   ]
+  ],
+  "reverse": true
+ },
+ {
+  "kind": "grammar",
+  "group": "Birleşik cümleler",
+  "id": "bg-unit-162",
+  "title": "Seçim",
+  "summary": "Или seçenekler sunar.",
+  "examples": [
+   [
+    "Чай или кафе?",
+    "Çay mı kahve mi?"
+   ]
+  ],
+  "reverse": true
+ },
+ {
+  "kind": "grammar",
+  "group": "Birleşik cümleler",
+  "id": "bg-unit-163",
+  "title": "Karşıtlık",
+  "summary": "Но beklentiye ters bir durumu bağlar.",
+  "examples": [
+   [
+    "Уморен съм, но работя.",
+    "Yorgunum ama çalışıyorum. (erkek)"
+   ]
+  ],
+  "reverse": true
+ },
+ {
+  "kind": "grammar",
+  "group": "Birleşik cümleler",
+  "id": "bg-unit-164",
+  "title": "Karşılaştırmalı а",
+  "summary": "А iki farklı öznenin yaptıklarını karşılaştırabilir.",
+  "examples": [
+   [
+    "Аз чета, а той пише.",
+    "Ben okuyorum, o ise yazıyor."
+   ]
+  ],
+  "reverse": true
+ },
+ {
+  "kind": "grammar",
+  "group": "Birleşik cümleler",
+  "id": "bg-unit-165",
+  "title": "Sebep",
+  "summary": "Защото ile gerekçe bildir.",
+  "examples": [
+   [
+    "Чакам, защото е рано.",
+    "Bekliyorum çünkü erken."
+   ]
+  ],
+  "reverse": true
+ },
+ {
+  "kind": "grammar",
+  "group": "Birleşik cümleler",
+  "id": "bg-unit-166",
+  "title": "Sonuç",
+  "summary": "Затова bu yüzden anlamı taşır.",
+  "examples": [
+   [
+    "Вали, затова оставам тук.",
+    "Yağmur yağıyor, bu yüzden burada kalıyorum."
+   ]
+  ],
+  "reverse": true
+ },
+ {
+  "kind": "grammar",
+  "group": "Birleşik cümleler",
+  "id": "bg-unit-167",
+  "title": "Koşul",
+  "summary": "Ако ile koşul cümlesi kur. Koşul kısmında ще kullanma.",
+  "examples": [
+   [
+    "Ако имам време, ще дойда.",
+    "Vaktim olursa geleceğim."
+   ]
+  ],
+  "reverse": true
+ },
+ {
+  "kind": "grammar",
+  "group": "Birleşik cümleler",
+  "id": "bg-unit-168",
+  "title": "Zaman bağlacı",
+  "summary": "Когато ile başka bir eylemin zamanını göster.",
+  "examples": [
+   [
+    "Когато вали, чета.",
+    "Yağmur yağdığında okurum."
+   ]
+  ],
+  "reverse": true
+ },
+ {
+  "kind": "grammar",
+  "group": "Birleşik cümleler",
+  "id": "bg-unit-169",
+  "title": "Eş zamanlılık",
+  "summary": "Докато iki işin aynı anda gerçekleştiğini anlatır.",
+  "examples": [
+   [
+    "Слушам музика, докато готвя.",
+    "Yemek yaparken müzik dinliyorum."
+   ]
+  ],
+  "reverse": true
+ },
+ {
+  "kind": "grammar",
+  "group": "Birleşik cümleler",
+  "id": "bg-unit-170",
+  "title": "Amaç",
+  "summary": "За да ardından çekimli fiil gelir.",
+  "examples": [
+   [
+    "Уча, за да успея.",
+    "Başarmak için çalışıyorum."
+   ]
+  ],
+  "reverse": true
+ },
+ {
+  "kind": "grammar",
+  "group": "Birleşik cümleler",
+  "id": "bg-unit-171",
+  "title": "Ödünleme",
+  "summary": "Въпреки че ile beklenmeyen bir durumu bağla.",
+  "examples": [
+   [
+    "Излязох, въпреки че валеше.",
+    "Yağmur yağmasına rağmen dışarı çıktım."
+   ]
+  ],
+  "reverse": true
+ },
+ {
+  "kind": "grammar",
+  "group": "Birleşik cümleler",
+  "id": "bg-unit-172",
+  "title": "Dolaylı anlatım",
+  "summary": "Че ile aktarılan bilgiyi bağla.",
+  "examples": [
+   [
+    "Анна каза, че идва.",
+    "Anna geleceğini söyledi."
+   ]
+  ],
+  "reverse": true
+ },
+ {
+  "kind": "grammar",
+  "group": "Birleşik cümleler",
+  "id": "bg-unit-173",
+  "title": "Dolaylı soru",
+  "summary": "Дали evet veya hayır sorusunu aktarır.",
+  "examples": [
+   [
+    "Питам дали е готов.",
+    "Hazır olup olmadığını soruyorum."
+   ]
+  ],
+  "reverse": true
+ },
+ {
+  "kind": "grammar",
+  "group": "Birleşik cümleler",
+  "id": "bg-unit-174",
+  "title": "İlgi zamiri",
+  "summary": "Който önceki ismin cinsiyetine ve sayısına uyar.",
+  "examples": [
+   [
+    "Това е книгата, която търся.",
+    "Aradığım kitap bu."
+   ]
+  ],
+  "reverse": true
+ },
+ {
+  "kind": "grammar",
+  "group": "Birleşik cümleler",
+  "id": "bg-unit-175",
+  "title": "Edilgen yapı",
+  "summary": "Съм ve edilgen sıfat-fiil birlikte kullanılabilir. Sıfat-fiil özneye uyar.",
+  "examples": [
+   [
+    "Писмото е написано.",
+    "Mektup yazılmış."
+   ]
+  ],
+  "reverse": true
+ },
+ {
+  "kind": "tenses",
+  "group": "Zaman ve kip",
+  "id": "bg-unit-176",
+  "title": "Bitmiş geçmiş · аорист",
+  "summary": "Tek seferde sona ermiş geçmiş bir olayı anlat.",
+  "examples": [
+   [
+    "Вчера купих билет.",
+    "Dün bilet aldım."
+   ]
+  ]
+ },
+ {
+  "kind": "tenses",
+  "group": "Zaman ve kip",
+  "id": "bg-unit-177",
+  "title": "Süren geçmiş · имперфект",
+  "summary": "Geçmişte devam eden bir işi anlat.",
+  "examples": [
+   [
+    "В осем четях книга.",
+    "Saat sekizde kitap okuyordum."
+   ]
+  ]
+ },
+ {
+  "kind": "tenses",
+  "group": "Zaman ve kip",
+  "id": "bg-unit-178",
+  "title": "Geçmiş alışkanlığı",
+  "summary": "Eskiden tekrarlanan eylemler için имперфект kullan.",
+  "examples": [
+   [
+    "Като дете играех тук.",
+    "Çocukken burada oynardım."
+   ]
+  ]
+ },
+ {
+  "kind": "tenses",
+  "group": "Zaman ve kip",
+  "id": "bg-unit-179",
+  "title": "Belirsiz geçmiş · перфект",
+  "summary": "Съм ve -л biçimi geçmiş deneyimi aktarır. Konuşanın cinsiyetine dikkat et.",
+  "examples": [
+   [
+    "Била съм в София.",
+    "Sofya’da bulundum. (kadın)"
+   ]
+  ]
+ },
+ {
+  "kind": "tenses",
+  "group": "Zaman ve kip",
+  "id": "bg-unit-180",
+  "title": "Önceki geçmiş · плусквамперфект",
+  "summary": "Бях ve -л biçimi başka bir geçmiş olaydan önceki işi gösterir.",
+  "examples": [
+   [
+    "Вече бях тръгнал.",
+    "Çoktan yola çıkmıştım. (erkek)"
+   ]
+  ]
+ },
+ {
+  "kind": "tenses",
+  "group": "Zaman ve kip",
+  "id": "bg-unit-181",
+  "title": "Geçmişte gelecek",
+  "summary": "Щях да geçmişte planlanmış bir eylemi bildirir.",
+  "examples": [
+   [
+    "Щях да ти пиша.",
+    "Sana yazacaktım."
+   ]
+  ]
+ },
+ {
+  "kind": "tenses",
+  "group": "Zaman ve kip",
+  "id": "bg-unit-182",
+  "title": "Gelecekte tamamlanmışlık",
+  "summary": "Ще съм ve -л biçimi gelecekteki bir sınıra kadar biten işi gösterir.",
+  "examples": [
+   [
+    "До пет ще съм приключила.",
+    "Beşe kadar bitirmiş olacağım. (kadın)"
+   ]
+  ]
+ },
+ {
+  "kind": "tenses",
+  "group": "Zaman ve kip",
+  "id": "bg-unit-183",
+  "title": "Geçmişte geleceğin tamamlanması",
+  "summary": "Щях да съм ile geçmişte öngörülen bir bitişi anlat.",
+  "examples": [
+   [
+    "До обяд щях да съм пристигнал.",
+    "Öğlene kadar varmış olacaktım. (erkek)"
+   ]
+  ]
+ },
+ {
+  "kind": "tenses",
+  "group": "Zaman ve kip",
+  "id": "bg-unit-184",
+  "title": "Koşul kipi",
+  "summary": "Бих ile -л biçimini birleştirerek nazikçe istekte bulun.",
+  "examples": [
+   [
+    "Бих искала чай.",
+    "Çay rica ederim. (kadın)"
+   ]
+  ]
+ },
+ {
+  "kind": "tenses",
+  "group": "Zaman ve kip",
+  "id": "bg-unit-185",
+  "title": "Aktarılan geçmiş",
+  "summary": "Başkasından duyulan bir olayı üçüncü kişide yardımcı fiilsiz aktarabilirsin.",
+  "examples": [
+   [
+    "Иван заминал вчера.",
+    "İvan dün gitmiş."
+   ]
+  ]
+ },
+ {
+  "kind": "conversation",
+  "group": "Günlük durumlar",
+  "id": "bg-unit-186",
+  "title": "Alışveriş",
+  "summary": "Fiyatı ve farklı bedenleri sor.",
+  "examples": [
+   [
+    "Колко струва това?",
+    "Bu ne kadar?"
+   ],
+   [
+    "Имате ли друг размер?",
+    "Başka beden var mı?"
+   ],
+   [
+    "Ще го взема.",
+    "Bunu alacağım."
+   ]
+  ]
+ },
+ {
+  "kind": "conversation",
+  "group": "Günlük durumlar",
+  "id": "bg-unit-187",
+  "title": "Otelde",
+  "summary": "Resepsiyonda rezervasyonunu bildir.",
+  "examples": [
+   [
+    "Имам резервация.",
+    "Rezervasyonum var."
+   ],
+   [
+    "Къде е асансьорът?",
+    "Asansör nerede?"
+   ],
+   [
+    "Кога е закуската?",
+    "Kahvaltı ne zaman?"
+   ]
+  ]
+ },
+ {
+  "kind": "conversation",
+  "group": "Günlük durumlar",
+  "id": "bg-unit-188",
+  "title": "Tren istasyonunda",
+  "summary": "Bilet al ve peronu bul.",
+  "examples": [
+   [
+    "Един билет за Варна, моля.",
+    "Varna’ya bir bilet lütfen."
+   ],
+   [
+    "Кога тръгва влакът?",
+    "Tren ne zaman kalkıyor?"
+   ],
+   [
+    "От кой коловоз?",
+    "Hangi raydan?"
+   ]
+  ]
+ },
+ {
+  "kind": "conversation",
+  "group": "Günlük durumlar",
+  "id": "bg-unit-189",
+  "title": "Restoranda",
+  "summary": "Menü ve yemek hakkında bilgi iste.",
+  "examples": [
+   [
+    "Може ли менюто?",
+    "Menüyü alabilir miyim?"
+   ],
+   [
+    "Какво препоръчвате?",
+    "Ne önerirsiniz?"
+   ],
+   [
+    "Много е вкусно.",
+    "Çok lezzetli."
+   ]
+  ]
+ },
+ {
+  "kind": "conversation",
+  "group": "Günlük durumlar",
+  "id": "bg-unit-190",
+  "title": "Eczanede",
+  "summary": "İhtiyacını açıkla ve kullanım sıklığını sor.",
+  "examples": [
+   [
+    "Боли ме главата.",
+    "Başım ağrıyor."
+   ],
+   [
+    "Имате ли термометър?",
+    "Termometreniz var mı?"
+   ],
+   [
+    "Колко пъти на ден?",
+    "Günde kaç defa?"
+   ]
+  ]
+ },
+ {
+  "kind": "conversation",
+  "group": "Günlük durumlar",
+  "id": "bg-unit-191",
+  "title": "Doktorda",
+  "summary": "Randevu ve şikâyetini anlat.",
+  "examples": [
+   [
+    "Имам час за преглед.",
+    "Muayene randevum var."
+   ],
+   [
+    "Имам температура.",
+    "Ateşim var."
+   ],
+   [
+    "От вчера съм така.",
+    "Dünden beri böyleyim."
+   ]
+  ]
+ },
+ {
+  "kind": "conversation",
+  "group": "Günlük durumlar",
+  "id": "bg-unit-192",
+  "title": "Telefonda",
+  "summary": "Aradığın kişiye ulaş.",
+  "examples": [
+   [
+    "Ало, чувате ли ме?",
+    "Alo, beni duyuyor musunuz?"
+   ],
+   [
+    "Може ли да говоря с Елена?",
+    "Elena’yla konuşabilir miyim?"
+   ],
+   [
+    "Ще се обадя пак.",
+    "Tekrar arayacağım."
+   ]
+  ]
+ },
+ {
+  "kind": "conversation",
+  "group": "Günlük durumlar",
+  "id": "bg-unit-193",
+  "title": "Buluşma",
+  "summary": "Saat ve yer belirle.",
+  "examples": [
+   [
+    "Свободна ли си утре?",
+    "Yarın müsait misin? (kadına)"
+   ],
+   [
+    "Да се видим в шест.",
+    "Altıda buluşalım."
+   ],
+   [
+    "Ще чакам пред киното.",
+    "Sinemanın önünde bekleyeceğim."
+   ]
+  ]
+ },
+ {
+  "kind": "conversation",
+  "group": "Günlük durumlar",
+  "id": "bg-unit-194",
+  "title": "Evde",
+  "summary": "Günlük işleri paylaş.",
+  "examples": [
+   [
+    "Подай ми солта.",
+    "Tuzu uzat."
+   ],
+   [
+    "Ще измия чиниите.",
+    "Bulaşıkları yıkayacağım."
+   ],
+   [
+    "Затвори прозореца, моля.",
+    "Pencereyi kapat lütfen."
+   ]
+  ]
+ },
+ {
+  "kind": "conversation",
+  "group": "Günlük durumlar",
+  "id": "bg-unit-195",
+  "title": "İş yerinde",
+  "summary": "Toplantı ve belge hakkında konuş.",
+  "examples": [
+   [
+    "Срещата започва в девет.",
+    "Toplantı dokuzda başlıyor."
+   ],
+   [
+    "Изпрати ми файла.",
+    "Dosyayı bana gönder."
+   ],
+   [
+    "Имам един въпрос.",
+    "Bir sorum var."
+   ]
+  ]
+ },
+ {
+  "kind": "conversation",
+  "group": "Günlük durumlar",
+  "id": "bg-unit-196",
+  "title": "Dil öğrenirken",
+  "summary": "Anlamadığında yardım iste.",
+  "examples": [
+   [
+    "Не разбрах.",
+    "Anlamadım."
+   ],
+   [
+    "Повторете, моля.",
+    "Tekrar edin lütfen."
+   ],
+   [
+    "Как се пише това?",
+    "Bu nasıl yazılır?"
+   ]
+  ]
+ },
+ {
+  "kind": "conversation",
+  "group": "Günlük durumlar",
+  "id": "bg-unit-197",
+  "title": "Pazarda",
+  "summary": "Miktar belirt ve ürün seç.",
+  "examples": [
+   [
+    "Половин килограм домати, моля.",
+    "Yarım kilo domates lütfen."
+   ],
+   [
+    "Пресни ли са?",
+    "Taze mi bunlar?"
+   ],
+   [
+    "Това е всичко.",
+    "Hepsi bu."
+   ]
+  ]
+ },
+ {
+  "kind": "conversation",
+  "group": "Günlük durumlar",
+  "id": "bg-unit-198",
+  "title": "Taksi",
+  "summary": "Hedefini söyle ve durulacak yeri belirt.",
+  "examples": [
+   [
+    "До летището, моля.",
+    "Havaalanına lütfen."
+   ],
+   [
+    "Колко време ще отнеме?",
+    "Ne kadar sürecek?"
+   ],
+   [
+    "Спрете тук, моля.",
+    "Burada durun lütfen."
+   ]
+  ]
+ },
+ {
+  "kind": "conversation",
+  "group": "Günlük durumlar",
+  "id": "bg-unit-199",
+  "title": "Acil yardım",
+  "summary": "Yardım iste ve konumunu bildir.",
+  "examples": [
+   [
+    "Помощ!",
+    "İmdat!"
+   ],
+   [
+    "Обадете се на полицията!",
+    "Polisi arayın!"
+   ],
+   [
+    "Аз съм пред гарата.",
+    "İstasyonun önündeyim."
+   ]
+  ]
+ },
+ {
+  "kind": "conversation",
+  "group": "Günlük durumlar",
+  "id": "bg-unit-200",
+  "title": "Misafirlik",
+  "summary": "Eve gelenleri karşıla.",
+  "examples": [
+   [
+    "Добре дошли!",
+    "Hoş geldiniz!"
+   ],
+   [
+    "Заповядайте вътре.",
+    "İçeri buyurun."
+   ],
+   [
+    "Искате ли нещо за пиене?",
+    "İçecek bir şey ister misiniz?"
+   ]
+  ]
+ },
+ {
+  "kind": "sentences",
+  "group": "Çeviri",
+  "id": "bg-unit-201",
+  "title": "Bulgarcadan Türkçeye",
+  "summary": "Cümlenin anlamını seç.",
+  "examples": [
+   [
+    "Тя пие чай.",
+    "O çay içiyor."
+   ],
+   [
+    "Днес е неделя.",
+    "Bugün pazar."
+   ],
+   [
+    "Той има кола.",
+    "Onun arabası var."
+   ],
+   [
+    "Автобусът е тук.",
+    "Otobüs burada."
+   ],
+   [
+    "Те чакат влака.",
+    "Onlar treni bekliyor."
+   ],
+   [
+    "Часът е два.",
+    "Saat iki."
+   ]
+  ]
+ },
+ {
+  "kind": "sentences",
+  "group": "Çeviri",
+  "id": "bg-unit-202",
+  "title": "Türkçeden Bulgarcaya",
+  "summary": "Verilen anlamı Bulgarca yaz.",
+  "examples": [
+   [
+    "Аз съм добре.",
+    "Ben iyiyim."
+   ],
+   [
+    "Ние сме вкъщи.",
+    "Biz evdeyiz."
+   ],
+   [
+    "Аз имам време.",
+    "Benim vaktim var."
+   ],
+   [
+    "Ти четеш книга.",
+    "Sen kitap okuyorsun."
+   ],
+   [
+    "Те са там.",
+    "Onlar orada."
+   ],
+   [
+    "Тя пие кафе.",
+    "O kahve içiyor."
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Okuma anlama",
+  "id": "bg-reading-0",
+  "title": "Tren yolculuğu",
+  "summary": "Metni oku ve ayrıntılara göre soruları cevapla.",
+  "examples": [],
+  "passage": "В събота Ана ще пътува с влак до Варна. Влакът тръгва в осем. На гарата ще я чака брат ѝ.",
+  "checks": [
+   [
+    "Kim seyahat edecek?",
+    "Ana",
+    "İvan",
+    "Elena",
+    "Baba",
+    "Bir öğretmen"
+   ],
+   [
+    "Hangi gün?",
+    "Cumartesi",
+    "Pazar",
+    "Pazartesi",
+    "Salı",
+    "Cuma"
+   ],
+   [
+    "Nereye?",
+    "Varna",
+    "Sofya",
+    "Burgaz",
+    "Ankara",
+    "Filibe"
+   ],
+   [
+    "Kim karşılayacak?",
+    "Erkek kardeşi",
+    "Annesi",
+    "Arkadaşı",
+    "Babası",
+    "Kızı"
+   ]
+  ]
+ },
+ {
+  "kind": "grammar",
+  "group": "Okuma anlama",
+  "id": "bg-reading-1",
+  "title": "Kütüphanede",
+  "summary": "Metni oku ve ayrıntılara göre soruları cevapla.",
+  "examples": [],
+  "passage": "Иван работи в библиотека. Всеки вторник той чете приказки на децата. Днес вали и затова четат в малката зала.",
+  "checks": [
+   [
+    "İvan nerede çalışıyor?",
+    "Kütüphanede",
+    "Evde",
+    "Bankada",
+    "Garajda",
+    "Hastanede"
+   ],
+   [
+    "Ne okuyor?",
+    "Masal",
+    "Haber",
+    "Şiir",
+    "Mektup",
+    "Roman"
+   ],
+   [
+    "Kime okuyor?",
+    "Çocuklara",
+    "Arkadaşlarına",
+    "Annesine",
+    "Komşularına",
+    "Kardeşine"
+   ],
+   [
+    "Neden küçük salondalar?",
+    "Yağmur yağıyor",
+    "Hava sıcak",
+    "Salon dolu",
+    "Geç kaldılar",
+    "Kütüphane kapalı"
+   ]
+  ]
+ }
 ]
