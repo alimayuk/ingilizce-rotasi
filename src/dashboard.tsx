@@ -1,4 +1,4 @@
-import { french } from './language'
+import { french, bulgarian } from './language'
 import { BookOpen, CheckCircle2, CircleGauge, Flame, Layers3, Play, RotateCcw, Target, TrendingUp } from 'lucide-react'
 import { useCatalog } from './study-catalog'
 import { wordSectionDone } from './study-bank'
@@ -17,6 +17,13 @@ const details: Partial<Record<Page, [string, string]>> = {
   favorites: ['Kaydettiğin kelimelerle pratik yap.', 'pink'],
   stats: ['Çalışma süreni ve gelişimini takip et.', 'mint'],
   settings: ['Hedeflerini, hesabını ve yedeklerini yönet.', 'blue'],
+}
+if(bulgarian) {
+  details.verbs=['Kişilere göre fiil çekimleri.', 'purple']
+  details.grammar=['Kiril alfabesi, isimler ve sorular.', 'mint']
+  details.tenses=['Şimdiki, geçmiş ve gelecek zaman.', 'orange']
+  details.conversation=['Selamlaşma ve günlük ihtiyaçlar.', 'pink']
+  details.sentences=['Bulgarca cümleleri sırala.', 'blue']
 }
 if(french) {
   details.verbs=['Çekim tablolarını incele ve 7 bölümde pratik yap.', 'purple']
@@ -55,12 +62,12 @@ export function Dashboard({ progress: p, today, go, resume }: { progress: Progre
   const {bank:{sections:wordSections,words}} = useCatalog()
   const currentLevel = wordSections.find(section => !wordSectionDone(section,p))?.level ?? words.at(-1)!.level
   const accuracy = percent(p.right, p.right + p.wrong)
-  const total = french ? words.length : Math.max(target,words.length)
+  const total = bulgarian || french ? words.length : Math.max(target,words.length)
   const progressPct = percent(p.started, total)
   return <>
     <Heading title="Kontrol Paneli" description="Çalışmanı ve günlük hedefini takip et." action={<span className="level-pill"><Layers3 size={16}/>{currentLevel} · {levelNames[levels.indexOf(currentLevel)]}</span>}/>
     <section className="hero">
-      <div className="hero-copy"><div className="hero-label"><BookOpen size={16}/> KELİME ROTAN</div><h2>{p.quiz && !p.quiz.done ? 'Kaldığın yerden\ndevam et.' : french ? 'Fransızcayı adım\nadım öğren.' : 'İngilizceyi adım\nadım öğren.'}</h2><p>{p.lastTitle ? 'Son çalışma · ' + p.lastTitle : 'Art arda 10 doğruyla yeni bölümü aç.'}</p><button className="primary hero-button" onClick={resume}><Play size={17} fill="currentColor"/>{p.quiz && !p.quiz.done ? 'Kaldığım Yerden Devam Et' : 'Kelime Çalışmaya Başla'}</button></div>
+      <div className="hero-copy"><div className="hero-label"><BookOpen size={16}/> KELİME ROTAN</div><h2>{p.quiz && !p.quiz.done ? 'Kaldığın yerden\ndevam et.' : bulgarian ? 'Bulgarcayı adım\nadım öğren.' : french ? 'Fransızcayı adım\nadım öğren.' : 'İngilizceyi adım\nadım öğren.'}</h2><p>{p.lastTitle ? 'Son çalışma · ' + p.lastTitle : 'Art arda 10 doğruyla yeni bölümü aç.'}</p><button className="primary hero-button" onClick={resume}><Play size={17} fill="currentColor"/>{p.quiz && !p.quiz.done ? 'Kaldığım Yerden Devam Et' : 'Kelime Çalışmaya Başla'}</button></div>
       <div className="hero-art" aria-hidden="true"><div className="dot-field"/><div className="orbit orbit-outer"/><div className="orbit orbit-middle"/><div className="orbit orbit-inner"/><span className="orbit-point p-one"/><span className="orbit-point p-two"/><span className="orbit-point p-three"/><div className="glyph glyph-one">A<span>a</span></div><div className="glyph glyph-two"><BookOpen size={26}/></div><div className="glyph glyph-three"><CheckCircle2 size={22}/></div></div>
       <div className="hero-progress"><div><span>Genel kelime ilerlemesi</span><strong>{p.started.toLocaleString('tr-TR')} / {total.toLocaleString('tr-TR')} · {pct(progressPct)}</strong></div><ProgressBar value={progressPct} label="Genel kelime hedefi"/></div>
     </section>

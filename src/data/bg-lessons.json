@@ -1,0 +1,433 @@
+[
+  {
+    "kind": "grammar",
+    "title": "Kiril alfabesi",
+    "summary": "А Б В Г Д Е Ж З И Й К Л М Н О П Р С Т У Ф Х Ц Ч Ш Щ Ъ Ь Ю Я. В v, Н n, Р r, С s, У u, Х h okunur. Ъ Türkçedeki ı sesine yakındır.",
+    "id": "bg-lesson-1",
+    "group": "Başlangıç",
+    "examples": [
+      [
+        "вода",
+        "su"
+      ],
+      [
+        "нос",
+        "burun"
+      ],
+      [
+        "риба",
+        "balık"
+      ],
+      [
+        "сок",
+        "meyve suyu"
+      ],
+      [
+        "хляб",
+        "ekmek"
+      ],
+      [
+        "път",
+        "yol"
+      ]
+    ]
+  },
+  {
+    "kind": "grammar",
+    "title": "Sesleri ayırt et",
+    "summary": "Ж j, Ч ç, Ш ş, Щ şt, Ц ts, Ю yu, Я ya ve Й y sesini verir. Ь kendinden önceki ünsüzü yumuşatır.",
+    "id": "bg-lesson-2",
+    "group": "Başlangıç",
+    "examples": [
+      [
+        "жена",
+        "kadın"
+      ],
+      [
+        "чай",
+        "çay"
+      ],
+      [
+        "шал",
+        "atkı"
+      ],
+      [
+        "щука",
+        "turna balığı"
+      ],
+      [
+        "цвят",
+        "renk"
+      ],
+      [
+        "юг",
+        "güney"
+      ],
+      [
+        "ябълка",
+        "elma"
+      ],
+      [
+        "май",
+        "Mayıs"
+      ]
+    ]
+  },
+  {
+    "kind": "grammar",
+    "title": "İsimlerde cinsiyet",
+    "summary": "Ünsüzle biten isimler çoğunlukla eril, -а ve -я ile bitenler dişil, -о ve -е ile bitenler nötrdür. Bir sözcüğü de isme uyar.",
+    "id": "bg-lesson-3",
+    "group": "Başlangıç",
+    "examples": [
+      [
+        "един град",
+        "bir şehir"
+      ],
+      [
+        "една къща",
+        "bir ev"
+      ],
+      [
+        "едно дете",
+        "bir çocuk"
+      ],
+      [
+        "една книга",
+        "bir kitap"
+      ]
+    ]
+  },
+  {
+    "kind": "grammar",
+    "title": "Ли ile soru sorma",
+    "summary": "Evet veya hayır sorularında ли vurgulanan sözcüğün ardından gelir.",
+    "id": "bg-lesson-4",
+    "group": "Başlangıç",
+    "examples": [
+      [
+        "Имаш ли време?",
+        "Vaktin var mı?"
+      ],
+      [
+        "Тук ли си?",
+        "Burada mısın?"
+      ],
+      [
+        "Говориш ли турски?",
+        "Türkçe konuşuyor musun?"
+      ],
+      [
+        "Искаш ли чай?",
+        "Çay ister misin?"
+      ]
+    ]
+  },
+  {
+    "kind": "verbs",
+    "title": "Съм · olmak",
+    "summary": "Şimdiki zamanda kişi zamirine göre съм, си, е, сме, сте, са kullanılır.",
+    "id": "bg-lesson-5",
+    "group": "Başlangıç",
+    "examples": [
+      [
+        "Аз съм тук.",
+        "Ben buradayım."
+      ],
+      [
+        "Ти си тук.",
+        "Sen buradasın."
+      ],
+      [
+        "Той е тук.",
+        "O burada."
+      ],
+      [
+        "Ние сме тук.",
+        "Biz buradayız."
+      ],
+      [
+        "Вие сте тук.",
+        "Siz buradasınız."
+      ],
+      [
+        "Те са тук.",
+        "Onlar buradalar."
+      ]
+    ]
+  },
+  {
+    "kind": "verbs",
+    "title": "Имам · sahip olmak",
+    "summary": "Kişi değişince fiil sonuna dikkat et. Olumsuz biçim нямам ile başlar.",
+    "id": "bg-lesson-6",
+    "group": "Başlangıç",
+    "examples": [
+      [
+        "Имам билет.",
+        "Biletim var."
+      ],
+      [
+        "Имаш билет.",
+        "Biletin var."
+      ],
+      [
+        "Има билет.",
+        "Bileti var."
+      ],
+      [
+        "Имаме билет.",
+        "Biletimiz var."
+      ],
+      [
+        "Имате билет.",
+        "Biletiniz var."
+      ],
+      [
+        "Имат билет.",
+        "Biletleri var."
+      ],
+      [
+        "Нямам билет.",
+        "Biletim yok."
+      ]
+    ]
+  },
+  {
+    "kind": "verbs",
+    "title": "Чета · okumak",
+    "summary": "Özne fiilden anlaşılabilir. Чета fiilinin ben ve onlar biçimlerine dikkat et.",
+    "id": "bg-lesson-7",
+    "group": "Başlangıç",
+    "examples": [
+      [
+        "Чета книга.",
+        "Kitap okuyorum."
+      ],
+      [
+        "Четеш книга.",
+        "Kitap okuyorsun."
+      ],
+      [
+        "Чете книга.",
+        "Kitap okuyor."
+      ],
+      [
+        "Четем книга.",
+        "Kitap okuyoruz."
+      ],
+      [
+        "Четете книга.",
+        "Kitap okuyorsunuz."
+      ],
+      [
+        "Четат книга.",
+        "Kitap okuyorlar."
+      ]
+    ]
+  },
+  {
+    "kind": "tenses",
+    "title": "Şimdiki zaman",
+    "summary": "Şimdiki zaman hem o anda yapılan işleri hem alışkanlıkları anlatabilir.",
+    "id": "bg-lesson-8",
+    "group": "Başlangıç",
+    "examples": [
+      [
+        "Сега работя.",
+        "Şimdi çalışıyorum."
+      ],
+      [
+        "Всеки ден работя.",
+        "Her gün çalışırım."
+      ],
+      [
+        "Сега чета.",
+        "Şimdi okuyorum."
+      ],
+      [
+        "Вечер чета.",
+        "Akşamları okurum."
+      ]
+    ]
+  },
+  {
+    "kind": "tenses",
+    "title": "Geçmişte olmak",
+    "summary": "Бях, беше ve бяхме geçmişte bir yerde bulunmayı anlatabilir.",
+    "id": "bg-lesson-9",
+    "group": "Başlangıç",
+    "examples": [
+      [
+        "Вчера бях тук.",
+        "Dün buradaydım."
+      ],
+      [
+        "Тя беше там.",
+        "O oradaydı."
+      ],
+      [
+        "Бяхме в София.",
+        "Sofya’daydık."
+      ],
+      [
+        "Те бяха вкъщи.",
+        "Onlar evdeydi."
+      ]
+    ]
+  },
+  {
+    "kind": "tenses",
+    "title": "Gelecek zaman",
+    "summary": "Ще sözcüğünün ardından fiilin kişiye uygun şimdiki zaman biçimi gelir. Olumsuzda няма да kullanılır.",
+    "id": "bg-lesson-10",
+    "group": "Başlangıç",
+    "examples": [
+      [
+        "Ще работя.",
+        "Çalışacağım."
+      ],
+      [
+        "Ще пътуваме.",
+        "Seyahat edeceğiz."
+      ],
+      [
+        "Ще чета.",
+        "Okuyacağım."
+      ],
+      [
+        "Няма да работя.",
+        "Çalışmayacağım."
+      ]
+    ]
+  },
+  {
+    "kind": "conversation",
+    "title": "Tanışma",
+    "summary": "Здравей yakın birine, Здравейте bir gruba ya da resmî hitapta söylenir.",
+    "id": "bg-lesson-11",
+    "group": "Başlangıç",
+    "examples": [
+      [
+        "Здравейте!",
+        "Merhaba!"
+      ],
+      [
+        "Как се казвате?",
+        "Adınız nedir?"
+      ],
+      [
+        "Казвам се Али.",
+        "Adım Ali."
+      ],
+      [
+        "Приятно ми е.",
+        "Memnun oldum."
+      ],
+      [
+        "Довиждане!",
+        "Hoşça kalın!"
+      ]
+    ]
+  },
+  {
+    "kind": "conversation",
+    "title": "Kafede",
+    "summary": "Sipariş verirken моля ile isteğini nazikçe belirt.",
+    "id": "bg-lesson-12",
+    "group": "Başlangıç",
+    "examples": [
+      [
+        "Едно кафе, моля.",
+        "Bir kahve lütfen."
+      ],
+      [
+        "Имате ли чай?",
+        "Çayınız var mı?"
+      ],
+      [
+        "Без захар, моля.",
+        "Şekersiz lütfen."
+      ],
+      [
+        "Може ли сметката?",
+        "Hesabı alabilir miyim?"
+      ]
+    ]
+  },
+  {
+    "kind": "conversation",
+    "title": "Yol tarifi",
+    "summary": "Къде е ile bir yerin nerede olduğunu sor. Yönleri dinlerken на ile başlayan sözcüklere dikkat et.",
+    "id": "bg-lesson-13",
+    "group": "Başlangıç",
+    "examples": [
+      [
+        "Къде е спирката?",
+        "Durak nerede?"
+      ],
+      [
+        "Вървете направо.",
+        "Dümdüz yürüyün."
+      ],
+      [
+        "Завийте надясно.",
+        "Sağa dönün."
+      ],
+      [
+        "Далече ли е?",
+        "Uzak mı?"
+      ]
+    ]
+  },
+  {
+    "kind": "sentences",
+    "title": "Özne ve fiil",
+    "summary": "Önce özneyi, sonra uygun fiili ve nesneyi yerleştir.",
+    "id": "bg-lesson-14",
+    "group": "Başlangıç",
+    "examples": [
+      [
+        "Аз пия вода.",
+        "Ben su içiyorum."
+      ],
+      [
+        "Тя чете книга.",
+        "O kitap okuyor."
+      ],
+      [
+        "Ние учим български.",
+        "Biz Bulgarca öğreniyoruz."
+      ],
+      [
+        "Те ядат хляб.",
+        "Onlar ekmek yiyor."
+      ]
+    ]
+  },
+  {
+    "kind": "sentences",
+    "title": "Olumsuz cümleler",
+    "summary": "Не sözcüğü olumsuz yapılan fiilin önüne gelir.",
+    "id": "bg-lesson-15",
+    "group": "Başlangıç",
+    "examples": [
+      [
+        "Аз не пуша.",
+        "Ben sigara içmiyorum."
+      ],
+      [
+        "Той не работи.",
+        "O çalışmıyor."
+      ],
+      [
+        "Не говоря английски.",
+        "İngilizce konuşmuyorum."
+      ],
+      [
+        "Ние не знаем.",
+        "Biz bilmiyoruz."
+      ]
+    ]
+  }
+]

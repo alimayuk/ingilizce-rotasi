@@ -1,5 +1,5 @@
 import { Listen } from './listen'
-import { french, language } from './language'
+import { bulgarian, french, language } from './language'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Check, CircleCheck, RotateCcw, Star, X } from 'lucide-react'
 import { grade, restartAttempt, type Progress } from './learning'
@@ -62,8 +62,8 @@ export function QuizView({ quiz, settings, record, exit, retry, next, favorites,
   return <div className="quiz-width"><Back onClick={exit}>Çalışmaya dön</Back><section className="panel quiz-panel">
     <div className="quiz-meta"><strong>{quiz.title}</strong><span>Soru {index + 1} / {quiz.questions.length}</span><span className="error-count">{quiz.errors} hata</span></div>
     <ProgressBar value={100 * index / quiz.questions.length} label="Test ilerlemesi"/>
-    <div className="question-heading"><p>{question.tokens ? 'CÜMLEYİ KUR' : question.input ? french && question.language!=='fr' ? 'FRANSIZCA KARŞILIĞINI YAZ' : 'BOŞLUĞU DOLDUR' : question.wordId ? 'TÜRKÇE ANLAMINI SEÇ' : 'DOĞRU CEVABI SEÇ'}</p><div className="question-title"><h1 lang={question.language} tabIndex={-1} ref={prompt}>{question.prompt}</h1>{question.wordId && <button className={'icon-button star ' + (favorited ? 'starred' : '')} type="button" aria-label="Kelimeyi favorilere ekle" aria-pressed={favorited} onClick={()=>toggleFavorite(question.wordId!)}><Star size={22} fill={favorited ? 'currentColor' : 'none'}/></button>}</div>{question.context && <p className="question-context" lang={question.wordId || question.language === 'en' ? language : undefined}>{question.context}</p>}</div>
-    {question.language==='fr' && <Listen text={question.prompt}/>}<SentenceCredit credit={question.exampleCredit}/>
+    <div className="question-heading"><p>{question.tokens ? 'CÜMLEYİ KUR' : question.input ? bulgarian && question.language==='tr' ? 'BULGARCA KARŞILIĞINI YAZ' : french && question.language!=='fr' ? 'FRANSIZCA KARŞILIĞINI YAZ' : 'BOŞLUĞU DOLDUR' : question.wordId ? 'TÜRKÇE ANLAMINI SEÇ' : 'DOĞRU CEVABI SEÇ'}</p><div className="question-title"><h1 lang={question.language} tabIndex={-1} ref={prompt}>{question.prompt}</h1>{question.wordId && <button className={'icon-button star ' + (favorited ? 'starred' : '')} type="button" aria-label="Kelimeyi favorilere ekle" aria-pressed={favorited} onClick={()=>toggleFavorite(question.wordId!)}><Star size={22} fill={favorited ? 'currentColor' : 'none'}/></button>}</div>{question.context && <p className="question-context" lang={question.wordId || question.language === 'en' ? language : undefined}>{question.context}</p>}</div>
+    {(question.language==='fr'||question.language==='bg') && <Listen text={question.prompt}/>}<SentenceCredit credit={question.exampleCredit}/>
     {question.options && <div className="answer-list">{question.options.map((option, i) => {
       const state = selected === undefined ? '' : option === question.correct ? ' correct' : option === selected ? ' wrong' : ''
       return <button key={option} type="button" disabled={selected !== undefined || saving} className={'answer' + state} onClick={() => void answer(option)}>
@@ -71,8 +71,8 @@ export function QuizView({ quiz, settings, record, exit, retry, next, favorites,
       </button>
     })}</div>}
     {(question.input || question.tokens) && <form onSubmit={submit} className="answer-form">
-      {french && question.input && !result && <div className="actions">{[..."éèêëàâîïôùûüçœ"].map(c=><button key={c} className="secondary" type="button" onClick={()=>setTyped(v=>v+c)}>{c}</button>)}</div>}
-      {question.input && <input value={typed} onChange={e => setTyped(e.target.value)} placeholder={french?'Fransızca cevabını yaz':'Cevabını yaz'} lang={language} aria-label="Cevabın" disabled={!!result || saving} autoComplete="off" spellCheck={false}/>}
+      {language!=='en' && question.input && !result && <div className="actions">{[...(bulgarian?"абвгдежзийклмнопрстуфхцчшщъьюя ,":"éèêëàâîïôùûüçœ")].map(c=><button key={c} className="secondary" type="button" onClick={()=>setTyped(v=>v+c)}>{c===" "?"Boşluk":c}</button>)}</div>}
+      {question.input && <input value={typed} onChange={e => setTyped(e.target.value)} placeholder={bulgarian?'Bulgarca cevabını yaz':french?'Fransızca cevabını yaz':'Cevabını yaz'} lang={language} aria-label="Cevabın" disabled={!!result || saving} autoComplete="off" spellCheck={false}/>}
       {question.tokens && <><div className="token-area selected-tokens" aria-label="Cümlen">{selectedTokens.map(i => <button key={i} type="button" className="token" disabled={!!result || saving} onClick={() => setSelectedTokens(selectedTokens.filter(x => x !== i))}>{question.tokens![i]}</button>)}
         {!selectedTokens.length && <span>Kelimelere dokunarak cümleyi oluştur.</span>}</div><div className="token-area">{question.tokens.map((token,i) => <button key={i} type="button" className="token" disabled={selectedTokens.includes(i) || saving || !!result} onClick={() => setSelectedTokens([...selectedTokens,i])}>{token}</button>)}</div></>}
       {!result && <button className="primary" disabled={saving || !(question.tokens ? selectedTokens.length === question.tokens.length : typed.trim())}>Cevabı kontrol et</button>}

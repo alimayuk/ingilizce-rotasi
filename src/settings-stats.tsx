@@ -37,13 +37,15 @@ export function Stats({ study }: { study: Study }) {
         const introduced = group.filter(w => p.byWord.get(w.id)?.introduced).length
         return <div className="stat-line" key={level}><div><strong>{level} · {levelNames[i]}</strong><span>{known} öğrenildi · {introduced} / {group.length} çalışıldı</span></div><ProgressBar value={percent(known,group.length)} label={level + ' kalıcı öğrenme'}/></div>
       })}</section>
-      <section className="panel padded lesson"><h2>Ders ilerlemesi</h2>{french ? <><p>Fiil bölümleri · {countPrefix(p.completed,'fr-conj-')} / 7</p>{(['grammar','verbs','tenses','sentences','conversation'] as const).map(kind=><details className="topic-details" key={kind}><summary>{moduleNames[kind]} · {lessons.filter(l=>l.kind===kind && p.completed.has(l.id)).length} / {lessons.filter(l=>l.kind===kind).length}</summary><ul>{lessons.filter(l=>l.kind===kind).map(item=><li className="stat-line" key={item.id}>{item.title} · {p.completed.has(item.id)?'Tamamlandı':'Bekliyor'}</li>)}</ul></details>)}</> : <>{[['Fiil bölümü', countPrefix(p.completed,'vsec-'),verbSections.length], ['Gramer konusu',countPrefix(p.completed,'g-'),grammar.length], ['Zaman ve görünüş',countPrefix(p.completed,'t-'),tenses.length]].map(([label,done,total]) => <div className="stat-line" key={label}><div><strong>{label}</strong><span>{done} / {total}</span></div><ProgressBar value={percent(Number(done),Number(total))} label={String(label)}/></div>)}
+      <section className="panel padded lesson"><h2>Ders ilerlemesi</h2>{language!=='en' ? <>{french && <p>Fiil bölümleri · {countPrefix(p.completed,'fr-conj-')} / 7</p>}{(['grammar','verbs','tenses','sentences','conversation'] as const).map(kind=><details className="topic-details" key={kind}><summary>{moduleNames[kind]} · {lessons.filter(l=>l.kind===kind && p.completed.has(l.id)).length} / {lessons.filter(l=>l.kind===kind).length}</summary><ul>{lessons.filter(l=>l.kind===kind).map(item=><li className="stat-line" key={item.id}>{item.title} · {p.completed.has(item.id)?'Tamamlandı':'Bekliyor'}</li>)}</ul></details>)}</> : <>{[['Fiil bölümü', countPrefix(p.completed,'vsec-'),verbSections.length], ['Gramer konusu',countPrefix(p.completed,'g-'),grammar.length], ['Zaman ve görünüş',countPrefix(p.completed,'t-'),tenses.length]].map(([label,done,total]) => <div className="stat-line" key={label}><div><strong>{label}</strong><span>{done} / {total}</span></div><ProgressBar value={percent(Number(done),Number(total))} label={String(label)}/></div>)}
       <details className="topic-details"><summary>Konu bazında gramer ilerlemesi</summary><ul>{grammar.map(lesson => <li key={lesson.id}>{lesson.title}<span>{p.completed.has(lesson.id) ? 'Tamamlandı' : 'Bekliyor'}</span></li>)}</ul></details></>}</section>
     </div>
     <section className="panel padded lesson"><h2>En çok zorlanılan kelimeler</h2>{wordMistakes.length ? <ul className="ranking">{wordMistakes.slice(0,8).map(([id,data]) => <li key={id}><strong lang={language}>{wordById.get(id)?.en ?? id}</strong><span>{data.wrong} yanlış · {data.correct} doğru</span></li>)}</ul> : <p>Yanlış cevaplanan kelimeler burada sıralanır.</p>}</section>
   </>
 }
 export function SettingsPage({ study, logout }: { study: Study; logout?: () => void }) {
+  const [email,setEmail]=useState('')
+  useEffect(()=>{void cloud?.auth.getSession().then(({data})=>setEmail(data.session?.user.email ?? ''))},[])
   const settings = study.progress.settings
   const [goal,setGoal] = useState(String(settings.goal))
   const [delay,setDelay] = useState(String(settings.delay))
@@ -62,7 +64,7 @@ export function SettingsPage({ study, logout }: { study: Study; logout?: () => v
     const payload = { version:1, exportedAt:new Date().toISOString(), events:study.events.slice(lastReset+1) }
     const url = URL.createObjectURL(new Blob([JSON.stringify(payload)],{type:'application/json'}))
     const a = document.createElement('a')
-    a.href = url; a.download = (french?'fransizca-rotasi-':'ingilizce-rotasi-') + study.today + '.json'; a.click()
+    a.href = url; a.download = (language==='bg'?'bulgarca-rotasi-':french?'fransizca-rotasi-':'ingilizce-rotasi-') + study.today + '.json'; a.click()
     window.setTimeout(() => URL.revokeObjectURL(url),1000)
     setNote('Yedek dosyası hazırlandı.')
   }
@@ -84,7 +86,7 @@ export function SettingsPage({ study, logout }: { study: Study; logout?: () => v
       <label className="switch"><input type="checkbox" checked={settings.motion} onChange={e => void save({motion:e.target.checked}).catch(() => {})}/> Geçiş animasyonları</label>
       <button className="primary">Tercihleri kaydet</button>
     </form>
-    <section className="panel padded lesson"><span className="section-title"><IconTile icon={Cloud} accent="blue"/><h2>Hesap ve senkronizasyon</h2></span>
+    <section className="panel padded lesson"><span className="section-title"><IconTile icon={Cloud} accent="blue"/><h2>Hesap ve senkronizasyon</h2></span>{email && <p>{email}</p>}
       <p>{cloud ? 'Bu hesapla diğer cihazlarında giriş yapabilirsin. Çevrimdışı kayıtlar bağlantı geri geldiğinde gönderilir.' : cloudConfigIncomplete ? 'Supabase yapılandırması eksik. İlerleme bu tarayıcıda tutuluyor.' : 'İlerleme bu tarayıcıda tutuluyor. Cihazlar arası eşitleme için README’deki Supabase bağlantısını tamamla.'}</p>
       {logout && <button className="secondary" onClick={logout}><LogOut size={17}/> Çıkış yap</button>}
     </section>

@@ -7,7 +7,7 @@ export function entryCells(entry: Entry) {
   return [...entry.answer].map((letter, index) => ({row: entry.row + (entry.down ? index : 0), col: entry.col + (entry.down ? 0 : index), letter}))
 }
 export function gridLetters(text:string) {
-  return text.toUpperCase().replaceAll('Œ','OE').normalize('NFD').replace(/\p{Diacritic}/gu,'')
+  return text.toUpperCase().replaceAll('Œ','OE').normalize('NFD').replaceAll('И\u0306','Й').replace(/\p{Diacritic}/gu,'')
 }
 function hash(text: string) {
   let value = 2166136261
@@ -16,7 +16,7 @@ function hash(text: string) {
 }
 // Deterministic connected grid: only crossing cells may touch another answer.
 export function makeCrossword(words: Word[], level: string, edition: number) {
-  const candidates = [...words].filter(word => word.level === level && /^[A-Z]{3,12}$/.test(gridLetters(word.en)) && word.tr)
+  const candidates = [...words].filter(word => word.level === level && /^[A-ZА-Я]{3,12}$/.test(gridLetters(word.en)) && word.tr)
     .sort((a,b) => hash(`${edition}:${a.id}`) - hash(`${edition}:${b.id}`) || a.id.localeCompare(b.id))
   const unique = [...new Map(candidates.map(word => [gridLetters(word.en), word])).values()].slice(0,250)
   const placed: Entry[] = []

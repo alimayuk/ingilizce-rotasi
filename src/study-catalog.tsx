@@ -1,4 +1,4 @@
-import { french } from './language'
+import { language, languageName } from './language'
 import type { Word } from './types'
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { loadPersonalList, storePersonalList } from './persistence'
@@ -28,16 +28,16 @@ function enrich(entries: PersonalWord[], prepared: PersonalWord[]) {
 function usePersonal(scope: string) {
   const [entries,setEntries] = useState<PersonalWord[]>([])
   const [prepared,setPrepared] = useState<PersonalWord[]>([])
-  const [frenchWords,setFrenchWords]=useState<Word[]>([])
+  const [courseWords,setCourseWords]=useState<Word[]>([])
   const [loading,setLoading] = useState(true)
   const [loadError,setLoadError] = useState('')
   useEffect(() => {
     let active = true
     async function load() {
       try {
-        if(french){
-          const data=await import('./french')
-          if(active)setFrenchWords(data.frenchWords)
+        if(language!=="en"){
+          const words=language==='bg' ? (await import('./bulgarian')).words : (await import('./french')).frenchWords
+          if(active)setCourseWords(words)
           return
         }
         const [source,cache] = await Promise.allSettled([loadPrepared(),loadPersonalList(scope)])
@@ -64,13 +64,13 @@ function usePersonal(scope: string) {
     setLoadError('')
     return incoming.length
   }
-  const bank = useMemo(()=>french ? makeBank([],frenchWords) : makeBank(entries),[entries,frenchWords])
+  const bank = useMemo(()=>language!=="en" ? makeBank([],courseWords) : makeBank(entries),[entries,courseWords])
   return {entries,bank,loading,loadError,importList}
 }
 const CatalogContext = createContext<ReturnType<typeof usePersonal> | null>(null)
 export function StudyCatalog({scope,children}: {scope:string; children:ReactNode}) {
   const catalog = usePersonal(scope)
-  if(french && !catalog.loading && !catalog.bank.words.length)return <div className="alert">Fransızca içerik yüklenemedi. <button onClick={()=>location.reload()}>Tekrar dene</button></div>
+  if(language!=="en" && !catalog.loading && !catalog.bank.words.length)return <div className="alert">{languageName} içerik yüklenemedi. <button onClick={()=>location.reload()}>Tekrar dene</button></div>
   return <CatalogContext.Provider value={catalog}>{children}</CatalogContext.Provider>
 }
 export function useCatalog() {

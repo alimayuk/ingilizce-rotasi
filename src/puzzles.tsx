@@ -28,8 +28,8 @@ export function Puzzles({account,recordPuzzle}: {account:string;recordPuzzle:Rec
   const signature = puzzle.entries.map(entry=>`${entry.word.id}:${entry.row}:${entry.col}:${entry.down}`).join('|')
   return <>
     <Heading title="Bulmacalar" description={`Türkçe ipuçlarını oku. Ok yönünde ilerleyerek ${languageName} kelimeyi yaz.`}/>
-    <div className="panel filters puzzle-filters mb-4"><label>Seviye <select aria-label="Bulmaca seviyesi" value={level} onChange={e=>setLevel(e.target.value)}>{levels.filter(value=>!french || words.some(w=>w.level===value)).map(value=><option key={value}>{value}</option>)}</select></label><span>Ok yönlü bulmaca · {puzzle.entries.length} kelime</span></div>
-    {puzzle.entries.length<2 ? <Empty title="Bu seviyede bulmaca için yeterli kelime yok" detail={french?"Başka bir seviye seç.":"Başka bir seviye seç veya kütüphaneden Oxford kelime listeni içe aktar."}/> : <Crossword key={`${account}:${level}:${current}:${signature}`} puzzle={puzzle} storageKey={`crossword-v1:${account}:${level}:${current}:${signature}`} recordPuzzle={recordPuzzle}/>}
+    <div className="panel filters puzzle-filters mb-4"><label>Seviye <select aria-label="Bulmaca seviyesi" value={level} onChange={e=>setLevel(e.target.value)}>{levels.filter(value=>language==='en' || words.some(w=>w.level===value)).map(value=><option key={value}>{value}</option>)}</select></label><span>Ok yönlü bulmaca · {puzzle.entries.length} kelime</span></div>
+    {puzzle.entries.length<2 ? <Empty title="Bu seviyede bulmaca için yeterli kelime yok" detail={language!=='en'?"Başka bir seviye seç.":"Başka bir seviye seç veya kütüphaneden Oxford kelime listeni içe aktar."}/> : <Crossword key={`${account}:${level}:${current}:${signature}`} puzzle={puzzle} storageKey={`crossword-v1:${account}:${level}:${current}:${signature}`} recordPuzzle={recordPuzzle}/>}
     <div className="pagination"><button className="secondary" disabled={!current} onClick={()=>setPage(current-1)}>Önceki bulmaca</button><span>Bulmaca {current+1} / 30</span><button className="secondary" disabled={current===29} onClick={()=>setPage(current+1)}>Sonraki bulmaca</button></div>
     <p className="puzzle-note">Cevapların bu tarayıcıda saklanır. Kontrol ettiğinde boş ve yanlış kelimeler Yanlışlarım listene kaydedilir; hesabın bağlıysa eşitlenir.</p>
   </>
@@ -43,7 +43,7 @@ function loadAttempt(key:string): Attempt {
     const value=JSON.parse(raw ?? localStorage.getItem(key) ?? '{}')
     const answers:unknown=raw ? value?.answers : value
     if (!answers || typeof answers!=='object' || Array.isArray(answers)) return empty
-    return {answers:Object.fromEntries(Object.entries(answers).filter(([key,value])=>/^\d+,\d+$/.test(key) && typeof value==='string' && /^[A-Z]$/.test(value))),
+    return {answers:Object.fromEntries(Object.entries(answers).filter(([key,value])=>/^\d+,\d+$/.test(key) && typeof value==='string' && /^[A-ZА-Я]$/.test(value))),
       id:raw && typeof value.id==='string' && /^[0-9a-f-]{36}$/i.test(value.id) ? value.id : empty.id,checked:!!raw && value.checked===true}
   } catch {return empty}
 }
@@ -112,7 +112,7 @@ function Crossword({puzzle,storageKey,recordPuzzle}:{puzzle:ReturnType<typeof ma
               onFocus={()=>{if(!selectedKeys.has(key)) setActive(puzzle.entries.findIndex(item=>entryCells(item).some(cell=>cellKey(cell.row,cell.col)===key)))}}
               onChange={event=>{
                 if(checked)return
-                const value=gridLetters(event.target.value).replace(/[^A-Z]/g,'').slice(-1)
+                const value=gridLetters(event.target.value).replace(/[^A-ZА-Я]/g,'').slice(-1)
                 setAttempt(previous=>({...previous,answers:{...previous.answers,[key]:value}}))
                 if(value){const index=selected.findIndex(cell=>cellKey(cell.row,cell.col)===key);const next=selected[index+1];if(next)focus(cellKey(next.row,next.col))}
               }}

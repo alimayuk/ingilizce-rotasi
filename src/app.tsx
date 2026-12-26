@@ -1,4 +1,4 @@
-import { french, languageName } from './language'
+import { french, language, languageName } from './language'
 import { FrenchLessons, verbPractice } from './french-lessons'
 import { parseRoute } from './url-state'
 import { Puzzles } from './puzzles'
@@ -13,7 +13,7 @@ import { wordSectionDone } from './study-bank'
 import { QuizView } from './quiz-view'
 import { LibraryTabs } from './personal-library'
 import { SettingsPage, Stats, UnavailableQuiz } from './settings-stats'
-import { Brand, courses, Heading, nav, Navigation, progressNav, Topbar, type Page } from './ui'
+import { Brand, LanguageSelect, courses, Heading, nav, Navigation, progressNav, Topbar, type Page } from './ui'
 import { useAccount, useStudy, useStudyTimer } from './use-study'
 import type { Quiz } from './types'
 
@@ -26,17 +26,41 @@ function Login() {
   const [password, setPassword] = useState('')
   const [pending, setPending] = useState(false)
   const [error, setError] = useState('')
+  const [signup,setSignup] = useState(false)
+  const [confirm,setConfirm] = useState('')
+  const [notice,setNotice] = useState('')
   const login = async (event: FormEvent) => {
     event.preventDefault()
     if (!cloud || pending) return
+    setNotice('')
+    if(signup && password!==confirm){setError('Parolalar eşleşmiyor.');return}
     setPending(true); setError('')
     try {
-      const {error: failure} = await cloud.auth.signInWithPassword({email:email.trim(),password})
+      const credentials = {email:email.trim(),password}
+      if(signup){
+        const {data,error:failure}=await cloud.auth.signUp({...credentials,options:{emailRedirectTo:location.origin+location.pathname+location.search}})
+        if(failure){
+          setError(failure.status===429 ? 'Kayıt sınırına ulaşıldı. Bir süre sonra tekrar dene.'
+            : failure.code==='signup_disabled' ? 'Yeni hesap kaydı şu anda kapalı.'
+            : failure.code==='weak_password' ? 'Daha güçlü bir parola seç.'
+            : 'Kayıt tamamlanamadı. E-posta adresini kontrol et veya giriş yap.')
+        } else if(!data.session){
+          setSignup(false); setConfirm(''); setPassword('')
+          setNotice('Yeni hesap için e-postandaki doğrulama bağlantısını aç. Hesabın zaten varsa giriş yapabilirsin.')
+        }
+        return
+      }
+      const {error: failure} = await cloud.auth.signInWithPassword(credentials)
+      if(failure?.code==='email_not_confirmed'){setError('Önce e-postandaki bağlantıyla hesabını doğrula.');return}
       if (failure) setError(navigator.onLine ? 'Giriş yapılamadı. E-posta adresini ve parolanı kontrol et.' : 'İlk giriş için internet bağlantısı gerekiyor.')
     } catch { setError('Bağlantı kurulamadı. Tekrar dene.') } finally { setPending(false) }
   }
-  return <main className="auth"><div className="panel auth-panel"><Brand/><div className="auth-title"><LockKeyhole size={22}/><h1>Çalışma alanına giriş</h1><p>Supabase’te oluşturduğun e-posta hesabıyla devam et.</p></div>
-    <form onSubmit={login}><label>E-posta<input type="email" required autoComplete="username" value={email} onChange={e => setEmail(e.target.value)}/></label><label>Parola<input type="password" required autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)}/></label>{error && <p className="alert" role="alert">{error}</p>}<button className="primary" disabled={pending}><LogIn size={18}/>{pending ? 'Giriş yapılıyor…' : 'Giriş yap'}</button></form>
+  return <main className="auth"><div className="panel auth-panel"><Brand/><div className="auth-title"><LockKeyhole size={22}/><h1>{signup?'Hesap oluştur':'Çalışma alanına giriş'}</h1><p>Her dildeki ilerlemen kendi hesabında saklanır.</p><LanguageSelect/></div>
+    {notice && <p role="status">{notice}</p>}<form onSubmit={login}><label>E-posta<input type="email" required autoComplete="username" value={email} onChange={e => setEmail(e.target.value)}/></label><label>Parola<input type="password" required minLength={signup?8:undefined} placeholder={signup?'En az 8 karakter':undefined} autoComplete={signup?'new-password':'current-password'} value={password} onChange={e => setPassword(e.target.value)}/></label>
+      {signup && <label>Parolayı tekrarla<input type="password" required autoComplete="new-password" value={confirm} onChange={e=>setConfirm(e.target.value)}/></label>}
+      {error && <p className="alert" role="alert">{error}</p>}<button className="primary" disabled={pending}><LogIn size={18}/>{pending ? 'Lütfen bekle…' : signup?'Hesap oluştur':'Giriş yap'}</button>
+      <button type="button" className="text-button" disabled={pending} onClick={()=>{setSignup(!signup);setConfirm('');setPassword('');setNotice('');setError('')}}>{signup?'Hesabım var, giriş yap':'Yeni hesap oluştur'}</button>
+    </form>
   </div></main>
 }
 function Workspace({ account }: { account: string }) {
@@ -86,7 +110,7 @@ function Workspace({ account }: { account: string }) {
       : french && quiz.id.startsWith('fr-conj-') && Number(quiz.id.slice(8))<6 ? ()=>void start(verbPractice(bank.words.filter(w=>w.conjugations),Number(quiz.id.slice(8))+1))
       : sectionType === 'vsec' && number < verbSections.length ? () => void start(sectionQuiz(true,number,bank,p)) : undefined
   const content = () => {
-    if(french && (page==='grammar'||page==='verbs'||page==='tenses'||page==='conversation'||page==='sentences'))
+    if(language!=='en' && (page==='grammar'||page==='verbs'||page==='tenses'||page==='conversation'||page==='sentences'))
       return <FrenchLessons key={page} kind={page} start={start} completed={p.completed}/>
     switch(page) {
       case 'home': return <Dashboard progress={p} today={study.today} go={go} resume={resume}/>
@@ -97,7 +121,7 @@ function Workspace({ account }: { account: string }) {
       case 'grammar': case 'tenses': return <Lessons key={page} kind={page} progress={p} start={start}/>
       case 'sentences': return <SentencePage start={start}/>
       case 'conversation': return <ConversationPage start={start} progress={p}/>
-      case 'library': return french ? <LibraryPage progress={p} start={start} toggle={toggle} today={study.today}/> : <LibraryTabs><LibraryPage progress={p} start={start} toggle={toggle} today={study.today}/></LibraryTabs>
+      case 'library': return language!=='en' ? <LibraryPage progress={p} start={start} toggle={toggle} today={study.today}/> : <LibraryTabs><LibraryPage progress={p} start={start} toggle={toggle} today={study.today}/></LibraryTabs>
       case 'favorites': return <LibraryPage progress={p} start={start} toggle={toggle} favoritesOnly today={study.today}/>
       case 'review': return <Review progress={p} start={start}/>
       case 'mistakes': return <Mistakes progress={p} start={start} today={study.today}/>

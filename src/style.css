@@ -278,6 +278,7 @@ select { appearance: none; padding-right: 33px; background-image: url("data:imag
 .auth { min-height: 100svh; display: grid; place-items: center; padding: 15px; background: radial-gradient(ellipse at 50% 25%,#2e2147 0%,transparent 66%); }
 .auth-panel { padding: clamp(17px,5vw,30px); width: min(100%,450px); }
 .auth-title { margin: 25px 0 14px; }
+.auth-title .language-select { margin-top: 12px; width: 100%; }
 .auth-title svg { color: #ac92ff; margin-bottom: 7px; }
 .auth-title h1 { font-size: 1.65rem; line-height: 1.2; font-weight: 770; }
 .auth-title p { color: var(--muted); margin-top: 5px; }

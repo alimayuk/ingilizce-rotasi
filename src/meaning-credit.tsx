@@ -1,5 +1,5 @@
 import { Listen } from './listen'
-import { french, language } from './language'
+import { language } from './language'
 import type { ExampleCredit, Word } from './types'
 export function SentenceCredit({credit}: {credit?: ExampleCredit}) {
   if (!credit) return null
@@ -7,7 +7,7 @@ export function SentenceCredit({credit}: {credit?: ExampleCredit}) {
 }
 export function WordExample({word}: {word:Word}) {
   if (!word.enExample) return null
-  return <div className="example"><strong lang={language}>{word.enExample}</strong><span>{word.trExample}</span>{french && <Listen text={word.enExample}/>}{!french && word.note && <small>{word.note}</small>}<SentenceCredit credit={word.exampleCredit}/></div>
+  return <div className="example"><strong lang={language}>{word.enExample}</strong><span>{word.trExample}</span>{language!=='en' && <Listen text={word.enExample}/>}{language==='en' && word.note && <small>{word.note}</small>}<SentenceCredit credit={word.exampleCredit}/></div>
 }
 export function WordForms({word}: {word:Word}) {
   if(word.conjugations)return <><h2>Fiil çekimleri</h2>{word.conjugations.map((forms,i)=><div className="example" key={i}><strong>{['Présent','Imparfait','Futur simple'][i]}</strong><span lang="fr">{forms.map((form,j)=>form==='NA'?'—':(['je','tu','il / elle','nous','vous','ils / elles'][j]+' '+form).replace(/^je ([aeiouéèêâîôû])/,'j’$1')).join(' · ')}</span>{word.samples?.[i] && <><b lang="fr">{word.samples[i]}</b><Listen text={word.samples[i]}/></>}</div>)}</>

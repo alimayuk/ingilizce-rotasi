@@ -71,7 +71,7 @@ export function wordQuestion(word: Word, bank = words): Question {
   addFrom(index.byPos.get(word.pos) ?? [])
   if (options.size < 5) addFrom(index.all)
   if (options.size < 5 && bank !== words) addFrom(choicesFor(words).all)
-  return { id: word.id, wordId: word.id, prompt: word.id.startsWith('fr-') ? word.note ?? word.en : word.en, context: word.enExample || [word.pos,word.sense].filter(Boolean).join(' · '), exampleCredit:word.exampleCredit, correct: word.tr, options: [...options.values()], language: word.id.startsWith('fr-') ? 'fr' : 'en',
+  return { id: word.id, wordId: word.id, prompt: word.id.startsWith('fr-') ? word.note ?? word.en : word.en, context: word.enExample || [word.pos,word.sense].filter(Boolean).join(' · '), exampleCredit:word.exampleCredit, correct: word.tr, options: [...options.values()], language: word.id.startsWith('bg-') ? 'bg' : word.id.startsWith('fr-') ? 'fr' : 'en',
     explanation: word.en + ' · ' + [word.tr, ...word.alternatives].join(', ') + (word.enExample ? '\n' + word.enExample + '\n' + word.trExample : '') }
 }
 const formNames = { v1: 'V1', v2: 'V2', v3: 'V3' }

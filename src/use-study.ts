@@ -5,25 +5,13 @@ import { dayKey, derive, mergeEvents } from './learning'
 import { loadLocal, newEvent, restoreBackup, storeLocal } from './persistence'
 import type { EventData, StudyEvent } from './types'
 import { puzzleMistakeEvents, type puzzleResults } from './puzzle-results'
-const lastUserKey = 'ingilizce-rotasi:last-user'
 export function useAccount() {
   const [account, setAccount] = useState<string | null | undefined>(cloud ? undefined : 'local')
   useEffect(() => {
     if (!cloud) return
     let active = true
-    const stored = localStorage.getItem(lastUserKey)
-    if (!navigator.onLine && stored) setAccount(stored)
-    const { data } = cloud.auth.onAuthStateChange((event, session) => {
-      if (!active) return
-      if (session) {
-        localStorage.setItem(lastUserKey, session.user.id)
-        setAccount(session.user.id)
-      } else if (event === 'SIGNED_OUT') {
-        localStorage.removeItem(lastUserKey)
-        setAccount(null)
-      } else if (event === 'INITIAL_SESSION') {
-        setAccount(navigator.onLine ? null : stored)
-      }
+    const { data } = cloud.auth.onAuthStateChange((_event, session) => {
+      if (active) setAccount(session?.user.id ?? null)
     })
     return () => { active = false; data.subscription.unsubscribe() }
   }, [])
@@ -90,7 +78,7 @@ export function useStudy(scope: string) {
   }, [scope, load, sync])
   const enqueue = useCallback((make: () => StudyEvent[] | Promise<StudyEvent[]>) => {
     const task = queue.current.then(async () => {
-      const next: StudyEvent[] = (await make()).map(event=>language==='fr' ? {...event,track:language} : event)
+      const next: StudyEvent[] = (await make()).map(event=>language!=='en' ? {...event,track:language} : event)
       if (!next.length) return
       await storeLocal(scope, next, !!cloud)
       clock.current = Math.max(clock.current, next.at(-1)!.at)

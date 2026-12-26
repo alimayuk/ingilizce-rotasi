@@ -46,7 +46,7 @@ export function Navigation({ page, go, due, logout }: { page: Page; go: (page: P
     </a>
   }
   return <><aside className="sidebar"><a className="brand-link" href="#home" onClick={event => { event.preventDefault(); go('home') }}><Brand/></a><nav aria-label="Ana menü"><p>ÖĞRENME</p>{mainNav.map(key => item(key))}<p>İLERLEME</p>{progressNav.map(key => item(key))}</nav>
-    <div className="side-footer"><span className="avatar">İR</span><div><strong>Kişisel çalışma</strong><small>{languageName} çalışma alanı</small></div>{logout && <button className="icon-button" type="button" onClick={logout} aria-label="Çıkış yap"><LogOut size={18}/></button>}</div>
+    <div className="side-footer"><span className="avatar">{languageName[0]}R</span><div><strong>Kişisel çalışma</strong><small>{languageName} çalışma alanı</small></div>{logout && <button className="icon-button" type="button" onClick={logout} aria-label="Çıkış yap"><LogOut size={18}/></button>}</div>
   </aside><nav aria-label="Mobil ana menü" className="bottom-nav">{(['home','words','review','courses','more'] as const).map(key => item(key, true))}</nav></>
 }
 const statusData = {
@@ -57,6 +57,10 @@ export function Topbar({ page, study, go }: { page: Page; study: Study; go: (pag
   const [status, StatusIcon] = statusData[study.status]
   const date = new Intl.DateTimeFormat('tr-TR',{day:'numeric',month:'long',timeZone:'Europe/Istanbul'}).format()
   return <header className="topbar"><div className="breadcrumbs"><button onClick={() => go('home')}>Çalışma Alanım</button><ChevronRight size={14}/><span>{nav[page][0]}</span></div>
-    <div className="mobile-brand"><Brand /></div><div className="header-right"><select className="language-select" aria-label="Öğrenme dili" value={language} onChange={e=>window.location.assign(e.target.value==='fr'?'/?lang=fr#home':'/#home')}><option value="en">İngilizce</option><option value="fr">Fransızca</option></select><span className="header-date">{date}</span><button className={'status-pill ' + study.status} onClick={() => study.status === 'local' ? go('settings') : void study.sync()} title={study.status === 'local' ? 'Senkronizasyon ayarları' : 'Eşitlemeyi dene'}><StatusIcon size={15}/>{status}</button></div></header>
+    <div className="mobile-brand"><Brand /></div><div className="header-right"><LanguageSelect/><span className="header-date">{date}</span><button className={'status-pill ' + study.status} onClick={() => study.status === 'local' ? go('settings') : void study.sync()} title={study.status === 'local' ? 'Senkronizasyon ayarları' : 'Eşitlemeyi dene'}><StatusIcon size={15}/>{status}</button></div></header>
 }
 
+
+export function LanguageSelect(){
+  return <select className="language-select" aria-label="Öğrenme dili" value={language} onChange={e=>window.location.assign(e.target.value==='en'?'/#home':'/?lang='+e.target.value+'#home')}><option value="en">İngilizce</option><option value="fr">Fransızca</option><option value="bg">Bulgarca</option></select>
+}
